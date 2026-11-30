@@ -23,6 +23,7 @@ import type {
   ZenoBaseField,
   ZenoBreadcrumb,
   ZenoButton,
+  ZenoCancelLines,
   ZenoCard,
   ZenoCheckbox,
   ZenoChip,
@@ -44,6 +45,9 @@ import type {
   ZenoNavRail,
   ZenoPagination,
   ZenoPaper,
+  ZenoPaperGrain,
+  ZenoPostcard,
+  ZenoPostmark,
   ZenoProgressBar,
   ZenoRadio,
   ZenoRadioGroup,
@@ -51,6 +55,7 @@ import type {
   ZenoSkeleton,
   ZenoSlider,
   ZenoSpinner,
+  ZenoStampFrame,
   ZenoStepper,
   ZenoSwitch,
   ZenoTabs,
@@ -257,6 +262,16 @@ export interface ZenoElements {
     | 'type'
     | 'value'
     | 'variant',
+    Record<never, never>
+  >;
+  /**
+   * Wavy postal cancel lines: a few parallel waves, for a section divider or
+   * next to a postmark. Always decoration, so always hidden from assistive
+   * technology.
+   */
+  'zeno-cancel-lines': ElementComponent<
+    ZenoCancelLines,
+    'amplitude' | 'gap' | 'lines' | 'testId' | 'wavelength' | 'waves',
     Record<never, never>
   >;
   /**
@@ -831,6 +846,46 @@ export interface ZenoElements {
     Record<never, never>
   >;
   /**
+   * A faint paper grain laid over its parent: fractal noise in the ink colour.
+   * Put it inside an element that is positioned (`position: relative`), as
+   * the last child. It is static, hidden from assistive technology and lets
+   * pointer events through to what is under it.
+   */
+  'zeno-paper-grain': ElementComponent<
+    ZenoPaperGrain,
+    'strength' | 'testId',
+    Record<never, never>
+  >;
+  /**
+   * A card laid out like the back of a postcard: a small label across the
+   * top, the message on the left, and on the right a stamp corner with a
+   * postmark over it, above ruled address lines. On a narrow card the two
+   * sides stack.
+   *
+   * Put a `zeno-stamp-frame` (or any artwork) in the `stamp` slot and a
+   * `zeno-postmark` in the `postmark` slot. Each element in the `address`
+   * slot sits on a ruled line. With nothing in it, the card draws
+   * `address-lines` empty lines.
+   */
+  'zeno-postcard': ElementComponent<
+    ZenoPostcard,
+    'addressLines' | 'headerText' | 'testId',
+    Record<never, never>
+  >;
+  /**
+   * A circular postmark: two rings, text along the top and bottom arcs and a
+   * short value in the middle, with optional wavy cancel lines trailing to the
+   * right. Drawn in one ink colour.
+   *
+   * It is decoration by default and hidden from assistive technology. Give it
+   * a `label` to expose it as an image with that name.
+   */
+  'zeno-postmark': ElementComponent<
+    ZenoPostmark,
+    'bottom' | 'cancelLines' | 'center' | 'label' | 'testId' | 'top',
+    Record<never, never>
+  >;
+  /**
    * Shows how much of a task is done.
    */
   'zeno-progress-bar': ElementComponent<
@@ -1030,6 +1085,22 @@ export interface ZenoElements {
   'zeno-spinner': ElementComponent<
     ZenoSpinner,
     'label' | 'size' | 'testId' | 'variant',
+    Record<never, never>
+  >;
+  /**
+   * A perforated postage-stamp frame around a picture or anything else.
+   *
+   * The frame keeps the aspect ratio of `width` and `height` and scales to the
+   * width it is given, so the perforations stay round at every size. With an
+   * `inset` the content sits on stamp paper inside a hairline perforated edge,
+   * with room for a `footer` strip below it. With `inset="0"` the content
+   * itself is cut to the perforated shape, edge to edge.
+   *
+   * The frame is decoration. Give a picture inside it its own alt text.
+   */
+  'zeno-stamp-frame': ElementComponent<
+    ZenoStampFrame,
+    'footerHeight' | 'height' | 'inset' | 'radius' | 'testId' | 'width',
     Record<never, never>
   >;
   /**
