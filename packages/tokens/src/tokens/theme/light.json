@@ -10,6 +10,10 @@
         "$value": "{palette.gray.0}",
         "$description": "Cards, fields, menus and dialogs."
       },
+      "paper": {
+        "$value": "{palette.gray.50}",
+        "$description": "Stationery: the background of editorial and guest-facing pages. A brand theme gives it a warm tint."
+      },
       "subtle": {
         "$value": "{palette.gray.100}",
         "$description": "A quiet fill: table headers, wells, secondary panels."

@@ -1,0 +1,275 @@
+{
+  "palette": {
+    "$type": "color",
+    "rose": {
+      "$description": "Addressed dusty rose. 600 (#a65a65) is the brand colour.",
+      "50": {
+        "$value": "#fcf6f7"
+      },
+      "100": {
+        "$value": "#f6e3e6"
+      },
+      "200": {
+        "$value": "#ebc7ce"
+      },
+      "300": {
+        "$value": "#dfaab4"
+      },
+      "400": {
+        "$value": "#d48d99"
+      },
+      "500": {
+        "$value": "#c57b85"
+      },
+      "600": {
+        "$value": "#a65a65"
+      },
+      "700": {
+        "$value": "#914652"
+      },
+      "800": {
+        "$value": "#78303c"
+      },
+      "900": {
+        "$value": "#611d28"
+      },
+      "950": {
+        "$value": "#3d0b12"
+      }
+    },
+    "warm": {
+      "$description": "Warm neutrals toward the Addressed ink (#2b2326). Each step has the luminance of the matching Zeno gray, so contrast between steps carries over.",
+      "0": {
+        "$value": "#ffffff"
+      },
+      "50": {
+        "$value": "#fcf9fa"
+      },
+      "100": {
+        "$value": "#f7f3f5"
+      },
+      "150": {
+        "$value": "#f6f2f0"
+      },
+      "200": {
+        "$value": "#ece6e7"
+      },
+      "250": {
+        "$value": "#e6dedf"
+      },
+      "300": {
+        "$value": "#d9d3d5"
+      },
+      "400": {
+        "$value": "#aaa0a3"
+      },
+      "500": {
+        "$value": "#8a7f82"
+      },
+      "600": {
+        "$value": "#5f5458"
+      },
+      "700": {
+        "$value": "#483e41"
+      },
+      "800": {
+        "$value": "#3a3235"
+      },
+      "850": {
+        "$value": "#2a2427"
+      },
+      "900": {
+        "$value": "#221d1f"
+      },
+      "925": {
+        "$value": "#1f1a1c"
+      },
+      "950": {
+        "$value": "#1a1617"
+      },
+      "ink": {
+        "$value": "#2b2326",
+        "$description": "The Addressed ink: text, inverse surfaces and the shadow tint."
+      },
+      "paper": {
+        "$value": "#fbf7f4",
+        "$description": "Addressed paper."
+      }
+    },
+    "sage": {
+      "$description": "Success, from the Addressed green ramp.",
+      "50": {
+        "$value": "#f4f7f3"
+      },
+      "100": {
+        "$value": "#e7eee5"
+      },
+      "200": {
+        "$value": "#d1ddce"
+      },
+      "300": {
+        "$value": "#b4c6af"
+      },
+      "400": {
+        "$value": "#94ab8e"
+      },
+      "500": {
+        "$value": "#748f6f"
+      },
+      "600": {
+        "$value": "#5c7258"
+      },
+      "700": {
+        "$value": "#4a5b47"
+      },
+      "800": {
+        "$value": "#3d4a3a"
+      },
+      "900": {
+        "$value": "#333d31"
+      },
+      "950": {
+        "$value": "#1b221a"
+      }
+    },
+    "ochre": {
+      "$description": "Warning: a postal ochre, quieter than a traffic amber so it sits beside rose.",
+      "50": {
+        "$value": "#fbf6ea"
+      },
+      "100": {
+        "$value": "#f5ead0"
+      },
+      "200": {
+        "$value": "#ead6a6"
+      },
+      "300": {
+        "$value": "#dcbd77"
+      },
+      "400": {
+        "$value": "#c9a14a"
+      },
+      "500": {
+        "$value": "#a9822f"
+      },
+      "600": {
+        "$value": "#8a6a24"
+      },
+      "700": {
+        "$value": "#6e541c"
+      },
+      "800": {
+        "$value": "#554116"
+      },
+      "900": {
+        "$value": "#3e2f10"
+      },
+      "950": {
+        "$value": "#261c09"
+      }
+    },
+    "brick": {
+      "$description": "Danger: a deep brick, kin to the rose rather than a bright red.",
+      "50": {
+        "$value": "#fbf3f1"
+      },
+      "100": {
+        "$value": "#f5e1dc"
+      },
+      "200": {
+        "$value": "#ebc2b8"
+      },
+      "300": {
+        "$value": "#dd9c8e"
+      },
+      "400": {
+        "$value": "#c97564"
+      },
+      "500": {
+        "$value": "#b25a48"
+      },
+      "600": {
+        "$value": "#96432f"
+      },
+      "700": {
+        "$value": "#7c3424"
+      },
+      "800": {
+        "$value": "#63281b"
+      },
+      "900": {
+        "$value": "#4b1d13"
+      },
+      "950": {
+        "$value": "#2e100a"
+      }
+    },
+    "slate": {
+      "$description": "Info: a muted slate blue.",
+      "50": {
+        "$value": "#f3f6f9"
+      },
+      "100": {
+        "$value": "#e2e9f0"
+      },
+      "200": {
+        "$value": "#c6d3e0"
+      },
+      "300": {
+        "$value": "#9fb3c8"
+      },
+      "400": {
+        "$value": "#7792ad"
+      },
+      "500": {
+        "$value": "#5a7795"
+      },
+      "600": {
+        "$value": "#46607c"
+      },
+      "700": {
+        "$value": "#384d64"
+      },
+      "800": {
+        "$value": "#2c3d50"
+      },
+      "900": {
+        "$value": "#212e3c"
+      },
+      "950": {
+        "$value": "#141c25"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Square-ish: controls 6px, cards and panels 4px, nothing rounder than 6px except full.",
+    "lg": {
+      "$value": "6px"
+    },
+    "xl": {
+      "$value": "4px"
+    },
+    "2xl": {
+      "$value": "4px"
+    },
+    "3xl": {
+      "$value": "4px"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "serif": {
+        "$value": [
+          "Newsreader",
+          "Georgia",
+          "Cambria",
+          "Times New Roman",
+          "serif"
+        ],
+        "$description": "Newsreader, by owner decision. Load @usezeno/fonts/newsreader.css (and newsreader-italic.css where names or one-word emphasis need it)."
+      }
+    }
+  }
+}

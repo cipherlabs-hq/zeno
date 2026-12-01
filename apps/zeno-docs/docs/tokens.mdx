@@ -162,11 +162,79 @@ few properties after the Zeno stylesheet:
 Zeno checks its own colour pairs for contrast. It cannot check yours, so test
 any colour you override against the text and backgrounds it appears with.
 
+## Brand themes
+
+A brand theme is a second stylesheet that overrides Zeno's colour, shadow and
+radius tokens, and can add palette families of its own. It cannot invent other
+token names: the build stops if it sets a token Zeno does not define, so
+every element keeps working under it. Each brand is tested against the same
+contrast pairs as Zeno, in light and dark.
+
+`@usezeno/tokens` ships one, `addressed`: the Addressed dusty rose, a warm
+ink in place of black, one hairline per theme, paper surfaces, a brick for
+danger and square-ish corners (controls 6px, cards 4px).
+
+```js
+import '@usezeno/tokens/css';
+import '@usezeno/tokens/themes/addressed.css';
+```
+
+```html
+<html data-brand="addressed"></html>
+```
+
+`data-brand` works on `<html>` or on any element, and follows the same light
+and dark rules as the tokens: the operating system decides, and `data-theme`
+on `<html>`, on the branded element or inside it forces one theme.
+
+## Registers
+
+A register changes type, not colour, so it works under any brand and either
+theme. Load the stylesheet, then set `data-register` on a page or a section:
+
+```js
+import '@usezeno/tokens/registers.css';
+```
+
+| Markup                      | For                       | What changes                                                                                                                                                                   |
+| --------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `data-register="app"`       | the tool: dense views     | Sans only (the display slot points at it), a smaller type scale (14px body), slightly tighter tracking, tabular numerals, 32px controls (28px compact), at least 44px on touch |
+| `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; the paper colour as the background                               |
+
+The register's rules for headings and paragraphs carry no specificity, so a
+class of your own always wins.
+
+The app register sets the control heights on the `--zeno-control-height-*`
+scale that every control reads: 32px by default and 28px compact.
+On a coarse pointer (a touch screen) every control is at least 44px
+(`--zeno-size-target-touch`), so density never costs a tap target.
+
+The editorial register sets only the paper colour. The grain is one element,
+`zeno-paper-grain`: put it at the page root for paper, or over a photo or a
+positioned panel. There is no second texture to keep in step.
+
 ## Fonts
 
-The font tokens name IBM Plex Sans and IBM Plex Mono first, followed by system
-fonts. Zeno ships no font files. Load IBM Plex yourself if you want it. If you
-do not, the system fonts apply.
+The font tokens name IBM Plex Sans, IBM Plex Mono and IBM Plex Serif first,
+followed by system fonts. The files are in a separate package,
+`@usezeno/fonts`, so your own build serves them; nothing comes from a font
+CDN, and `@usezeno/tokens` stays small.
+
+| Import                                 | Loads                                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `@usezeno/fonts/css`                   | IBM Plex Sans (variable, 100 to 700) and Plex Mono 400 and 500, Latin and Latin Extended |
+| `@usezeno/fonts/ibm-plex-serif.css`    | IBM Plex Serif 300, 400 and 400 italic                                                   |
+| `@usezeno/fonts/newsreader.css`        | Newsreader roman, variable weight and optical size, Latin only (the Addressed serif)     |
+| `@usezeno/fonts/newsreader-italic.css` | Newsreader italic, on its own, for pages that need it                                    |
+
+Every face uses `font-display: swap` and a `unicode-range`, so a browser
+downloads a subset only when the page uses its characters. Bundlers that
+handle CSS `url()` (Vite, webpack, Parcel) copy the files into your build.
+
+`--zeno-font-family-display` is the display slot. It points at
+`--zeno-font-family-serif` by default and is meant for large headings on
+editorial pages only: never body text, labels or tables. The app register
+points it at the sans.
 
 ## Contrast
 
