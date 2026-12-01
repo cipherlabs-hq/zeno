@@ -26,6 +26,8 @@ const styles = html`
       color: var(--zeno-color-text-primary);
       font-family: var(--zeno-font-family-sans);
     }
+    /* The register gives the paper colour. Grain is one element,
+       zeno-paper-grain, placed at a real page's root. */
     .specimen[data-register='editorial'] {
       background-color: var(--zeno-color-background-paper);
     }

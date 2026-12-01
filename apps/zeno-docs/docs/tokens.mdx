@@ -196,27 +196,35 @@ theme. Load the stylesheet, then set `data-register` on a page or a section:
 import '@usezeno/tokens/registers.css';
 ```
 
-| Markup                      | For                       | What changes                                                                                                                           |
-| --------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `data-register="app"`       | the tool: dense views     | Sans only (the display slot points at it), a smaller type scale (14px body), slightly tighter tracking, tabular numerals               |
-| `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; paper with a faint grain |
+| Markup                      | For                       | What changes                                                                                                                                                                   |
+| --------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `data-register="app"`       | the tool: dense views     | Sans only (the display slot points at it), a smaller type scale (14px body), slightly tighter tracking, tabular numerals, 32px controls (28px compact), at least 44px on touch |
+| `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; the paper colour as the background                               |
 
 The register's rules for headings and paragraphs carry no specificity, so a
-class of your own always wins. For grain over a photo or a positioned panel,
-use the `zeno-paper-grain` element instead of the page background.
+class of your own always wins.
+
+The app register sets the control heights: 32px by default and 28px compact.
+On a coarse pointer (a touch screen) every control is at least 44px
+(`--zeno-size-target-touch`), so density never costs a tap target.
+
+The editorial register sets only the paper colour. The grain is one element,
+`zeno-paper-grain`: put it at the page root for paper, or over a photo or a
+positioned panel. There is no second texture to keep in step.
 
 ## Fonts
 
 The font tokens name IBM Plex Sans, IBM Plex Mono and IBM Plex Serif first,
-followed by system fonts. `@usezeno/tokens` carries the font files, so your
-own build serves them; nothing comes from a font CDN.
+followed by system fonts. The files are in a separate package,
+`@usezeno/fonts`, so your own build serves them; nothing comes from a font
+CDN, and `@usezeno/tokens` stays small.
 
-| Import                                        | Loads                                                                                    |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `@usezeno/tokens/fonts.css`                   | IBM Plex Sans (variable, 100 to 700) and Plex Mono 400 and 500, Latin and Latin Extended |
-| `@usezeno/tokens/fonts/ibm-plex-serif.css`    | IBM Plex Serif 300, 400 and 400 italic                                                   |
-| `@usezeno/tokens/fonts/newsreader.css`        | Newsreader roman, variable weight and optical size, Latin only (the Addressed serif)     |
-| `@usezeno/tokens/fonts/newsreader-italic.css` | Newsreader italic, on its own, for pages that need it                                    |
+| Import                                 | Loads                                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `@usezeno/fonts/css`                   | IBM Plex Sans (variable, 100 to 700) and Plex Mono 400 and 500, Latin and Latin Extended |
+| `@usezeno/fonts/ibm-plex-serif.css`    | IBM Plex Serif 300, 400 and 400 italic                                                   |
+| `@usezeno/fonts/newsreader.css`        | Newsreader roman, variable weight and optical size, Latin only (the Addressed serif)     |
+| `@usezeno/fonts/newsreader-italic.css` | Newsreader italic, on its own, for pages that need it                                    |
 
 Every face uses `font-display: swap` and a `unicode-range`, so a browser
 downloads a subset only when the page uses its characters. Bundlers that

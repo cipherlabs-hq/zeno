@@ -69,6 +69,10 @@
       "$description": "The smallest pointer target, per WCAG 2.2 success criterion 2.5.8.",
       "min": {
         "$value": "24px"
+      },
+      "touch": {
+        "$value": "44px",
+        "$description": "The smallest target on a coarse pointer (touch), per WCAG 2.2 success criterion 2.5.5 and Apple's 44pt guideline. data-register=\"app\" raises control heights to it on touch screens."
       }
     },
     "measure": {
