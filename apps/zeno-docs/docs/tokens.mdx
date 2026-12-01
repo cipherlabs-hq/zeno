@@ -196,10 +196,10 @@ theme. Load the stylesheet, then set `data-register` on a page or a section:
 import '@usezeno/tokens/registers.css';
 ```
 
-| Markup                      | For                       | What changes                                                                                                                                                                   |
-| --------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `data-register="app"`       | the tool: dense views     | Sans only (the display slot points at it), a smaller type scale (14px body), slightly tighter tracking, tabular numerals, 32px controls (28px compact), at least 44px on touch |
-| `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; the paper colour as the background                               |
+| Markup                      | For                       | What changes                                                                                                                                                                                                                                        |
+| --------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-register="app"`       | the tool: dense views     | Linear's density in IBM Plex Sans: a 13px body on 19.5px at -0.01em, 12px details on 16px, weights 400/510/590, tabular numerals, 28px controls (24px compact), 28px nav rows, 36px table rows, 32px headers; on touch 44px targets and 16px fields |
+| `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; the paper colour as the background                                                                                                    |
 
 The registers' rules that style elements (the register's font and size,
 headings, the 65ch measure, the paper colour) are in the `base` cascade
@@ -209,10 +209,53 @@ you import the file. With Tailwind v4 they join its `base` layer, before
 a heading wins. The `--zeno-*` variables a register sets are not layered, so a
 register on `<html>` overrides the token defaults there.
 
-The app register sets the control heights on the `--zeno-control-height-*`
-scale that every control reads: 32px by default and 28px compact.
+The app register follows Linear's density, in IBM Plex Sans:
+
+- Body text is 13px on a 19.5px line (`--zeno-font-size-md`, line height 1.5)
+  at -0.01em. Details (labels, timestamps, badges, table headers, helper text)
+  are 12px on a 16px line: `--zeno-font-size-detail` and
+  `--zeno-font-line-height-detail`.
+- Weights sit on Plex Sans's variable axis: 400 for body,
+  `--zeno-font-weight-medium` 510 and `--zeno-font-weight-semibold` 590. Load
+  the variable face (`@usezeno/fonts/css`) for those in-between weights.
+- Numerals are tabular.
+- Controls read the `--zeno-control-height-*` scale: 28px by default and 24px
+  compact. Rows for app markup: `--zeno-size-row-nav` 28px,
+  `--zeno-size-row-table` 36px and `--zeno-size-row-table-header` 32px.
+
 On a coarse pointer (a touch screen) every control is at least 44px
-(`--zeno-size-target-touch`), so density never costs a tap target.
+(`--zeno-size-target-touch`), navigation rows are 44px, and text fields use
+at least 16px type (`--zeno-font-size-field-min`), because iOS Safari zooms
+into a field with smaller type. Density never costs a tap target or a
+readable field.
+
+### Type scale per register
+
+Each register has a short type scale, and hierarchy comes from colour before
+size or weight: `--zeno-color-text-primary` for what matters, `-secondary`
+for supporting text and `-tertiary` for metadata. All three pass WCAG AA
+(4.5:1) on the page, surface and subtle backgrounds, and the contrast test
+checks them in every theme. Use the role tokens below, not the raw
+`--zeno-font-size-*` steps, so a product cannot drift back to a dozen sizes.
+
+| Role                       | Default | `app`     | `editorial`                             |
+| -------------------------- | ------- | --------- | --------------------------------------- |
+| `--zeno-font-size-display` | 48px    | = heading | 36 to 56px, fluid, in the display serif |
+| `--zeno-font-size-lead`    | 20px    | = body    | 20px                                    |
+| `--zeno-font-size-heading` | 20px    | 16px      | 24px                                    |
+| `--zeno-font-size-body`    | 16px    | 13px      | 17px                                    |
+| `--zeno-font-size-detail`  | 12px    | 12px      | 14px                                    |
+
+The app uses three sizes: 13 for body, 12 for details and 16 for the one
+heading a view has. Editorial pages use display, lead, body and one small
+size. Weight is for emphasis inside a line (510 and 590 in the app register),
+not for building levels of heading.
+
+Surfaces follow the same restraint. In the app register a card at its default
+elevation has no shadow and a 1px hairline (`--zeno-color-border-hairline`,
+8% ink), and table rows divide with hairlines (`--zeno-color-border-divider`).
+`--zeno-shadow-surface` and `--zeno-color-border-surface` carry the choice, so
+a page can set them back.
 
 ### Dark editorial pages
 
