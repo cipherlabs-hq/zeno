@@ -6,6 +6,7 @@
  */
 
 import { LitElement, type CSSResultGroup, css } from 'lit';
+import { prefersReducedMotion } from '../../../lib/motion.js';
 
 export class ZenoElement extends LitElement {
   /**
@@ -85,10 +86,12 @@ export class ZenoElement extends LitElement {
   testId?: string;
 
   /**
-   * Check if reduced motion is preferred
+   * True when this element should animate as a short crossfade only: the
+   * system asks for reduced motion, or an ancestor sets data-motion="reduce".
+   * An ancestor's data-motion="full" overrides the system.
    */
   protected get prefersReducedMotion(): boolean {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return prefersReducedMotion(this);
   }
 
   /**
