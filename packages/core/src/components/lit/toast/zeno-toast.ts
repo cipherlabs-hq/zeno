@@ -226,7 +226,7 @@ export class ZenoToast extends ZenoElement {
         border-radius: var(--zeno-radius-sm);
         opacity: 0.7;
         transition: opacity var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
         margin-left: var(--zeno-spacing-2);
         flex-shrink: 0;
       }
