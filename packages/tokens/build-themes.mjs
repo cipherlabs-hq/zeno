@@ -245,7 +245,9 @@ const REGISTERS = `/**
  * line at -0.01em, 12px details on a 16px line (--zeno-font-size-detail),
  * weights of 400, 510 and 590 on Plex's variable axis, tabular numerals so
  * counts, prices and dates line up, 28px rows in navigation, 36px table rows
- * under 32px headers (--zeno-size-row-*), and 28px controls, 24px compact.
+ * under 32px headers (--zeno-size-row-*), and 28px controls, 24px compact,
+ * with 14px checkboxes and radios and a 32x18px switch (half the control
+ * height).
  * Surfaces are flat: cards lose their shadow for a 1px hairline
  * (--zeno-color-border-hairline), and table rows divide with hairlines.
  * Hierarchy comes from colour (--zeno-color-text-primary, -secondary,

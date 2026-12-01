@@ -223,6 +223,15 @@ The app register follows Linear's density, in IBM Plex Sans:
   compact. Rows for app markup: `--zeno-size-row-nav` 28px,
   `--zeno-size-row-table` 36px and `--zeno-size-row-table-header` 32px.
 
+The app register sets the control heights on the `--zeno-control-height-*`
+scale that every control reads: 32px by default and 28px compact.
+Checkboxes, radios and switches draw at half the control height, so they
+shrink with it: a 16px checkbox or radio and a 36x20px switch, against 20px
+and 44x24px by default.
+On a coarse pointer (a touch screen) every control is at least 44px
+(`--zeno-size-target-touch`), and a checkbox, radio or switch takes presses
+over at least 44px around it without moving the layout, so density never
+costs a tap target.
 On a coarse pointer (a touch screen) every control is at least 44px
 (`--zeno-size-target-touch`), navigation rows are 44px, and text fields use
 at least 16px type (`--zeno-font-size-field-min`), because iOS Safari zooms

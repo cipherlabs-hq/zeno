@@ -29,9 +29,13 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --checkbox-size-sm: 16px;
-        --checkbox-size-md: 20px;
-        --checkbox-size-lg: 24px;
+        /*
+         * Half the control height, like the field it sits beside: 16, 20 and
+         * 24px by default, 14, 16 and 20px in the app register.
+         */
+        --checkbox-size-sm: calc(var(--zeno-control-height-sm) / 2);
+        --checkbox-size-md: calc(var(--zeno-control-height-md) / 2);
+        --checkbox-size-lg: calc(var(--zeno-control-height-xl) / 2);
         --checkbox-border-width: 2px;
         --checkbox-border-radius: var(--zeno-radius-sm);
         --checkbox-background: var(--zeno-color-background-surface);
@@ -60,6 +64,23 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
         cursor: pointer;
         user-select: none;
         line-height: 1;
+      }
+
+      /*
+       * Touch: the control and its label take presses over at least 44px
+       * each way, centred on them, without changing the layout. The target
+       * overlaps close neighbours rather than pushing them apart.
+       */
+      @media (pointer: coarse) {
+        .checkbox::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: max(100%, var(--zeno-size-target-touch));
+          height: max(100%, var(--zeno-size-target-touch));
+          transform: translate(-50%, -50%);
+        }
       }
 
       .checkbox--disabled {
