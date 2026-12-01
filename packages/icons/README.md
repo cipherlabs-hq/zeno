@@ -1,6 +1,6 @@
 # @usezeno/icons
 
-The postal icon set for Zeno: 68 line icons drawn by hand on a 24px grid, with a
+The postal icon set for Zeno: 77 line icons drawn by hand on a 24px grid, with a
 1.5px stroke and round caps and joins. They are made for 16–24px, where tables,
 buttons and navigation use them.
 
@@ -36,16 +36,19 @@ import { EnvelopeIcon, AssistIcon, Icon } from '@usezeno/icons/react';
 <script type="module">
   import '@usezeno/icons/element';
 </script>
-<zeno-postal-icon name="envelope" size="sm"></zeno-postal-icon>
-<zeno-postal-icon name="pin" size="md" label="Venue address"></zeno-postal-icon>
+<zeno-icon name="envelope" size="sm"></zeno-icon>
+<zeno-icon name="pin" size="md" label="Venue address"></zeno-icon>
 ```
 
-`size` takes `xs` (12px), `sm` (16px), `md` (20px), `lg` (24px) or any CSS length.
-Without a size the icon follows the font size. A React wrapper for the element is
-at `@usezeno/icons/react-element` (`ZenoPostalIcon`).
+`size` takes `xs` (12px), `sm` (16px), `md` (20px), `lg` (24px), a number of pixels
+or any CSS length. Without a size the icon follows the font size. A React wrapper
+for the element is at `@usezeno/icons/react-element` (`ZenoIcon`). The class alone,
+without registering it, is `@usezeno/icons/zeno-icon`.
 
-The element is named `zeno-postal-icon` so it does not clash with `zeno-icon` in
-`@usezeno/core`, which draws the built-in Feather shapes at 2px.
+Before 1.0 `@usezeno/core` also defines `zeno-icon`, with its deprecated 0.1 API on
+top of this one. Whichever loads first keeps the tag, and both draw these icons by
+these names. `<zeno-postal-icon>` (the 0.1 name) and `ZenoPostalIcon` still work, warn
+once outside production, and go at 1.0. See https://zeno.thecipherlabs.com/icons.
 
 ### Anything else
 

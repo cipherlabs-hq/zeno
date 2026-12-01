@@ -409,7 +409,7 @@ export class ZenoStepper extends ZenoElement {
     }
 
     if (status === 'error' && !step.icon) {
-      return html` <zeno-icon name="x" size="16"></zeno-icon> `;
+      return html` <zeno-icon name="close" size="16"></zeno-icon> `;
     }
 
     if (step.icon) {

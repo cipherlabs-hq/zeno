@@ -125,7 +125,7 @@ export class ZenoLink extends ZenoElement {
   override render() {
     const icon = this.external
       ? html`<span class="link__icon" part="icon" aria-hidden="true"
-          ><slot name="icon"><zeno-icon name="external-link"></zeno-icon></slot
+          ><slot name="icon"><zeno-icon name="external"></zeno-icon></slot
         ></span>`
       : html`<slot name="icon"></slot>`;
 

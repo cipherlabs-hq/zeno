@@ -34,6 +34,7 @@ export const check = '<path d="m5 12.6 4.4 4.4L19 7.4"/>';
 export const chevronDown = '<path d="m6 9.5 6 6 6-6"/>';
 export const chevronLeft = '<path d="m14.5 6-6 6 6 6"/>';
 export const chevronRight = '<path d="m9.5 6 6 6-6 6"/>';
+export const chevronUp = '<path d="m6 14.5 6-6 6 6"/>';
 export const clock =
   '<path class="a" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z"/><path d="M12 7.6V12l3 2"/>';
 export const close = '<path d="m6.5 6.5 11 11m0-11-11 11"/>';
@@ -55,6 +56,10 @@ export const eyeOff =
   '<path d="m3.5 3.5 17 17M10 6.2c.6-.1 1.3-.2 2-.2 4 0 7.2 2.1 9.2 6-.6 1.1-1.2 2-2 2.8M14 17.8c-.6.1-1.3.2-2 .2-4 0-7.2-2.1-9.2-6 .7-1.4 1.6-2.6 2.6-3.5M10 10a2.8 2.8 0 0 0 4 4"/>';
 export const eye =
   '<path class="a" d="M2.8 12c2-3.9 5.2-6 9.2-6s7.2 2.1 9.2 6c-2 3.9-5.2 6-9.2 6s-7.2-2.1-9.2-6z"/><path d="M12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/>';
+export const fileText =
+  '<path class="a" d="M13.5 3.5H7.1c-.9 0-1.6.7-1.6 1.6v13.8c0 .9.7 1.6 1.6 1.6h9.8c.9 0 1.6-.7 1.6-1.6V8.5z"/><path d="M13.5 3.5v3.4c0 .9.7 1.6 1.6 1.6h3.4M8.8 12.6h6.4M8.8 15.9h4.2"/>';
+export const file =
+  '<path class="a" d="M13.5 3.5H7.1c-.9 0-1.6.7-1.6 1.6v13.8c0 .9.7 1.6 1.6 1.6h9.8c.9 0 1.6-.7 1.6-1.6V8.5z"/><path d="M13.5 3.5v3.4c0 .9.7 1.6 1.6 1.6h3.4"/>';
 export const firstClass =
   '<path d="M5 5h1.9a1.1 1.1 0 0 0 2.2 0h1.8a1.1 1.1 0 0 0 2.2 0h1.8a1.1 1.1 0 0 0 2.2 0H19v1.9a1.1 1.1 0 0 0 0 2.2v1.8a1.1 1.1 0 0 0 0 2.2v1.8a1.1 1.1 0 0 0 0 2.2V19h-1.9a1.1 1.1 0 0 0-2.2 0h-1.8a1.1 1.1 0 0 0-2.2 0H9.1a1.1 1.1 0 0 0-2.2 0H5v-1.9a1.1 1.1 0 0 0 0-2.2v-1.8a1.1 1.1 0 0 0 0-2.2V9.1a1.1 1.1 0 0 0 0-2.2z"/><path class="a" d="M12 8.6L12.94 10.91L15.42 11.09L13.52 12.69L14.12 15.11L12 13.8L9.88 15.11L10.48 12.69L8.58 11.09L11.06 10.91z"/>';
 export const gift =
@@ -71,6 +76,8 @@ export const heart =
   '<path class="a" d="M12 20c-4.6-3-8-5.9-8-9.4a4.1 4.1 0 0 1 8-1.3 4.1 4.1 0 0 1 8 1.3C20 14.1 16.6 17 12 20z"/>';
 export const help =
   '<path class="a" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z"/><path d="M9.7 9.6a2.4 2.4 0 0 1 4.6.9c0 1.6-2.3 2-2.3 3.4M12 16.6h.01"/>';
+export const image =
+  '<path class="a" d="M5.6 4.5h12.8c.9 0 1.6.7 1.6 1.6v11.8c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6V6.1c0-.9.7-1.6 1.6-1.6z"/><path d="m4.4 17.2 4.5-4.5a1.6 1.6 0 0 1 2.2 0l5.2 5.2M14.4 15.1l1.2-1.2a1.6 1.6 0 0 1 2.2 0l1.8 1.8M8.6 7.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/>';
 export const info =
   '<path class="a" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z"/><path d="M12 11.2v4.8M12 8.1h.01"/>';
 export const key =
@@ -81,9 +88,14 @@ export const mailbox =
   '<path class="a" d="M3.5 18.5v-7.2a4.8 4.8 0 0 1 4.8-4.8h8.2a4 4 0 0 1 4 4v8z"/><path d="M8.3 6.5a4.8 4.8 0 0 1 4.8 4.8v7.2M16.5 12V3.5h3v2.6h-3M11 18.5v3"/>';
 export const meal =
   '<path d="M7 3.5v5.2a2 2 0 0 0 4 0V3.5M9 3.5v17M16.5 20.5v-17c-1.9 1-3 3.2-3 6v3.8h3"/>';
+export const menu = '<path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>';
 export const minus = '<path d="M5 12h14"/>';
+export const moon =
+  '<path class="a" d="M19.6 14.4A7.9 7.9 0 0 1 9.6 4.4a8 8 0 1 0 10 10z"/>';
 export const more =
   '<circle cx="6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.1" fill="currentColor" stroke="none"/>';
+export const music =
+  '<path class="a" d="M6.8 15.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM16.8 13.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z"/><path d="M9 17.5V6.4l10-2v11.1M9 9.4l10-2"/>';
 export const person =
   '<path class="a" d="M12 4.3a3.6 3.6 0 1 1 0 7.2 3.6 3.6 0 0 1 0-7.2z"/><path d="M5.2 20c.5-3.9 3.3-6.2 6.8-6.2s6.3 2.3 6.8 6.2"/>';
 export const phone =
@@ -112,6 +124,8 @@ export const send =
 export const smartphone =
   '<path class="a" d="M6.5 5.2c0-1.2 1-2.2 2.2-2.2h6.6c1.2 0 2.2 1 2.2 2.2v13.6c0 1.2-1 2.2-2.2 2.2H8.7c-1.2 0-2.2-1-2.2-2.2z"/><path d="M10.5 17.9h3"/>';
 export const spinner = '<path d="M20.5 12a8.5 8.5 0 1 1-5.9-8.1"/>';
+export const sun =
+  '<path class="a" d="M12 8.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6z"/><path d="M12 3.5v1.7M12 18.8v1.7M3.5 12h1.7M18.8 12h1.7M6 6l1.2 1.2M16.8 16.8 18 18M6 18l1.2-1.2M16.8 7.2 18 6"/>';
 export const textLines =
   '<path class="a" d="M4 6.3c0-1.2.9-2.1 2.1-2.1 3.9-.2 7.9-.2 11.8 0 1.2 0 2.1.9 2.1 2.1v7.8c0 1.2-.9 2.1-2.1 2.1H9.5l-4.2 3.5c-.5.4-1.3.1-1.3-.6z"/><path d="M8 9.1c2.7-.1 5.3-.1 8 0M8 12.3c1.7-.1 3.3-.1 5 0"/>';
 export const text =
@@ -124,6 +138,8 @@ export const undo =
   '<path d="M9 14.5 4.5 10 9 5.5M4.5 10h10a5 5 0 0 1 0 10H11"/>';
 export const upload =
   '<path d="M4 14.5v3.4c0 .9.7 1.6 1.6 1.6h12.8c.9 0 1.6-.7 1.6-1.6v-3.4"/><path d="M12 14.8V4.4M7.8 8.6 12 4.4l4.2 4.2"/>';
+export const video =
+  '<path class="a" d="M5.1 6.5h8.8c.9 0 1.6.7 1.6 1.6v7.8c0 .9-.7 1.6-1.6 1.6H5.1c-.9 0-1.6-.7-1.6-1.6V8.1c0-.9.7-1.6 1.6-1.6z"/><path d="m15.5 10.5 3.8-2.4c.5-.3 1.2.1 1.2.7v6.4c0 .6-.7 1-1.2.7l-3.8-2.4"/>';
 export const warning =
   '<path class="a" d="M10.3 4.6c.8-1.3 2.6-1.3 3.4 0l6.9 12c.7 1.3-.2 2.9-1.7 2.9H5.1c-1.5 0-2.4-1.6-1.7-2.9z"/><path d="M12 9.4v4.1M12 16.6h.01"/>';
 export const xCircle =

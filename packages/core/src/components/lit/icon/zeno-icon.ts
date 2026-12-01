@@ -1,24 +1,71 @@
-import { html, css, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { html, css, nothing, type PropertyValues } from 'lit';
+import { property } from 'lit/decorators.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import {
+  activeMarkup,
+  icons as postalIcons,
+  type IconName,
+} from '@usezeno/icons';
+import { ZenoIcon as PostalIcon, warnOnce } from '@usezeno/icons/zeno-icon';
 import { ZenoElement } from '../base/zeno-element.js';
 import type { ComponentSize } from '../types.js';
 import { builtInIcons } from './icon-set.js';
 
-// Icon library registry
+// Icon library registry: icons added with registerIcons(), then the Feather
+// built-ins. Both are deprecated and go at 1.0.
 const iconRegistry = new Map<string, string>();
 
 /**
- * An icon: one of the registered shapes by `name`, an SVG file by `src`, or
- * a slotted SVG. With a `label` it is announced as an image. Without one it
- * is decoration and hidden from assistive technology.
+ * Names from the Feather set that have a postal drawing under another name.
+ * They draw the postal icon, with a warning to use the new name.
+ */
+export const FEATHER_TO_POSTAL: Readonly<Record<string, IconName>> = {
+  x: 'close',
+  'alert-triangle': 'warning',
+  'alert-circle': 'alert',
+  'external-link': 'external',
+  'more-horizontal': 'more',
+  user: 'person',
+  'upload-cloud': 'upload',
+  'help-circle': 'help',
+  'map-pin': 'pin',
+  mail: 'envelope',
+  'refresh-cw': 'refresh',
+  film: 'video',
+};
+
+const NAMED_SIZES = new Set(['xs', 'sm', 'md', 'lg', 'xl']);
+
+const isPostal = (name: string): name is IconName =>
+  Object.hasOwn(postalIcons, name);
+
+const deprecated = (what: string) =>
+  warnOnce(
+    `zeno-icon from @usezeno/core: ${what} is deprecated and will be removed in Zeno 1.0, when zeno-icon comes from @usezeno/icons and draws the postal set only. See https://zeno.thecipherlabs.com/icons.`
+  );
+
+/**
+ * An icon: a postal icon from `@usezeno/icons` by `name`. The Feather
+ * built-ins, registered names, `src`, a slotted SVG, `variant`, `rotate`
+ * and `pulse` still work, and are deprecated.
  *
- * @slot - An inline SVG, used when neither `name` nor `src` is set.
+ * With a `label` it is announced as an image. Without one it is decoration
+ * and hidden from assistive technology.
+ *
+ * Before 1.0 this element, which keeps the 0.1 API, defines `zeno-icon`
+ * when `@usezeno/core` loads first. `@usezeno/icons/element` defines the
+ * postal-only element when it loads first. Both draw the postal set by the
+ * same names.
+ *
+ * @deprecated The `zeno-icon` of `@usezeno/core` (this class, the
+ * `@usezeno/core/icon` entry point and its Feather icons) is removed in 1.0.
+ * Use `zeno-icon` from `@usezeno/icons/element`, which takes the same `name`,
+ * `size`, `label` and `active`.
+ * @slot - An inline SVG, used when neither `name` nor `src` is set. Deprecated.
  * @csspart base
  */
-@customElement('zeno-icon')
-export class ZenoIcon extends ZenoElement {
+export class ZenoIcon extends PostalIcon {
   static override styles = [
     ZenoElement.baseStyles,
     css`
@@ -53,6 +100,7 @@ export class ZenoIcon extends ZenoElement {
 
       /* Icon container */
       .icon {
+        color: var(--icon-color);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -151,52 +199,89 @@ export class ZenoIcon extends ZenoElement {
     `,
   ];
 
-  @property({ reflect: true }) name?: string;
+  /** Test ID for automated testing, as on every Zeno element. */
+  testId?: string;
+
+  /** The icon to draw: a postal icon name. */
+  @property({ reflect: true }) override name = '';
   /**
-   * A named size that follows the font size (`xs` to `xl`), or a number of
-   * pixels such as `16`.
+   * A named size that follows the font size (`xs` to `xl`), a number of
+   * pixels such as `16`, or any CSS length.
    */
-  @property({ reflect: true }) size: ComponentSize | `${number}` = 'md';
+  @property({ reflect: true }) override size:
+    ComponentSize | `${number}` | (string & {}) = 'md';
+  /** Accessible name. Leave empty for a decorative icon. */
+  @property() override label = '';
+  /** Fill the postal icon's accent area. */
+  @property({ type: Boolean, reflect: true }) override active = false;
+  /** @deprecated Postal icons are line art only. Removed in 1.0. */
   @property({ reflect: true }) variant: 'outline' | 'fill' | 'both' = 'outline';
+  /** @deprecated Use `zeno-spinner` for progress. Removed in 1.0. */
   @property({ type: Boolean, reflect: true }) rotate = false;
+  /** @deprecated Removed in 1.0. */
   @property({ type: Boolean, reflect: true }) pulse = false;
+  /**
+   * An SVG file, drawn in the text colour.
+   * @deprecated Use an `<img>` or an inline SVG. Removed in 1.0.
+   */
   @property() src?: string;
-  @property() label?: string;
 
   /**
-   * Register an icon in the global registry
+   * Register an icon in the global registry.
+   * @deprecated Draw it in `@usezeno/icons`, or use your own SVG. Removed in 1.0.
    */
   static registerIcon(name: string, svg: string): void {
+    deprecated('ZenoIcon.registerIcon()');
     iconRegistry.set(name, svg);
   }
 
   /**
-   * Register multiple icons
+   * Register several icons.
+   * @deprecated Draw them in `@usezeno/icons`, or use your own SVG. Removed in 1.0.
    */
   static registerIcons(icons: Record<string, string>): void {
+    deprecated('ZenoIcon.registerIcons()');
     Object.entries(icons).forEach(([name, svg]) => {
       iconRegistry.set(name, svg);
     });
   }
 
   /**
-   * Get an icon from the registry
+   * An icon from the registry.
+   * @deprecated Removed in 1.0.
    */
   static getIcon(name: string): string | undefined {
     return iconRegistry.get(name);
   }
 
   /**
-   * Clear all registered icons
+   * Clear all registered icons.
+   * @deprecated Removed in 1.0.
    */
   static clearIcons(): void {
     iconRegistry.clear();
   }
 
-  /** The size in pixels when `size` is a number. */
-  private get pixelSize(): number | undefined {
+  /**
+   * The size to set inline: pixels when `size` is a number, or any other
+   * CSS length as `@usezeno/icons` takes it. Named sizes are in the styles.
+   */
+  private get inlineSize(): string | undefined {
+    if (!this.size || NAMED_SIZES.has(this.size)) return undefined;
     const pixels = Number(this.size);
-    return Number.isFinite(pixels) && pixels > 0 ? pixels : undefined;
+    if (Number.isFinite(pixels)) return pixels > 0 ? `${pixels}px` : undefined;
+    return this.size;
+  }
+
+  // The postal element sets its size on the host; this one sizes
+  // itself with --icon-size, as in 0.1.
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('variant') && this.variant !== 'outline') {
+      deprecated(`variant="${this.variant}"`);
+    }
+    if (changed.has('rotate') && this.rotate) deprecated('rotate');
+    if (changed.has('pulse') && this.pulse) deprecated('pulse');
+    if (changed.has('src') && this.src) deprecated('src');
   }
 
   override render() {
@@ -205,7 +290,7 @@ export class ZenoIcon extends ZenoElement {
       <span
         part="base"
         class="icon"
-        style=${this.pixelSize ? `--icon-size: ${this.pixelSize}px` : nothing}
+        style=${this.inlineSize ? `--icon-size: ${this.inlineSize}` : nothing}
         role=${name ? 'img' : nothing}
         aria-label=${name || nothing}
         aria-hidden=${name ? nothing : 'true'}
@@ -228,19 +313,66 @@ export class ZenoIcon extends ZenoElement {
         style=${styleMap({ '--icon-image': `url("${url}")` })}
       ></span>`;
     }
+    const postal = this.postalName();
+    if (postal) {
+      const markup = this.active
+        ? activeMarkup(postalIcons[postal])
+        : postalIcons[postal];
+      return html`<svg
+        class="icon__postal"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        ${unsafeSVG(markup)}
+      </svg>`;
+    }
     const shapes = this.name ? iconRegistry.get(this.name) : undefined;
     if (shapes) {
+      if (Object.hasOwn(builtInIcons, this.name)) {
+        deprecated(
+          `the Feather icon "${this.name}", which has no postal drawing,`
+        );
+      }
       return html`<svg viewBox="0 0 24 24">${unsafeSVG(shapes)}</svg>`;
     }
-    return html`<slot></slot>`;
+    return html`<slot @slotchange=${this.handleSlotChange}></slot>`;
+  }
+
+  /** The postal icon `name` draws, directly or by its Feather name. */
+  private postalName(): IconName | undefined {
+    if (!this.name) return undefined;
+    // A name registered by the app keeps its own drawing.
+    if (
+      iconRegistry.has(this.name) &&
+      !Object.hasOwn(builtInIcons, this.name)
+    ) {
+      return undefined;
+    }
+    if (isPostal(this.name)) return this.name;
+    const renamed = FEATHER_TO_POSTAL[this.name];
+    if (renamed) {
+      deprecated(`the name "${this.name}" (use "${renamed}")`);
+    }
+    return renamed;
+  }
+
+  private handleSlotChange(event: Event): void {
+    const slot = event.target as HTMLSlotElement;
+    if (slot.assignedNodes().length > 0) deprecated('a slotted SVG');
   }
 }
 
-// The built-in set. Elements such as zeno-alert and zeno-input use these names.
-ZenoIcon.registerIcons(builtInIcons);
+// The Feather set, for names the postal set does not draw. Deprecated.
+for (const [name, svg] of Object.entries(builtInIcons)) {
+  iconRegistry.set(name, svg);
+}
 
-declare global {
-  interface HTMLElementTagNameMap {
-    'zeno-icon': ZenoIcon;
-  }
+// Before 1.0 two packages define zeno-icon. Whichever loads first keeps the
+// tag: this element, or the postal-only one from @usezeno/icons/element.
+if (!customElements.get('zeno-icon')) {
+  customElements.define('zeno-icon', ZenoIcon);
 }

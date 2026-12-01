@@ -759,12 +759,23 @@ export interface ZenoElements {
     }
   >;
   /**
-   * An icon: one of the registered shapes by `name`, an SVG file by `src`, or
-   * a slotted SVG. With a `label` it is announced as an image. Without one it
-   * is decoration and hidden from assistive technology.
+   * An icon: a postal icon from `@usezeno/icons` by `name`. The Feather
+   * built-ins, registered names, `src`, a slotted SVG, `variant`, `rotate`
+   * and `pulse` still work, and are deprecated.
+   *
+   * With a `label` it is announced as an image. Without one it is decoration
+   * and hidden from assistive technology.
+   *
+   * Before 1.0 this element, which keeps the 0.1 API, defines `zeno-icon`
+   * when `@usezeno/core` loads first. `@usezeno/icons/element` defines the
+   * postal-only element when it loads first. Both draw the postal set by the
+   * same names.
+   *
+   * @deprecated The `zeno-icon` of `@usezeno/core` (this class, the `@usezeno/core/icon` entry point and its Feather icons) is removed in 1.0. Use `zeno-icon` from `@usezeno/icons/element`, which takes the same `name`, `size`, `label` and `active`.
    */
   'zeno-icon': ElementComponent<
     ZenoIcon,
+    | 'active'
     | 'label'
     | 'name'
     | 'pulse'

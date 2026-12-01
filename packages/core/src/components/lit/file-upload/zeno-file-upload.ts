@@ -678,7 +678,7 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
       case 'image':
         return 'image';
       case 'video':
-        return 'film';
+        return 'video';
       case 'audio':
         return 'music';
       case 'text':
@@ -760,7 +760,7 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
           aria-label="Remove ${file.file.name}"
           @click=${() => this.removeFile(file.id)}
         >
-          <zeno-icon name="x" size="16"></zeno-icon>
+          <zeno-icon name="close" size="16"></zeno-icon>
         </button>
       </div>
     `;
@@ -811,7 +811,7 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
           @drop=${this.handleDrop}
         >
           <span class="upload__icon" part="icon">
-            <zeno-icon name="upload-cloud" size="48"></zeno-icon>
+            <zeno-icon name="upload" size="48"></zeno-icon>
           </span>
 
           <div class="upload__text" part="text">

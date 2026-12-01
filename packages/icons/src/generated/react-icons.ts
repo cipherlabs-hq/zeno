@@ -53,6 +53,10 @@ export const ChevronRightIcon = /*#__PURE__*/ createIcon(
   'chevron-right',
   markup.chevronRight
 );
+export const ChevronUpIcon = /*#__PURE__*/ createIcon(
+  'chevron-up',
+  markup.chevronUp
+);
 export const ClockIcon = /*#__PURE__*/ createIcon('clock', markup.clock);
 export const CloseIcon = /*#__PURE__*/ createIcon('close', markup.close);
 export const CopyIcon = /*#__PURE__*/ createIcon('copy', markup.copy);
@@ -79,6 +83,11 @@ export const ExternalIcon = /*#__PURE__*/ createIcon(
 );
 export const EyeOffIcon = /*#__PURE__*/ createIcon('eye-off', markup.eyeOff);
 export const EyeIcon = /*#__PURE__*/ createIcon('eye', markup.eye);
+export const FileTextIcon = /*#__PURE__*/ createIcon(
+  'file-text',
+  markup.fileText
+);
+export const FileIcon = /*#__PURE__*/ createIcon('file', markup.file);
 export const FirstClassIcon = /*#__PURE__*/ createIcon(
   'first-class',
   markup.firstClass
@@ -96,13 +105,17 @@ export const GuestRemoveIcon = /*#__PURE__*/ createIcon(
 export const GuestsIcon = /*#__PURE__*/ createIcon('guests', markup.guests);
 export const HeartIcon = /*#__PURE__*/ createIcon('heart', markup.heart);
 export const HelpIcon = /*#__PURE__*/ createIcon('help', markup.help);
+export const ImageIcon = /*#__PURE__*/ createIcon('image', markup.image);
 export const InfoIcon = /*#__PURE__*/ createIcon('info', markup.info);
 export const KeyIcon = /*#__PURE__*/ createIcon('key', markup.key);
 export const LockIcon = /*#__PURE__*/ createIcon('lock', markup.lock);
 export const MailboxIcon = /*#__PURE__*/ createIcon('mailbox', markup.mailbox);
 export const MealIcon = /*#__PURE__*/ createIcon('meal', markup.meal);
+export const MenuIcon = /*#__PURE__*/ createIcon('menu', markup.menu);
 export const MinusIcon = /*#__PURE__*/ createIcon('minus', markup.minus);
+export const MoonIcon = /*#__PURE__*/ createIcon('moon', markup.moon);
 export const MoreIcon = /*#__PURE__*/ createIcon('more', markup.more);
+export const MusicIcon = /*#__PURE__*/ createIcon('music', markup.music);
 export const PersonIcon = /*#__PURE__*/ createIcon('person', markup.person);
 export const PhoneIcon = /*#__PURE__*/ createIcon('phone', markup.phone);
 export const PhotoAddIcon = /*#__PURE__*/ createIcon(
@@ -130,6 +143,7 @@ export const SmartphoneIcon = /*#__PURE__*/ createIcon(
   markup.smartphone
 );
 export const SpinnerIcon = /*#__PURE__*/ createIcon('spinner', markup.spinner);
+export const SunIcon = /*#__PURE__*/ createIcon('sun', markup.sun);
 export const TextLinesIcon = /*#__PURE__*/ createIcon(
   'text-lines',
   markup.textLines
@@ -139,5 +153,6 @@ export const ToastIcon = /*#__PURE__*/ createIcon('toast', markup.toast);
 export const TrashIcon = /*#__PURE__*/ createIcon('trash', markup.trash);
 export const UndoIcon = /*#__PURE__*/ createIcon('undo', markup.undo);
 export const UploadIcon = /*#__PURE__*/ createIcon('upload', markup.upload);
+export const VideoIcon = /*#__PURE__*/ createIcon('video', markup.video);
 export const WarningIcon = /*#__PURE__*/ createIcon('warning', markup.warning);
 export const XCircleIcon = /*#__PURE__*/ createIcon('x-circle', markup.xCircle);

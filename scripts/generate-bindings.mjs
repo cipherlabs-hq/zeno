@@ -48,7 +48,15 @@ async function readElements() {
       elements.push({
         tagName: declaration.tagName,
         className: declaration.name,
-        description: (declaration.description ?? '').trim(),
+        // A deprecated element says so in every binding, where editors show it.
+        description: [
+          (declaration.description ?? '').trim(),
+          declaration.deprecated
+            ? `@deprecated${typeof declaration.deprecated === 'string' ? ` ${declaration.deprecated}` : ''}`
+            : '',
+        ]
+          .filter(Boolean)
+          .join('\n\n'),
         properties: fields.map(field => field.name).sort(),
         // Attributes whose name differs from the property's, for frameworks
         // where markup is written with attribute names.

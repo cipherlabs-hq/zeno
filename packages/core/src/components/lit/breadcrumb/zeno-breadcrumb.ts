@@ -380,7 +380,7 @@ export class ZenoBreadcrumb extends ZenoElement {
                       aria-label="Show more breadcrumb items"
                       @click=${this.handleCollapsedClick}
                     >
-                      <zeno-icon name="more-horizontal" size="16"></zeno-icon>
+                      <zeno-icon name="more" size="16"></zeno-icon>
                     </button>
                     <span
                       class="breadcrumb__separator"

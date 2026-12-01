@@ -61,6 +61,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@usezeno/icons": "workspace:*",
     "@usezeno/tokens": "workspace:*",
     "lit": "^3.3.3",
     "motion": "^14.14.0",

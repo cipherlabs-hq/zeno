@@ -1,19 +1,30 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { icons as postalIcons } from '@usezeno/icons';
+import { ZenoIcon as PostalIcon } from '@usezeno/icons/zeno-icon';
 import { expectAccessible, mount } from './helpers.js';
-import type { ZenoIcon } from '../../src/components/lit/icon/zeno-icon.js';
+import {
+  FEATHER_TO_POSTAL,
+  ZenoIcon,
+} from '../../src/components/lit/icon/zeno-icon.js';
 
 const base = (icon: ZenoIcon) =>
   icon.shadowRoot!.querySelector<HTMLElement>('[part="base"]')!;
 
 describe('zeno-icon', () => {
-  it('draws a registered icon by name, at the size of the text', async () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('draws the postal icon by name, at the size of the text', async () => {
     const main = await mount(
       '<p style="font-size: 20px"><zeno-icon name="check"></zeno-icon></p>'
     );
     const icon = main.querySelector<ZenoIcon>('zeno-icon')!;
+    expect(icon).toBeInstanceOf(PostalIcon);
     const drawing = icon.shadowRoot!.querySelector('svg')!;
     expect(drawing.namespaceURI).toBe('http://www.w3.org/2000/svg');
-    expect(drawing.querySelector('polyline')).not.toBeNull();
+    expect(drawing.getAttribute('stroke-width')).toBe('1.5');
+    expect(postalIcons.check).toContain(
+      drawing.querySelector('path')!.getAttribute('d')
+    );
     const box = drawing.getBoundingClientRect();
     expect(box.width).toBe(25);
     expect(box.height).toBe(25);
@@ -70,5 +81,106 @@ describe('zeno-icon', () => {
     expect(getComputedStyle(image).maskImage).toMatch(
       /^url\(".*a%22\)\.png"\)$/
     );
+  });
+
+  it('draws every name the Zeno elements use from the postal set', async () => {
+    const used = [
+      'calendar',
+      'check',
+      'check-circle',
+      'chevron-down',
+      'chevron-left',
+      'chevron-right',
+      'chevron-up',
+      'close',
+      'copy',
+      'external',
+      'eye',
+      'eye-off',
+      'file',
+      'file-text',
+      'image',
+      'info',
+      'menu',
+      'moon',
+      'more',
+      'music',
+      'person',
+      'search',
+      'sun',
+      'upload',
+      'video',
+      'warning',
+      'alert',
+      'x-circle',
+    ];
+    for (const name of used) expect(Object.keys(postalIcons)).toContain(name);
+  });
+
+  it('draws a Feather name with a postal drawing, and warns once', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const main = await mount(
+      '<zeno-icon name="alert-triangle"></zeno-icon><zeno-icon name="alert-triangle"></zeno-icon>'
+    );
+    const icon = main.querySelector<ZenoIcon>('zeno-icon')!;
+    const path = icon.shadowRoot!.querySelector('svg path')!;
+    expect(postalIcons[FEATHER_TO_POSTAL['alert-triangle']]).toContain(
+      path.getAttribute('d')
+    );
+    const messages = warn.mock.calls.map(call => String(call[0]));
+    expect(
+      messages.filter(message => message.includes('"alert-triangle"'))
+    ).toHaveLength(1);
+  });
+
+  it('still draws a Feather icon with no postal drawing, deprecated', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const main = await mount(
+      '<zeno-icon name="film-reel-x"></zeno-icon><zeno-icon name="filter"></zeno-icon>'
+    );
+    const filter = main.querySelectorAll<ZenoIcon>('zeno-icon')[1];
+    const drawing = filter.shadowRoot!.querySelector('svg')!;
+    expect(drawing.hasAttribute('stroke-width')).toBe(false);
+    expect(drawing.innerHTML).toContain('polygon');
+    expect(
+      warn.mock.calls.some(call => String(call[0]).includes('"filter"'))
+    ).toBe(true);
+  });
+
+  it('keeps an app-registered name over the postal drawing', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    ZenoIcon.registerIcon('pin', '<rect width="4" height="4"></rect>');
+    try {
+      const main = await mount('<zeno-icon name="pin"></zeno-icon>');
+      const icon = main.querySelector<ZenoIcon>('zeno-icon')!;
+      expect(icon.shadowRoot!.querySelector('rect')).not.toBeNull();
+    } finally {
+      ZenoIcon.clearIcons();
+      // Put the Feather set back for the other tests.
+      const { builtInIcons } =
+        await import('../../src/components/lit/icon/icon-set.js');
+      for (const [name, svg] of Object.entries(builtInIcons)) {
+        if (!ZenoIcon.getIcon(name)) ZenoIcon.registerIcon(name, svg);
+      }
+    }
+  });
+
+  it('fills the accent area when active', async () => {
+    const main = await mount('<zeno-icon name="envelope" active></zeno-icon>');
+    const icon = main.querySelector<ZenoIcon>('zeno-icon')!;
+    const accent = icon.shadowRoot!.querySelector('.a')!;
+    expect(accent.getAttribute('fill')).toContain('--zeno-icon-accent');
+  });
+
+  it('shares the tag with @usezeno/icons/element without a clash', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await import('@usezeno/icons/element');
+    expect(customElements.get('zeno-icon')).toBe(ZenoIcon);
+    const main = await mount(
+      '<zeno-postal-icon name="envelope" size="16"></zeno-postal-icon>'
+    );
+    const old = main.querySelector('zeno-postal-icon')!;
+    expect(old).toBeInstanceOf(PostalIcon);
+    expect(old.getBoundingClientRect().width).toBe(16);
   });
 });

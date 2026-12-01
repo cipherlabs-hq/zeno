@@ -1,7 +1,7 @@
 {
   "name": "@usezeno/icons",
   "version": "0.1.0",
-  "description": "Zeno postal icons: hand-drawn 24px line icons as a web component, React components, a sprite and raw SVG",
+  "description": "Zeno postal icons: hand-drawn 24px line icons as the zeno-icon web component, React components, a sprite and raw SVG",
   "license": "MIT",
   "homepage": "https://zeno.thecipherlabs.com",
   "repository": {
@@ -36,6 +36,10 @@
     "./element": {
       "types": "./dist/element.d.ts",
       "default": "./dist/element.js"
+    },
+    "./zeno-icon": {
+      "types": "./dist/zeno-icon.d.ts",
+      "default": "./dist/zeno-icon.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",

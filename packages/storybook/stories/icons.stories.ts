@@ -19,18 +19,18 @@ const replaces = (name: string) =>
 
 const meta = {
   title: 'Foundations/Icons',
-  component: 'zeno-postal-icon',
+  component: 'zeno-icon',
   render: args => html`
-    <zeno-postal-icon
+    <zeno-icon
       name=${args.name}
       size=${args.size}
       ?active=${args.active}
       label=${args.label}
-    ></zeno-postal-icon>
+    ></zeno-icon>
   `,
   argTypes: {
     name: { control: 'select', options: [...iconNames] },
-    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', '48px'] },
+    size: { control: 'select', options: ['16', '20', '24', '48px'] },
   },
   args: { name: 'envelope', size: '48px', active: false, label: '' },
 } satisfies Meta<IconArgs>;
@@ -76,14 +76,10 @@ export const Grid: Story = {
         name => html`
           <div class="zi-cell">
             <div class="zi-sizes">
-              <zeno-postal-icon name=${name} size="lg"></zeno-postal-icon>
-              <zeno-postal-icon name=${name} size="md"></zeno-postal-icon>
-              <zeno-postal-icon name=${name} size="sm"></zeno-postal-icon>
-              <zeno-postal-icon
-                name=${name}
-                size="lg"
-                active
-              ></zeno-postal-icon>
+              <zeno-icon name=${name} size="24"></zeno-icon>
+              <zeno-icon name=${name} size="20"></zeno-icon>
+              <zeno-icon name=${name} size="16"></zeno-icon>
+              <zeno-icon name=${name} size="24" active></zeno-icon>
             </div>
             <div class="zi-name">${name}</div>
             <div class="zi-from">${replaces(name)}</div>
@@ -98,7 +94,7 @@ export const Grid: Story = {
 export const At16px: Story = {
   render: () => html`
     <div style="display:flex;flex-wrap:wrap;gap:12px;max-width:720px">
-      ${iconNames.map(name => html`<zeno-postal-icon name=${name} size="sm" title=${name}></zeno-postal-icon>`)}
+      ${iconNames.map(name => html`<zeno-icon name=${name} size="16" title=${name}></zeno-icon>`)}
     </div>
   `,
 };
@@ -108,18 +104,14 @@ export const SparklesReplacements: Story = {
   render: () => html`
     <div style="display:grid;gap:12px;max-width:520px">
       <p style="display:flex;gap:8px;align-items:center;margin:0">
-        <zeno-postal-icon name="assist" size="md" active></zeno-postal-icon>
+        <zeno-icon name="assist" size="20" active></zeno-icon>
         <span
           ><strong>assist</strong>: Stamp drafts a reply, suggests seats,
           answers a guest.</span
         >
       </p>
       <p style="display:flex;gap:8px;align-items:center;margin:0">
-        <zeno-postal-icon
-          name="first-class"
-          size="md"
-          active
-        ></zeno-postal-icon>
+        <zeno-icon name="first-class" size="20" active></zeno-icon>
         <span><strong>first-class</strong>: a paid upgrade or add-on.</span>
       </p>
     </div>
