@@ -19,3 +19,4 @@ export * from './lib/motion-presets.js';
 export * from './lib/motion-config.js';
 export * from './lib/motion.js';
 export * from './lib/command-search.js';
+export * from './lib/postal-geometry.js';
