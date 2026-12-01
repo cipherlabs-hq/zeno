@@ -1603,8 +1603,15 @@ export interface ZenoElements {
    */
   'zeno-tooltip': ElementProps<
     ZenoTooltip,
-    'content' | 'delay' | 'disabled' | 'placement' | 'testId',
+    | 'content'
+    | 'delay'
+    | 'disabled'
+    | 'group'
+    | 'placement'
+    | 'skipDelay'
+    | 'testId',
     {
+      'skip-delay'?: ZenoTooltip['skipDelay'];
       /**
        * The tooltip appeared.
        */

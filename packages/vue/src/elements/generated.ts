@@ -1494,7 +1494,13 @@ export interface ZenoElements {
    */
   'zeno-tooltip': ElementComponent<
     ZenoTooltip,
-    'content' | 'delay' | 'disabled' | 'placement' | 'testId',
+    | 'content'
+    | 'delay'
+    | 'disabled'
+    | 'group'
+    | 'placement'
+    | 'skipDelay'
+    | 'testId',
     {
       /**
        * The tooltip appeared.
