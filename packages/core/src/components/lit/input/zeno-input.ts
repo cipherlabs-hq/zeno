@@ -71,7 +71,7 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
         background: var(--input-background);
         color: var(--input-text-color);
         font-family: var(--zeno-font-family-sans);
-        font-size: var(--input-font-size);
+        font-size: max(var(--input-font-size), var(--zeno-font-size-field-min));
         line-height: 1.5;
         transition: var(--_motion-control);
         -webkit-appearance: none;
@@ -86,7 +86,10 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
       /* Size variants */
       .input--sm {
         height: var(--input-height-sm);
-        font-size: var(--zeno-font-size-sm);
+        font-size: max(
+          var(--zeno-font-size-sm),
+          var(--zeno-font-size-field-min)
+        );
       }
 
       .input--md {
@@ -95,7 +98,10 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
 
       .input--lg {
         height: var(--input-height-lg);
-        font-size: var(--zeno-font-size-lg);
+        font-size: max(
+          var(--zeno-font-size-lg),
+          var(--zeno-font-size-field-min)
+        );
       }
 
       /* Variant styles */

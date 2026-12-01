@@ -74,7 +74,6 @@ export { ZenoTabs } from './tabs/zeno-tabs.js';
 export { ZenoTag } from './tag/zeno-tag.js';
 export { ZenoTextarea } from './textarea/zeno-textarea.js';
 export { ZenoThemeToggle } from './theme-toggle/zeno-theme-toggle.js';
-export { ZenoToast } from './toast/zeno-toast.js';
 export { ZenoToggletip } from './toggletip/zeno-toggletip.js';
 export { ZenoToaster } from './toaster/zeno-toaster.js';
 export { ZenoTooltip } from './tooltip/zeno-tooltip.js';

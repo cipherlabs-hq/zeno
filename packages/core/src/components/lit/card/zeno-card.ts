@@ -52,8 +52,15 @@ export class ZenoCard extends ZenoElement {
         box-shadow: none;
       }
 
+      /*
+       * The default elevation reads the surface tokens: a light shadow, or
+       * in data-register="app" no shadow and a 1px hairline. The outline is
+       * inset, so it never moves the layout.
+       */
       .card--elevation-1 {
-        box-shadow: var(--zeno-shadow-xs);
+        box-shadow: var(--zeno-shadow-surface);
+        outline: 1px solid var(--zeno-color-border-surface);
+        outline-offset: -1px;
       }
 
       .card--elevation-2 {

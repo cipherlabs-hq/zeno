@@ -49,7 +49,10 @@ function loadMotion(): Promise<MotionModule> {
  * page stays usable and focus is not trapped, so a list beside it can drive
  * what it shows (Linear's issue peek). Focus moves into the panel only when
  * it opens, and Escape closes it from anywhere. Below 40rem a peek sheet is
- * still a modal bottom sheet.
+ * still a modal bottom sheet. An open sheet follows the window: crossing
+ * 40rem turns the panel into a bottom sheet, or back, without closing it.
+ * Focus inside it stays on the same element; a peek panel that becomes a
+ * modal bottom sheet takes focus in if the page had it.
  *
  * A release carries its speed: a flick moves one snap point or closes, and
  * the sheet settles with a spring. Under reduced motion it moves at once.
@@ -115,7 +118,9 @@ export class ZenoSheet extends ZenoDialogElement {
         }
       }
 
-      dialog[data-dragging] {
+      dialog[data-dragging],
+      dialog[data-switching],
+      dialog[data-switching]::backdrop {
         transition: none;
       }
 
@@ -260,6 +265,8 @@ export class ZenoSheet extends ZenoDialogElement {
     this.dialog.addEventListener('pointerup', this.handleSheetPointerUp);
     this.dialog.addEventListener('pointercancel', this.handleSheetPointerUp);
     this.dialog.addEventListener('close', () => {
+      // Open again: setModal() reopened it, nothing closed.
+      if (this.dialog.open) return;
       this.resetOffset();
       this.afterPeekClose();
     });
@@ -286,6 +293,12 @@ export class ZenoSheet extends ZenoDialogElement {
         changed.has('placement'))
     ) {
       this.layoutSnaps();
+    }
+    if (
+      !changed.has('open') &&
+      (changed.has('narrow') || changed.has('placement') || changed.has('peek'))
+    ) {
+      this.followMode();
     }
     if (changed.has('activeSnap') && this.open && !this.drag?.dragging) {
       const target = this.snapOffsets()[this.activeSnap];
@@ -314,6 +327,32 @@ export class ZenoSheet extends ZenoDialogElement {
     (first ?? this.dialog).focus();
     document.addEventListener('keydown', this.handlePeekKeyDown);
     this.emitEvent('open');
+  }
+
+  /**
+   * An open sheet whose mode changed (the window crossed 40rem, or
+   * `placement` or `peek` changed): a peek panel is not modal, everything
+   * else is. Swaps in place, with no entrance.
+   */
+  private followMode(): void {
+    if (!this.open || !this.dialog?.open) return;
+    const modal = !this.isPeek;
+    if (this.dialog.matches(':modal') === modal) return;
+    this.settling?.stop();
+    this.drag = undefined;
+    this.dialog.removeAttribute('data-dragging');
+    this.dialog.toggleAttribute('data-switching', true);
+    if (modal) {
+      document.removeEventListener('keydown', this.handlePeekKeyDown);
+    } else {
+      document.addEventListener('keydown', this.handlePeekKeyDown);
+    }
+    this.setModal(modal);
+    // Two frames: the first style pass after the swap must see no
+    // transition, or the entrance would play again.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => this.dialog.removeAttribute('data-switching'))
+    );
   }
 
   private afterPeekClose(): void {

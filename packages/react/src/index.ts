@@ -74,7 +74,6 @@ export {
   ZenoThemeToggle,
   type ZenoThemeToggleElement,
 } from './theme-toggle.js';
-export { ZenoToast, type ZenoToastElement } from './toast.js';
 export { ZenoToaster, type ZenoToasterElement } from './toaster.js';
 export { ZenoToggletip, type ZenoToggletipElement } from './toggletip.js';
 export { ZenoTooltip, type ZenoTooltipElement } from './tooltip.js';

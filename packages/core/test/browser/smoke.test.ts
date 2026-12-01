@@ -51,7 +51,6 @@ const tags = [
   'tag',
   'textarea',
   'theme-toggle',
-  'toast',
   'toaster',
   'toggletip',
   'tooltip',
