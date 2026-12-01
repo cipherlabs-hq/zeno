@@ -65,6 +65,7 @@ for (const button of document.querySelectorAll('zeno-button')) {
   accessibility: [
     'Built on a native modal `<dialog>`, like `zeno-modal` and `zeno-drawer`: focus moves in, the page behind is inert, and focus goes back on close.',
     'A peek panel is a non-modal `<dialog>`: the page stays reachable by keyboard and pointer. Focus moves into it once, when it opens, and goes back to where it was if it closes while focus is inside.',
+    'An open sheet follows the window across 40rem without closing: a peek panel becomes a modal bottom sheet and back. Focus inside stays on the same element. If the page had focus when the panel becomes modal, focus moves into the sheet, since the page is then inert.',
     'The heading names the dialog. Without one, set `aria-label`.',
     'Dragging is never the only way to close or resize: Escape and the close button close it, and the snap point can be set with `active-snap`.',
     'A drag never starts on a text field, button or link, and inside the content only when it is scrolled to the top, so scrolling still works.',
@@ -72,8 +73,6 @@ for (const button of document.querySelectorAll('zeno-button')) {
   ],
 
   gaps: [
-    // zeno-sheet.ts: openPeek() runs only when the sheet opens.
-    'A peek panel keeps the way it opened until it closes. Resizing across 40rem while it is open does not switch it between panel and modal bottom sheet.',
     // zeno-sheet.ts: drag only in bottom mode.
     'The side panel cannot be dragged.',
   ],
