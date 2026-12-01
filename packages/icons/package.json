@@ -1,6 +1,6 @@
 {
   "name": "@usezeno/icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zeno postal icons: hand-drawn 24px line icons as the zeno-icon web component, React components, a sprite and raw SVG",
   "license": "MIT",
   "homepage": "https://zeno.thecipherlabs.com",

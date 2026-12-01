@@ -1,5 +1,18 @@
 # @usezeno/composables
 
+## 0.2.0
+
+### Patch Changes
+
+- Updated dependencies [5040b1c]
+- Updated dependencies [2861243]
+- Updated dependencies [ea15357]
+- Updated dependencies [77491e9]
+- Updated dependencies [a080257]
+- Updated dependencies [f340602]
+- Updated dependencies [1804616]
+  - @usezeno/core@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes
