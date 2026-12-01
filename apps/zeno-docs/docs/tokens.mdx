@@ -231,10 +231,17 @@ Every face uses `font-display: swap` and a `unicode-range`, so a browser
 downloads a subset only when the page uses its characters. Bundlers that
 handle CSS `url()` (Vite, webpack, Parcel) copy the files into your build.
 
-`--zeno-font-family-display` is the display slot. It points at
-`--zeno-font-family-serif` by default and is meant for large headings on
-editorial pages only: never body text, labels or tables. The app register
-points it at the sans.
+`--zeno-font-family-display` is the display slot, for large headings: never
+body text, labels or tables. It is the sans by default and in the app
+register. The editorial register sets it to `--zeno-font-family-serif` on the
+element that carries `data-register="editorial"`, so the serif reaches only
+what is inside that register.
+
+Read the slot where it is used: `font-family: var(--zeno-font-family-display)`.
+A variable of your own defined at `:root` as
+`var(--zeno-font-family-display)` is resolved once, at `:root`, and does not
+follow a register set further down the page. With Tailwind, map it with
+`@theme inline` so the utility reads the Zeno variable on each element.
 
 ## Contrast
 
