@@ -115,8 +115,6 @@ export class ZenoToaster extends ZenoElement {
         margin: 0;
         padding: 0;
         list-style: none;
-        transition: height var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-out-strong);
       }
 
       ol[data-y='bottom'] {
@@ -151,7 +149,6 @@ export class ZenoToaster extends ZenoElement {
         /* The newest toast is in front. */
         z-index: calc(100 - var(--index));
         box-sizing: border-box;
-        height: var(--toast-height, auto);
         overflow: hidden;
         border-radius: var(--zeno-radius-md);
         background: var(--zeno-color-background-surface);
@@ -172,8 +169,25 @@ export class ZenoToaster extends ZenoElement {
             var(--zeno-motion-easing-out-strong),
           opacity var(--zeno-motion-duration-md)
             var(--zeno-motion-easing-out-strong),
-          height var(--zeno-motion-duration-md)
+          clip-path var(--zeno-motion-duration-md)
             var(--zeno-motion-easing-out-strong);
+      }
+
+      /*
+       * Behind the front toast, a taller toast is cut to the front one's
+       * height with clip-path, so the stack's edges line up without
+       * animating height. The negative insets keep the shadow.
+       */
+      ol[data-y='bottom'] .toast {
+        clip-path: inset(
+          var(--clip, -24px) -24px -24px -24px round var(--zeno-radius-md)
+        );
+      }
+
+      ol[data-y='top'] .toast {
+        clip-path: inset(
+          -24px -24px var(--clip, -24px) -24px round var(--zeno-radius-md)
+        );
       }
 
       ol[data-y='bottom'] .toast {
@@ -609,9 +623,12 @@ export class ZenoToaster extends ZenoElement {
     const dismissible = record.dismissible !== false;
     const icon = ICONS[record.kind];
     const ownHeight = this.heights.get(record.id) ?? 0;
-    // Behind the front toast, every toast takes the front one's height.
-    const height = this.expanded || index === 0 ? ownHeight : frontHeight;
-    const heightStyle = height > 0 ? `--toast-height: ${height}px;` : '';
+    // Behind the front toast, a taller toast is cut to the front's height.
+    const cut =
+      this.expanded || index === 0 || !frontHeight
+        ? 0
+        : Math.max(0, ownHeight - frontHeight);
+    const clipStyle = cut > 0 ? `--clip: ${cut}px;` : '';
     return html`
       <li
         class="toast"
@@ -622,7 +639,7 @@ export class ZenoToaster extends ZenoElement {
         ?data-hidden=${hidden}
         ?data-removed=${record.dismissed}
         tabindex=${hidden ? '-1' : '0'}
-        style="--index: ${index}; --offset: ${offset}px; ${heightStyle}"
+        style="--index: ${index}; --offset: ${offset}px; ${clipStyle}"
         @pointerdown=${(event: PointerEvent) =>
           dismissible && this.startSwipe(event, record.id)}
         @pointermove=${this.moveSwipe}
