@@ -5,6 +5,10 @@
 // from '@usezeno/react/button' and so on, and load only those.
 export { ZenoAccordion, type ZenoAccordionElement } from './accordion.js';
 export { ZenoAlert, type ZenoAlertElement } from './alert.js';
+export {
+  ZenoAnimatedNumber,
+  type ZenoAnimatedNumberElement,
+} from './animated-number.js';
 export { ZenoAvatar, type ZenoAvatarElement } from './avatar.js';
 export { ZenoBadge, type ZenoBadgeElement } from './badge.js';
 export { ZenoBaseField, type ZenoBaseFieldElement } from './base-field.js';
@@ -17,6 +21,11 @@ export {
   ZenoCodeSnippet,
   type ZenoCodeSnippetElement,
 } from './code-snippet.js';
+export { ZenoCombobox, type ZenoComboboxElement } from './combobox.js';
+export {
+  ZenoCommandMenu,
+  type ZenoCommandMenuElement,
+} from './command-menu.js';
 export { ZenoContainer, type ZenoContainerElement } from './container.js';
 export { ZenoDataTable, type ZenoDataTableElement } from './data-table.js';
 export { ZenoDatePicker, type ZenoDatePickerElement } from './date-picker.js';
@@ -44,6 +53,7 @@ export {
 export { ZenoRadio, type ZenoRadioElement } from './radio.js';
 export { ZenoRadioGroup, type ZenoRadioGroupElement } from './radio-group.js';
 export { ZenoSelect, type ZenoSelectElement } from './select.js';
+export { ZenoSheet, type ZenoSheetElement } from './sheet.js';
 export { ZenoSkeleton, type ZenoSkeletonElement } from './skeleton.js';
 export { ZenoSlider, type ZenoSliderElement } from './slider.js';
 export { ZenoSpinner, type ZenoSpinnerElement } from './spinner.js';
@@ -57,6 +67,7 @@ export {
   type ZenoThemeToggleElement,
 } from './theme-toggle.js';
 export { ZenoToast, type ZenoToastElement } from './toast.js';
+export { ZenoToaster, type ZenoToasterElement } from './toaster.js';
 export { ZenoToggletip, type ZenoToggletipElement } from './toggletip.js';
 export { ZenoTooltip, type ZenoTooltipElement } from './tooltip.js';
 

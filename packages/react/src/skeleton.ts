@@ -8,7 +8,8 @@ import { ZenoSkeleton as ZenoSkeletonElement } from '@usezeno/core/skeleton';
 export type { ZenoSkeletonElement };
 
 /**
- * A grey placeholder in the shape of content that is still loading.
+ * A grey placeholder in the shape of content that is still loading. A soft
+ * shimmer crosses it, and stops under reduced motion.
  */
 export const ZenoSkeleton = /*#__PURE__*/ createComponent({
   tagName: 'zeno-skeleton',

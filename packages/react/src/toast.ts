@@ -9,6 +9,8 @@ export type { ZenoToastElement };
 
 /**
  * A short message that appears over the page and goes away by itself.
+ * For messages raised from code, with stacking, swipe to dismiss, undo and
+ * promise states, use `zeno-toaster` and `toast()` instead.
  */
 export const ZenoToast = /*#__PURE__*/ createComponent({
   tagName: 'zeno-toast',

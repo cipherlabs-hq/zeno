@@ -18,3 +18,4 @@ export * from './lib/paper-utils.js';
 export * from './lib/motion-presets.js';
 export * from './lib/motion-config.js';
 export * from './lib/motion.js';
+export * from './lib/command-search.js';

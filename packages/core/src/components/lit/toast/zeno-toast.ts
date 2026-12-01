@@ -2,12 +2,15 @@ import { html, css, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ZenoElement } from '../base/zeno-element.js';
+import { motionDuration } from '../../../lib/motion.js';
 // Elements this one renders, so that importing it alone is enough.
 import '../icon/zeno-icon.js';
 import type { ToastVariant, ToastPosition } from '../types.js';
 
 /**
  * A short message that appears over the page and goes away by itself.
+ * For messages raised from code, with stacking, swipe to dismiss, undo and
+ * promise states, use `zeno-toaster` and `toast()` instead.
  *
  * @slot - The message.
  * @slot action - A button shown with the message.
@@ -36,8 +39,11 @@ export class ZenoToast extends ZenoElement {
         --toast-max-width: 500px;
         --toast-font-size: var(--zeno-font-size-md);
         --toast-shadow: var(--zeno-shadow-md);
-        --toast-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        --toast-transition:
+          background-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out),
+          box-shadow var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out);
 
         position: fixed;
         z-index: var(--zeno-z-index-toast);
@@ -205,8 +211,8 @@ export class ZenoToast extends ZenoElement {
       }
 
       .toast__close:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Progress bar */
@@ -231,7 +237,7 @@ export class ZenoToast extends ZenoElement {
       /* Animations */
       @keyframes slideInTop {
         from {
-          transform: translateY(-100%);
+          transform: translateY(calc(-8px * var(--zeno-motion-travel)));
           opacity: 0;
         }
         to {
@@ -242,7 +248,7 @@ export class ZenoToast extends ZenoElement {
 
       @keyframes slideInBottom {
         from {
-          transform: translateY(100%);
+          transform: translateY(calc(8px * var(--zeno-motion-travel)));
           opacity: 0;
         }
         to {
@@ -257,7 +263,7 @@ export class ZenoToast extends ZenoElement {
           opacity: 1;
         }
         to {
-          transform: translateY(-100%);
+          transform: translateY(calc(-8px * var(--zeno-motion-travel)));
           opacity: 0;
         }
       }
@@ -268,29 +274,29 @@ export class ZenoToast extends ZenoElement {
           opacity: 1;
         }
         to {
-          transform: translateY(100%);
+          transform: translateY(calc(8px * var(--zeno-motion-travel)));
           opacity: 0;
         }
       }
 
       .toast--animate-in-top {
         animation: slideInTop var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out-strong);
       }
 
       .toast--animate-in-bottom {
         animation: slideInBottom var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out-strong);
       }
 
       .toast--animate-out-top {
-        animation: slideOutTop var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        animation: slideOutTop var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-in) forwards;
       }
 
       .toast--animate-out-bottom {
-        animation: slideOutBottom var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        animation: slideOutBottom var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-in) forwards;
       }
 
       /* High contrast mode */
@@ -301,24 +307,6 @@ export class ZenoToast extends ZenoElement {
 
         .toast--light {
           border-width: 2px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .toast {
-          transition: none;
-        }
-
-        .toast--animate-in-top,
-        .toast--animate-in-bottom,
-        .toast--animate-out-top,
-        .toast--animate-out-bottom {
-          animation: none;
-        }
-
-        .toast__progress-bar {
-          transition: none;
         }
       }
 
@@ -370,12 +358,15 @@ export class ZenoToast extends ZenoElement {
     this.isAnimatingOut = true;
     this.stopAutoClose();
 
-    // Wait for animation to complete
-    setTimeout(() => {
-      this.isVisible = false;
-      this.isAnimatingOut = false;
-      this.emitEvent('hide');
-    }, 300);
+    // Wait for the exit animation, whose length comes from the tokens.
+    setTimeout(
+      () => {
+        this.isVisible = false;
+        this.isAnimatingOut = false;
+        this.emitEvent('hide');
+      },
+      motionDuration(this, 'sm')
+    );
   }
 
   /**
