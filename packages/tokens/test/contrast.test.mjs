@@ -4,11 +4,17 @@ import { test } from 'node:test';
 import { composite, contrast, parseColor } from './color.mjs';
 import { pairs, TEXT, UI } from './contrast-pairs.mjs';
 
-const built = JSON.parse(
-  await readFile(new URL('../dist/tokens.json', import.meta.url), 'utf8')
-);
+const read = async path =>
+  JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
-function lookup(theme, path) {
+// Zeno's own themes, and each brand theme fully resolved: a brand must keep
+// every promise Zeno makes.
+const sets = {
+  zeno: await read('../dist/tokens.json'),
+  addressed: await read('../dist/themes/addressed.json'),
+};
+
+function lookup(built, theme, path) {
   const token = path
     .split('.')
     .reduce((node, key) => node?.[key], built[theme]);
@@ -16,11 +22,11 @@ function lookup(theme, path) {
   return parseColor(token.value);
 }
 
-function measure(theme, pair) {
-  let bg = lookup(theme, pair.bg);
-  let fg = lookup(theme, pair.fg);
+function measure(built, theme, pair) {
+  let bg = lookup(built, theme, pair.bg);
+  let fg = lookup(built, theme, pair.fg);
   if (pair.over) {
-    bg = composite(bg, lookup(theme, pair.over));
+    bg = composite(bg, lookup(built, theme, pair.over));
   }
   assert.equal(bg[3], 1, `${pair.bg} is translucent and needs "over"`);
   if (fg[3] !== 1) {
@@ -42,35 +48,37 @@ test('WCAG contrast maths', () => {
   );
 });
 
-for (const theme of ['light', 'dark']) {
-  for (const [label, min] of [
-    ['text 4.5:1', TEXT],
-    ['large text and UI boundaries 3:1', UI],
-  ]) {
-    test(`${theme} theme: ${label}`, () => {
-      const checked = pairs.filter(pair => pair.min === min);
-      assert.ok(checked.length > 0);
-      const results = checked.map(pair => ({
-        pair,
-        ratio: measure(theme, pair),
-      }));
-      const failures = results
-        .filter(({ pair, ratio }) => ratio < pair.min)
-        .map(
-          ({ pair, ratio }) =>
-            `  ${pair.fg} on ${pair.bg}${pair.over ? ` over ${pair.over}` : ''}: ` +
-            `${ratio.toFixed(2)}:1, needs ${pair.min}:1 (${pair.why})`
+for (const [set, built] of Object.entries(sets)) {
+  for (const theme of ['light', 'dark']) {
+    for (const [label, min] of [
+      ['text 4.5:1', TEXT],
+      ['large text and UI boundaries 3:1', UI],
+    ]) {
+      test(`${set} ${theme} theme: ${label}`, () => {
+        const checked = pairs.filter(pair => pair.min === min);
+        assert.ok(checked.length > 0);
+        const results = checked.map(pair => ({
+          pair,
+          ratio: measure(built, theme, pair),
+        }));
+        const failures = results
+          .filter(({ pair, ratio }) => ratio < pair.min)
+          .map(
+            ({ pair, ratio }) =>
+              `  ${pair.fg} on ${pair.bg}${pair.over ? ` over ${pair.over}` : ''}: ` +
+              `${ratio.toFixed(2)}:1, needs ${pair.min}:1 (${pair.why})`
+          );
+        const lowest = results.reduce((a, b) => (a.ratio < b.ratio ? a : b));
+        console.log(
+          `contrast ${set} ${theme} ${min}:1 - ${checked.length} pairs, ${failures.length} failures, ` +
+            `lowest ${lowest.ratio.toFixed(2)}:1 (${lowest.pair.fg} on ${lowest.pair.bg})`
         );
-      const lowest = results.reduce((a, b) => (a.ratio < b.ratio ? a : b));
-      console.log(
-        `contrast ${theme} ${min}:1 - ${checked.length} pairs, ${failures.length} failures, ` +
-          `lowest ${lowest.ratio.toFixed(2)}:1 (${lowest.pair.fg} on ${lowest.pair.bg})`
-      );
-      assert.equal(
-        failures.length,
-        0,
-        `${failures.length} contrast failures in the ${theme} theme:\n${failures.join('\n')}`
-      );
-    });
+        assert.equal(
+          failures.length,
+          0,
+          `${failures.length} contrast failures in the ${set} ${theme} theme:\n${failures.join('\n')}`
+        );
+      });
+    }
   }
 }

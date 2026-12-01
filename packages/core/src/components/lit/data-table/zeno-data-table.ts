@@ -53,8 +53,7 @@ export class ZenoDataTable extends ZenoElement {
         --table-font-size-sm: var(--zeno-font-size-sm);
         --table-font-size-md: var(--zeno-font-size-md);
         --table-font-size-lg: var(--zeno-font-size-lg);
-        --table-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --table-transition: var(--_motion-control);
 
         display: block;
         width: 100%;
@@ -132,6 +131,7 @@ export class ZenoDataTable extends ZenoElement {
 
       .table__header-cell--sortable:hover {
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .table__header-cell--numeric {

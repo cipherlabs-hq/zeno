@@ -92,7 +92,7 @@ form.addEventListener('submit', event => {
     'When a selection goes over `max-files`, only the first extra file gets a `file-error` event. The rest are dropped without one.',
     // zeno-file-upload.ts:847-859: plain div list, no role or aria-live; 568-578.
     'Nothing announces that a file was added or removed. The file list has no list role and no live region.',
-    // zeno-file-upload.ts:733-739: plain div with a width; no role="progressbar" or value.
+    // zeno-file-upload.ts: the fill is a plain div scaled with --progress; no role="progressbar" or value.
     'The upload progress bar is a plain `div`. It has no `progressbar` role and no value for assistive technology.',
     // zeno-file-upload.ts:209-211 styles .file-item--success; 700-703 never sets that class; the status icon at 708-715 has no label.
     'A finished upload is marked only by a status icon that has no label. The success colour in the stylesheet is never applied. Only a failed upload gets text.',

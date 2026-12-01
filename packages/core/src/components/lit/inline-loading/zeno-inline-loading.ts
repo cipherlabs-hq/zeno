@@ -45,6 +45,7 @@ export class ZenoInlineLoading extends ZenoElement {
         border-top-color: var(--zeno-color-accent-solid);
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       :host([status='finished']) .inline-loading__indicator {
@@ -66,11 +67,6 @@ export class ZenoInlineLoading extends ZenoElement {
       }
 
       /* Without motion the ring stays still, with its coloured quarter. */
-      @media (prefers-reduced-motion: reduce) {
-        .inline-loading__spinner {
-          animation: none;
-        }
-      }
 
       @media (forced-colors: active) {
         .inline-loading__spinner {

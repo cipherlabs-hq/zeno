@@ -44,8 +44,7 @@ export class ZenoCard extends ZenoElement {
         background: var(--card-background);
         border-radius: var(--card-border-radius);
         overflow: hidden;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
       }
 
       /* Elevation variants */
@@ -81,25 +80,28 @@ export class ZenoCard extends ZenoElement {
       }
 
       .card--interactive:hover {
-        transform: translateY(-2px);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .card--interactive.card--elevation-0:hover,
       .card--interactive.card--elevation-1:hover {
         box-shadow: var(--zeno-shadow-sm);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .card--interactive.card--elevation-2:hover {
         box-shadow: var(--zeno-shadow-md);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .card--interactive.card--elevation-3:hover,
       .card--interactive.card--elevation-4:hover {
         box-shadow: var(--zeno-shadow-xl);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .card--interactive:active {
-        transform: translateY(0);
+        transform: var(--_motion-press);
       }
 
       /* Clickable variant */
@@ -217,18 +219,6 @@ export class ZenoCard extends ZenoElement {
         .card__header,
         .card__footer {
           border-color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .card {
-          transition: none;
-        }
-
-        .card--interactive:hover,
-        .card--clickable:hover {
-          transform: none;
         }
       }
 

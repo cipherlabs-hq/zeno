@@ -24,8 +24,7 @@ export class ZenoHamburger extends ZenoElement {
         --hamburger-bar-spacing: 6px;
         --hamburger-color: var(--zeno-color-text-primary);
         --hamburger-hover-color: var(--zeno-color-accent-text);
-        --hamburger-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        --hamburger-transition: var(--_motion-control);
 
         display: inline-block;
       }
@@ -66,21 +65,23 @@ export class ZenoHamburger extends ZenoElement {
       /* Hover state */
       .hamburger:hover {
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .hamburger:hover .hamburger__box {
         color: var(--hamburger-hover-color);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Focus state */
       .hamburger:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Active state */
       .hamburger:active {
-        transform: scale(0.95);
+        transform: var(--_motion-press);
       }
 
       /* Disabled state */
@@ -108,7 +109,11 @@ export class ZenoHamburger extends ZenoElement {
         width: 100%;
         height: var(--hamburger-bar-height);
         background: currentColor;
-        transition: var(--hamburger-transition);
+        /* The bars morph into a cross: a move on screen, so in-out. */
+        transition:
+          transform var(--zeno-motion-duration-md)
+            var(--zeno-motion-easing-in-out),
+          opacity var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out);
         transform-origin: center;
       }
 
@@ -178,17 +183,17 @@ export class ZenoHamburger extends ZenoElement {
 
       /* Squeeze variant animations */
       .hamburger--squeeze .hamburger__bar {
-        transition-duration: 0.075s;
+        transition-duration: var(--zeno-motion-duration-xs);
       }
 
       .hamburger--squeeze .hamburger__bar--top {
-        transition: transform 0.075s 0.12s
-          cubic-bezier(0.55, 0.055, 0.675, 0.19);
+        transition: transform var(--zeno-motion-duration-xs)
+          var(--zeno-motion-duration-xs) var(--zeno-motion-easing-in);
       }
 
       .hamburger--squeeze .hamburger__bar--bottom {
-        transition: transform 0.075s 0.12s
-          cubic-bezier(0.55, 0.055, 0.675, 0.19);
+        transition: transform var(--zeno-motion-duration-xs)
+          var(--zeno-motion-duration-xs) var(--zeno-motion-easing-in);
       }
 
       .hamburger--squeeze.hamburger--active .hamburger__bar--top {
@@ -196,7 +201,8 @@ export class ZenoHamburger extends ZenoElement {
             calc(var(--hamburger-bar-height) + var(--hamburger-bar-spacing))
           )
           rotate(45deg);
-        transition: transform 0.075s cubic-bezier(0.215, 0.61, 0.355, 1);
+        transition: transform var(--zeno-motion-duration-xs)
+          var(--zeno-motion-easing-out);
       }
 
       .hamburger--squeeze.hamburger--active .hamburger__bar--middle {
@@ -211,12 +217,14 @@ export class ZenoHamburger extends ZenoElement {
             )
           )
           rotate(-45deg);
-        transition: transform 0.075s cubic-bezier(0.215, 0.61, 0.355, 1);
+        transition: transform var(--zeno-motion-duration-xs)
+          var(--zeno-motion-easing-out);
       }
 
       /* Vortex variant animations */
       .hamburger--vortex .hamburger__bar {
-        transition: transform 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+        transition: transform var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-in-out);
       }
 
       .hamburger--vortex.hamburger--active .hamburger__bar--top {
@@ -240,39 +248,6 @@ export class ZenoHamburger extends ZenoElement {
           rotate(-765deg);
       }
 
-      /* Elastic variant animations */
-      .hamburger--elastic .hamburger__bar--top {
-        transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      }
-
-      .hamburger--elastic .hamburger__bar--middle {
-        transition: opacity 0.3s ease;
-      }
-
-      .hamburger--elastic .hamburger__bar--bottom {
-        transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      }
-
-      .hamburger--elastic.hamburger--active .hamburger__bar--top {
-        transform: translateY(
-            calc(var(--hamburger-bar-height) + var(--hamburger-bar-spacing))
-          )
-          rotate(135deg);
-      }
-
-      .hamburger--elastic.hamburger--active .hamburger__bar--middle {
-        opacity: 0;
-      }
-
-      .hamburger--elastic.hamburger--active .hamburger__bar--bottom {
-        transform: translateY(
-            calc(
-              -1 * (var(--hamburger-bar-height) + var(--hamburger-bar-spacing))
-            )
-          )
-          rotate(-135deg);
-      }
-
       /* High contrast mode */
       @media (prefers-contrast: more) {
         .hamburger:hover {
@@ -281,19 +256,6 @@ export class ZenoHamburger extends ZenoElement {
 
         .hamburger:focus-visible {
           outline-width: 3px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .hamburger,
-        .hamburger__box,
-        .hamburger__bar {
-          transition: none !important;
-        }
-
-        .hamburger--active .hamburger__bar--middle {
-          display: none;
         }
       }
 

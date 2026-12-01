@@ -2,7 +2,10 @@ import { html, css, nothing, type PropertyValues } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { AnchoredPopover } from '../base/anchored-popover.js';
+import {
+  AnchoredPopover,
+  popoverMotionStyles,
+} from '../base/anchored-popover.js';
 import { ZenoElement } from '../base/zeno-element.js';
 // Elements this one renders, so that importing it alone is enough.
 import '../icon/zeno-icon.js';
@@ -40,9 +43,9 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --select-height-sm: 32px;
-        --select-height-md: 40px;
-        --select-height-lg: 48px;
+        --select-height-sm: var(--zeno-control-height-sm);
+        --select-height-md: var(--zeno-control-height-md);
+        --select-height-lg: var(--zeno-control-height-xl);
         --select-padding-x: var(--zeno-spacing-3);
         --select-border-width: 1px;
         --select-border-radius: var(--zeno-radius-md);
@@ -51,7 +54,6 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         --select-border-color: var(--zeno-color-border-control);
         --select-text-color: var(--zeno-color-text-primary);
         --select-placeholder-color: var(--zeno-color-text-tertiary);
-        --select-focus-ring: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
         --select-dropdown-shadow: var(--zeno-shadow-md);
         --select-dropdown-max-height: 300px;
 
@@ -80,8 +82,7 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         font-size: var(--select-font-size);
         line-height: 1.5;
         cursor: pointer;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         text-align: left;
       }
 
@@ -129,8 +130,8 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         justify-content: center;
         margin-left: var(--zeno-spacing-2);
         color: var(--zeno-color-text-secondary);
-        transition: transform var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: transform var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-in-out);
       }
 
       .select--open .select__icon {
@@ -139,9 +140,9 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
 
       /* Focus states */
       .select__trigger:focus {
-        outline: none;
         border-color: var(--zeno-color-accent-solid);
-        box-shadow: var(--select-focus-ring);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       .select__trigger--filled:focus {
@@ -158,6 +159,7 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
       /* Hover states */
       .select__trigger:hover:not(:focus):not(:disabled) {
         border-color: var(--zeno-color-border-control-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .select__trigger--filled:hover:not(:focus):not(:disabled) {
@@ -177,7 +179,7 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
       }
 
       .select__trigger--invalid:focus {
-        box-shadow: 0 0 0 3px var(--zeno-color-danger-subtle-hover);
+        outline-color: var(--zeno-color-danger-solid);
       }
 
       /* Success state */
@@ -186,7 +188,7 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
       }
 
       .select__trigger--success:focus {
-        box-shadow: 0 0 0 3px var(--zeno-color-success-subtle-hover);
+        outline-color: var(--zeno-color-success-solid);
       }
 
       /* Loading state */
@@ -263,6 +265,10 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         color: var(--zeno-color-text-primary);
       }
 
+      .select__clear:active:not(:disabled) {
+        transform: translateY(-50%) var(--_motion-press);
+      }
+
       .select__trigger--with-clear {
         padding-right: calc(var(--select-padding-x) + 28px);
       }
@@ -280,13 +286,13 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         padding: var(--zeno-spacing-2) var(--zeno-spacing-3);
         cursor: pointer;
         border-radius: var(--zeno-radius-sm);
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
       }
 
       .select__option:hover,
       .select__option--active {
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .select__option--selected {
@@ -331,7 +337,7 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
 
         .select__trigger:focus {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
         }
 
@@ -342,16 +348,6 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         .select__option--selected {
           outline: 2px solid ButtonText;
           outline-offset: -2px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .select__trigger,
-        .select__icon,
-        .select__dropdown,
-        .select__option {
-          transition: none;
         }
       }
 
@@ -366,6 +362,7 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         }
       }
     `,
+    popoverMotionStyles('.select__dropdown', '.select__dropdown[data-open]'),
   ];
 
   @property({ type: Array }) options: SelectOption[] = [];

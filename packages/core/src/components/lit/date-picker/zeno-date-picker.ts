@@ -2,7 +2,10 @@ import { html, css, nothing, type PropertyValues } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { AnchoredPopover } from '../base/anchored-popover.js';
+import {
+  AnchoredPopover,
+  popoverMotionStyles,
+} from '../base/anchored-popover.js';
 import { ZenoElement } from '../base/zeno-element.js';
 // Elements this one renders, so that importing it alone is enough.
 import '../icon/zeno-icon.js';
@@ -39,9 +42,9 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --picker-input-height-sm: 32px;
-        --picker-input-height-md: 40px;
-        --picker-input-height-lg: 48px;
+        --picker-input-height-sm: var(--zeno-control-height-sm);
+        --picker-input-height-md: var(--zeno-control-height-md);
+        --picker-input-height-lg: var(--zeno-control-height-xl);
         --picker-input-padding: var(--zeno-spacing-3);
         --picker-border-radius: var(--zeno-radius-md);
         --picker-background: var(--zeno-color-background-surface);
@@ -49,8 +52,7 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
         --picker-shadow: var(--zeno-shadow-md);
         --picker-calendar-padding: var(--zeno-spacing-3);
         --picker-day-size: 36px;
-        --picker-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --picker-transition: var(--_motion-control);
 
         display: inline-block;
         position: relative;
@@ -99,12 +101,13 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
       /* Input states */
       .date-picker__input:hover {
         border-color: var(--zeno-color-border-control-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .date-picker__input:focus {
-        outline: none;
         border-color: var(--zeno-color-accent-solid);
-        box-shadow: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       .date-picker__input:disabled {
@@ -186,11 +189,16 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
       .calendar__nav-button:hover {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-text-primary);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .calendar__nav-button:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .calendar__nav-button:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       .calendar__month-year {
@@ -241,11 +249,16 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
 
       .calendar__day:hover:not(:disabled) {
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .calendar__day:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .calendar__day:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       .calendar__day--today {
@@ -293,11 +306,16 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
         background: var(--zeno-color-background-hover);
         border-color: var(--zeno-color-accent-solid);
         color: var(--zeno-color-accent-text);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .calendar__today:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .calendar__today:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* High contrast mode */
@@ -316,17 +334,6 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
         }
       }
 
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .date-picker__input,
-        .date-picker__calendar,
-        .calendar__nav-button,
-        .calendar__day,
-        .calendar__today {
-          transition: none;
-        }
-      }
-
       /* Print styles */
       @media print {
         .date-picker__calendar {
@@ -334,6 +341,10 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
         }
       }
     `,
+    popoverMotionStyles(
+      '.date-picker__calendar',
+      '.date-picker__calendar[data-open]'
+    ),
   ];
 
   @property() placeholder = 'Select date';

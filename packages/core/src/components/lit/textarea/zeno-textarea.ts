@@ -41,8 +41,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
         --textarea-border-color: var(--zeno-color-border-control);
         --textarea-text-color: var(--zeno-color-text-primary);
         --textarea-placeholder-color: var(--zeno-color-text-tertiary);
-        --textarea-focus-ring: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
-        --textarea-min-height: 80px;
+        --textarea-min-height: calc(2 * var(--zeno-control-height-md));
 
         display: block;
       }
@@ -66,8 +65,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
         font-size: var(--textarea-font-size);
         line-height: var(--textarea-line-height);
         resize: vertical;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         -webkit-appearance: none;
         appearance: none;
       }
@@ -81,7 +79,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       .textarea--sm {
         font-size: var(--zeno-font-size-sm);
         padding: var(--zeno-spacing-2);
-        --textarea-min-height: 60px;
+        --textarea-min-height: calc(1.5 * var(--zeno-control-height-md));
       }
 
       .textarea--md {
@@ -91,7 +89,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       .textarea--lg {
         font-size: var(--zeno-font-size-lg);
         padding: var(--zeno-spacing-4);
-        --textarea-min-height: 100px;
+        --textarea-min-height: calc(2.5 * var(--zeno-control-height-md));
       }
 
       /* Variant styles */
@@ -136,9 +134,9 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
 
       /* Focus states */
       .textarea:focus {
-        outline: none;
         border-color: var(--zeno-color-accent-solid);
-        box-shadow: var(--textarea-focus-ring);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       .textarea--filled:focus {
@@ -155,6 +153,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       /* Hover states */
       .textarea:hover:not(:focus):not(:disabled) {
         border-color: var(--zeno-color-border-control-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .textarea--filled:hover:not(:focus):not(:disabled) {
@@ -175,7 +174,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       }
 
       .textarea--invalid:focus {
-        box-shadow: 0 0 0 3px var(--zeno-color-danger-subtle-hover);
+        outline-color: var(--zeno-color-danger-solid);
       }
 
       /* Success state */
@@ -184,7 +183,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       }
 
       .textarea--success:focus {
-        box-shadow: 0 0 0 3px var(--zeno-color-success-subtle-hover);
+        outline-color: var(--zeno-color-success-solid);
       }
 
       /* Character count */
@@ -220,8 +219,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-text-secondary);
         cursor: pointer;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         border-radius: var(--zeno-radius-sm);
         opacity: 0;
         pointer-events: none;
@@ -236,6 +234,11 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       .textarea__clear:hover {
         color: var(--zeno-color-text-primary);
         background: var(--zeno-color-background-active);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .textarea__clear:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       /* Loading state */
@@ -258,16 +261,8 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
 
         .textarea:focus {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .textarea,
-        .textarea__clear {
-          transition: none;
         }
       }
 
