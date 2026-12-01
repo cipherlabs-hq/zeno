@@ -95,3 +95,22 @@ test('only variables are unlayered; every rule that styles an element is in the 
   assert.match(layer, /max-width: var\(--zeno-size-measure-prose\)/);
   assert.match(layer, /font-family: var\(--zeno-font-family-display\)/);
 });
+
+test('the display slot is the sans until a register asks for the serif', () => {
+  // At :root it is register-neutral, so a variable resolved at :root
+  // (a Tailwind theme variable, say) never lands on the serif by accident.
+  assert.equal(
+    value(tokens, '--zeno-font-family-display'),
+    'var(--zeno-font-family-sans)'
+  );
+  // The editorial register sets the serif on its own element, so it
+  // inherits only inside it; the app register keeps the sans.
+  assert.equal(
+    value(block(css, EDITORIAL), '--zeno-font-family-display'),
+    'var(--zeno-font-family-serif)'
+  );
+  assert.equal(
+    value(block(css, APP), '--zeno-font-family-display'),
+    'var(--zeno-font-family-sans)'
+  );
+});
