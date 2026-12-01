@@ -33,7 +33,6 @@ const value = (body, name) =>
   new RegExp(`${name}:\\s*([^;]+);`).exec(body)?.[1].trim();
 
 const APP = ":is(:root, *)[data-register='app']";
-const EDITORIAL = ":is(:root, *)[data-register='editorial']";
 
 test('the app register is dense: 32px controls, 28px compact', () => {
   // The scale the elements read must exist in the base tokens.
@@ -61,7 +60,10 @@ test('on a coarse pointer every app control is at least 44px', () => {
 });
 
 test('the editorial register takes the paper colour and draws no texture', () => {
-  const editorial = block(css, EDITORIAL);
+  const editorial = block(
+    block(css, '@layer base'),
+    ":where([data-register='editorial'])"
+  );
   assert.equal(
     value(editorial, 'background-color'),
     'var(--zeno-color-background-paper)'
@@ -76,4 +78,20 @@ test('every property the registers read is declared by the tokens', () => {
   );
   const used = [...css.matchAll(/var\((--zeno-[a-z0-9-]+)\)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(used.filter(name => !declared.has(name)))], []);
+});
+
+test('only variables are unlayered; every rule that styles an element is in the base layer', () => {
+  const layer = block(css, '@layer base');
+  const outside = css.replace(layer, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  // Outside the layer, declarations are --zeno-* variables and nothing else,
+  // so a utility class (max-w-*, font-*) always wins over the registers.
+  const declarations = [
+    ...outside.matchAll(/(?:^|[\s;{])(-{0,2}[a-z][a-z0-9-]*)\s*:\s*[^;{}]+;/g),
+  ].map(match => match[1]);
+  assert.deepEqual(
+    declarations.filter(name => !name.startsWith('--zeno-')),
+    []
+  );
+  assert.match(layer, /max-width: var\(--zeno-size-measure-prose\)/);
+  assert.match(layer, /font-family: var\(--zeno-font-family-display\)/);
 });
