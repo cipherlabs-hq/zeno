@@ -295,6 +295,25 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
 
+  packages/icons:
+    dependencies:
+      '@lit/react':
+        specifier: ^1.0.8
+        version: 1.0.8(@types/react@19.3.0)
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+
   packages/react:
     dependencies:
       '@lit/react':
@@ -319,6 +338,9 @@ importers:
       '@usezeno/fonts':
         specifier: workspace:*
         version: link:../fonts
+      '@usezeno/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@usezeno/tokens':
         specifier: workspace:*
         version: link:../tokens

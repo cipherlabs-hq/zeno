@@ -11,7 +11,8 @@
       "@usezeno/vue",
       "@usezeno/svelte",
       "@usezeno/styles",
-      "@usezeno/composables"
+      "@usezeno/composables",
+      "@usezeno/icons"
     ]
   ],
   "linked": [],
