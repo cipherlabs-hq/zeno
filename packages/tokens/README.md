@@ -61,6 +61,31 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
 - The font files are in a separate package, `@usezeno/fonts`, so this one
   stays small. The font family tokens stay here.
 
+## Motion
+
+One duration scale (`--zeno-motion-duration-instant` 0ms, `xs` 100, `sm` 160,
+`md` 240, `lg` 320, `xl` 480, `2xl` 700) and named curves:
+`--zeno-motion-easing-out` for hover, press and colour, `out-strong` for
+entrances, `in` for exits, `in-out` for things moving on screen, `sheet` for
+sheets and drawers, and `celebrate`, the only one that overshoots. The more
+often something moves, the shorter its step.
+
+Reduced motion follows the operating system, and `data-motion` overrides it the
+same way `data-theme` does:
+
+| Markup                        | Result                                      |
+| ----------------------------- | ------------------------------------------- |
+| no attribute                  | Follows `prefers-reduced-motion`            |
+| `<html data-motion="reduce">` | Reduced, whatever the operating system says |
+| `<html data-motion="full">`   | Full motion, whatever it says               |
+
+Under reduced motion every duration longer than 120ms becomes 120ms, stagger
+becomes 0, `--zeno-motion-travel` becomes 0 and `--zeno-motion-loop` becomes
+`paused`. An element that writes its movement as
+`translateY(calc(8px * var(--zeno-motion-travel)))` and its loops with
+`animation-play-state: var(--zeno-motion-loop)` turns into a short crossfade
+with nothing else to do. State changes (colour, focus, checkmarks) still show.
+
 ## Source layout
 
 - `src/tokens/base` holds tokens that are the same in every theme: the colour

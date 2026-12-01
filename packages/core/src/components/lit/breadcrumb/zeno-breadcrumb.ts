@@ -34,8 +34,7 @@ export class ZenoBreadcrumb extends ZenoElement {
         --breadcrumb-link-color: var(--zeno-color-text-primary);
         --breadcrumb-active-color: var(--zeno-color-accent-text);
         --breadcrumb-separator-color: var(--zeno-color-text-tertiary);
-        --breadcrumb-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --breadcrumb-transition: var(--_motion-control);
 
         display: block;
       }
@@ -82,11 +81,12 @@ export class ZenoBreadcrumb extends ZenoElement {
       .breadcrumb__link:hover {
         color: var(--zeno-color-accent-text);
         text-decoration: underline;
+        transition-duration: var(--_motion-hover-in);
       }
 
       .breadcrumb__link:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Current/active item */
@@ -103,6 +103,7 @@ export class ZenoBreadcrumb extends ZenoElement {
 
       .breadcrumb__item--current .breadcrumb__link:hover {
         text-decoration: none;
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Disabled item */
@@ -157,11 +158,16 @@ export class ZenoBreadcrumb extends ZenoElement {
       .breadcrumb__collapsed:hover {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-accent-text);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .breadcrumb__collapsed:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .breadcrumb__collapsed:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* High contrast mode */
@@ -176,14 +182,6 @@ export class ZenoBreadcrumb extends ZenoElement {
 
         .breadcrumb__item--current {
           text-decoration: underline;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .breadcrumb__link,
-        .breadcrumb__collapsed {
-          transition: none;
         }
       }
 

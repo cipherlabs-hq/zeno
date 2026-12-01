@@ -40,6 +40,22 @@ export class ZenoDrawer extends ZenoDialogElement {
       dialog {
         margin: 0;
         transform: var(--drawer-away);
+        /* A drawer moves the whole panel, so it rides the sheet curve both ways. */
+        transition:
+          opacity var(--zeno-motion-duration-md) var(--zeno-motion-easing-sheet),
+          transform var(--zeno-motion-duration-md)
+            var(--zeno-motion-easing-sheet),
+          overlay var(--zeno-motion-duration-md) allow-discrete,
+          display var(--zeno-motion-duration-md) allow-discrete;
+      }
+
+      dialog[open] {
+        transition:
+          opacity var(--zeno-motion-duration-lg) var(--zeno-motion-easing-sheet),
+          transform var(--zeno-motion-duration-lg)
+            var(--zeno-motion-easing-sheet),
+          overlay var(--zeno-motion-duration-lg) allow-discrete,
+          display var(--zeno-motion-duration-lg) allow-discrete;
       }
 
       @starting-style {
@@ -58,21 +74,21 @@ export class ZenoDrawer extends ZenoDialogElement {
       }
 
       .drawer--start {
-        --drawer-away: translateX(-100%);
+        --drawer-away: translateX(calc(-100% * var(--zeno-motion-travel)));
         inset-inline: 0 auto;
       }
 
       .drawer--end {
-        --drawer-away: translateX(100%);
+        --drawer-away: translateX(calc(100% * var(--zeno-motion-travel)));
         inset-inline: auto 0;
       }
 
       .drawer--start:dir(rtl) {
-        --drawer-away: translateX(100%);
+        --drawer-away: translateX(calc(100% * var(--zeno-motion-travel)));
       }
 
       .drawer--end:dir(rtl) {
-        --drawer-away: translateX(-100%);
+        --drawer-away: translateX(calc(-100% * var(--zeno-motion-travel)));
       }
 
       .drawer--top,
@@ -83,12 +99,12 @@ export class ZenoDrawer extends ZenoDialogElement {
       }
 
       .drawer--top {
-        --drawer-away: translateY(-100%);
+        --drawer-away: translateY(calc(-100% * var(--zeno-motion-travel)));
         inset-block: 0 auto;
       }
 
       .drawer--bottom {
-        --drawer-away: translateY(100%);
+        --drawer-away: translateY(calc(100% * var(--zeno-motion-travel)));
         inset-block: auto 0;
       }
 

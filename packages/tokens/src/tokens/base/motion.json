@@ -2,54 +2,122 @@
   "motion": {
     "duration": {
       "$type": "duration",
+      "$description": "One scale for every animation. The more often something moves, the shorter its step. Under reduced motion every step longer than 120ms becomes 120ms.",
       "instant": {
-        "$value": "0ms"
+        "$value": "0ms",
+        "$description": "Hover highlight in, selection, the focus ring. Never animated."
       },
       "xs": {
-        "$value": "75ms"
+        "$value": "100ms",
+        "$description": "Colour and background on hover, press, checkbox and switch thumb."
       },
       "sm": {
-        "$value": "150ms"
+        "$value": "160ms",
+        "$description": "Hover highlight out, button shadow, tooltip in, chip, tab indicator, popover out."
       },
       "md": {
-        "$value": "200ms"
+        "$value": "240ms",
+        "$description": "Popover, menu and select in; inline expand; toast in; dialog out."
       },
       "lg": {
-        "$value": "300ms"
+        "$value": "320ms",
+        "$description": "Dialog and sheet in; list reorder; route crossfade."
       },
       "xl": {
-        "$value": "500ms"
+        "$value": "480ms",
+        "$description": "Marketing section reveal; envelope slide."
       },
       "2xl": {
-        "$value": "700ms"
+        "$value": "700ms",
+        "$description": "Once per visit only: a hero headline, an RSVP confirmation."
+      }
+    },
+    "reduced": {
+      "$type": "duration",
+      "duration": {
+        "$value": "120ms",
+        "$description": "The longest step under reduced motion: a crossfade, never a movement."
+      }
+    },
+    "stagger": {
+      "$type": "duration",
+      "$description": "Delay between siblings that enter together. At most six steps, then the rest arrive at once.",
+      "sm": {
+        "$value": "30ms",
+        "$description": "List rows."
+      },
+      "md": {
+        "$value": "60ms",
+        "$description": "Hero lines and cards."
       }
     },
     "easing": {
       "$type": "cubicBezier",
+      "out": {
+        "$value": [0.25, 0.46, 0.45, 0.94],
+        "$description": "The default: hover, press, colour and small transforms."
+      },
+      "outStrong": {
+        "$value": [0.16, 1, 0.3, 1],
+        "$description": "Entrances: popover, dialog, toast, reveal."
+      },
+      "in": {
+        "$value": [0.55, 0.055, 0.675, 0.19],
+        "$description": "Exits that leave the screen: toast dismiss, sheet close."
+      },
+      "inOut": {
+        "$value": [0.645, 0.045, 0.355, 1],
+        "$description": "Things that move on screen: reorder, tab indicator."
+      },
+      "sheet": {
+        "$value": [0.32, 0.72, 0, 1],
+        "$description": "Sheets, side panels and drawers."
+      },
+      "celebrate": {
+        "$value": [0.34, 1.56, 0.64, 1],
+        "$description": "The only overshoot. Celebrations, never navigation or data."
+      },
       "linear": {
-        "$value": [0, 0, 1, 1]
+        "$value": [0, 0, 1, 1],
+        "$description": "Progress and spinners."
       },
       "ease": {
-        "$value": [0.25, 0.1, 0.25, 1]
+        "$value": "{motion.easing.out}",
+        "$description": "Older name for easing.out."
       },
       "easeIn": {
-        "$value": [0.42, 0, 1, 1]
+        "$value": "{motion.easing.in}",
+        "$description": "Older name for easing.in."
       },
       "easeOut": {
-        "$value": [0, 0, 0.58, 1]
+        "$value": "{motion.easing.out}",
+        "$description": "Older name for easing.out."
       },
       "easeInOut": {
-        "$value": [0.42, 0, 0.58, 1]
+        "$value": "{motion.easing.inOut}",
+        "$description": "Older name for easing.inOut."
       },
       "standard": {
-        "$value": [0.2, 0, 0, 1]
+        "$value": "{motion.easing.out}",
+        "$description": "Older name for easing.out."
       },
       "spring": {
-        "$value": [0.175, 0.885, 0.32, 1.275]
+        "$value": "{motion.easing.celebrate}",
+        "$description": "Older name for easing.celebrate."
       },
       "bounce": {
-        "$value": [0.68, -0.55, 0.265, 1.55]
+        "$value": "{motion.easing.celebrate}",
+        "$description": "Older name for easing.celebrate."
       }
+    },
+    "travel": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Multiplies every distance and scale change an element animates. It is 0 under reduced motion, so a move or a zoom becomes a plain fade. Write translateY(calc(8px * var(--zeno-motion-travel)))."
+    },
+    "loop": {
+      "$value": "running",
+      "$description": "animation-play-state for anything that loops (shimmer, spinners, idle floats). It is paused under reduced motion."
     }
   }
 }

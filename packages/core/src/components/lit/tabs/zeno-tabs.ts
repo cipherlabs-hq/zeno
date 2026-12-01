@@ -40,8 +40,7 @@ export class ZenoTabs extends ZenoElement {
         --tabs-font-size-sm: var(--zeno-font-size-sm);
         --tabs-font-size-md: var(--zeno-font-size-md);
         --tabs-font-size-lg: var(--zeno-font-size-lg);
-        --tabs-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --tabs-transition: var(--_motion-control);
 
         display: block;
       }
@@ -123,12 +122,13 @@ export class ZenoTabs extends ZenoElement {
       /* Hover state */
       .tabs__tab:hover:not(:disabled) {
         color: var(--zeno-color-text-primary);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Focus state */
       .tabs__tab:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
         border-radius: var(--zeno-radius-sm);
       }
 
@@ -169,6 +169,7 @@ export class ZenoTabs extends ZenoElement {
 
       .tabs--card .tabs__tab:hover:not(:disabled) {
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .tabs--card .tabs__tab--active {
@@ -184,6 +185,7 @@ export class ZenoTabs extends ZenoElement {
 
       .tabs--pills .tabs__tab:hover:not(:disabled) {
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .tabs--pills .tabs__tab--active {
@@ -213,18 +215,14 @@ export class ZenoTabs extends ZenoElement {
       /* Tab panel */
       .tabs__panel {
         padding: var(--zeno-spacing-4);
-        animation: fadeIn var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        /* Switching tabs is frequent: a short crossfade, no rise. */
+        animation: tab-panel-in var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-out);
       }
 
-      @keyframes fadeIn {
+      @keyframes tab-panel-in {
         from {
           opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
         }
       }
 
@@ -278,17 +276,6 @@ export class ZenoTabs extends ZenoElement {
 
         .tabs--line .tabs__tab--active::after {
           background: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .tabs__tab {
-          transition: none;
-        }
-
-        .tabs__panel {
-          animation: none;
         }
       }
 

@@ -59,7 +59,7 @@ function applyTransition(
   options: MotionOptions
 ): void {
   const htmlEl = el as HTMLElement;
-  const duration = getDuration(options.duration || 300);
+  const duration = getDuration(options.duration || 320);
   const easing = getEasing(options.easing || 'ease-out');
   const delay = options.delay || 0;
 

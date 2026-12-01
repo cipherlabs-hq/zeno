@@ -59,7 +59,7 @@ export default {
     '`segments="1"` shows an empty track with no bar at all.',
     // zeno-progress-bar.ts:327-331: aria-valuenow is always written, also when indeterminate.
     'An `indeterminate` bar still reports `aria-valuenow`. For unknown progress the attribute should be left out.',
-    // zeno-progress-bar.ts:269 clamps the width; 328 writes the raw value.
+    // zeno-progress-bar.ts: percentage is clamped for the drawn scale; aria-valuenow writes the raw value.
     '`aria-valuenow` is the raw `value`. A value below 0 or above `max` is reported as it is, while the drawn bar is limited to the track.',
     // zeno-progress-bar.ts:350-367: the value is only rendered inside the external label block; 351-352: the internal label needs size lg.
     '`show-value` without a `label` shows nothing at the `sm` and `md` sizes.',
@@ -73,8 +73,6 @@ export default {
     '`formatValue` is also exposed as an attribute. An attribute gives a string, and the element then fails when it tries to call it.',
     // zeno-progress-bar.ts:331: fixed fallback 'Progress'.
     'The fallback name “Progress” is English only.',
-    // zeno-progress-bar.ts:39-40 defines --progress-transition as `all <duration> <easing>`; 80 uses `transition: width var(--progress-transition)`, which is not a valid value.
-    'The bar does not animate when `value` changes. The transition value is not valid CSS.',
     // zeno-progress-bar.ts:146-149 and 232-235: the animation is removed and the 30% width stays.
     'With reduced motion an `indeterminate` bar is a still bar at 30%, which looks like real progress.',
     // zeno-progress-bar.ts:344-346: striped, animated and indeterminate are switched off when segments is set; 345: animated needs striped.

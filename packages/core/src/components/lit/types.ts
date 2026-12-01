@@ -85,8 +85,7 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'full';
 export type FileUploadSize = 'sm' | 'md' | 'lg';
 
 export type HamburgerSize = 'sm' | 'md' | 'lg';
-export type HamburgerVariant =
-  'basic' | 'spin' | 'squeeze' | 'vortex' | 'elastic';
+export type HamburgerVariant = 'basic' | 'spin' | 'squeeze' | 'vortex';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 export type InputVariant = 'outlined' | 'filled' | 'underlined';

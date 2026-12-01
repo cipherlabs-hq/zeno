@@ -10,6 +10,7 @@ import '@usezeno/core/web-components';
 type ThemeChoice = 'system' | 'light' | 'dark';
 type BrandChoice = 'zeno' | 'addressed';
 type RegisterChoice = 'none' | 'app' | 'editorial';
+type MotionChoice = 'system' | 'reduce' | 'full';
 
 /** Sets or removes an attribute on <html>. */
 function rootAttribute(name: string, value: string | undefined): void {
@@ -68,19 +69,40 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    motion: {
+      description:
+        'Motion: follow the system setting, or force reduced or full motion',
+      toolbar: {
+        title: 'Motion',
+        icon: 'transfer',
+        items: [
+          { value: 'system', title: 'System' },
+          { value: 'reduce', title: 'Reduce' },
+          { value: 'full', title: 'Full' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: 'light', brand: 'zeno', register: 'none' },
+  initialGlobals: {
+    theme: 'light',
+    brand: 'zeno',
+    register: 'none',
+    motion: 'system',
+  },
   decorators: [
     (story, context) => {
       const theme = (context.globals.theme ?? 'light') as ThemeChoice;
       const brand = (context.globals.brand ?? 'zeno') as BrandChoice;
       const register = (context.globals.register ?? 'none') as RegisterChoice;
+      const motion = (context.globals.motion ?? 'system') as MotionChoice;
       rootAttribute('data-theme', theme === 'system' ? undefined : theme);
       rootAttribute('data-brand', brand === 'zeno' ? undefined : brand);
       rootAttribute(
         'data-register',
         register === 'none' ? undefined : register
       );
+      rootAttribute('data-motion', motion === 'system' ? undefined : motion);
       return story();
     },
   ],
