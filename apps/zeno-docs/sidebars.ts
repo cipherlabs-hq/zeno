@@ -22,6 +22,7 @@ const sidebars: SidebarsConfig = {
     },
     'using-the-elements',
     'tokens',
+    'tailwind',
     'icons',
     'frameworks',
     {
