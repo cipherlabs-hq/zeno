@@ -67,7 +67,6 @@ import type {
   ZenoTag,
   ZenoTextarea,
   ZenoThemeToggle,
-  ZenoToast,
   ZenoToaster,
   ZenoToggletip,
   ZenoTooltip,
@@ -1535,22 +1534,6 @@ export interface ZenoElements {
        * The user changed the preference.
        */
       ontoggle?: (event: CustomEvent<{ theme: ThemePreference }>) => void;
-    }
-  >;
-  'zeno-toast': ElementProps<
-    ZenoToast,
-    | 'closable'
-    | 'duration'
-    | 'icon'
-    | 'light'
-    | 'message'
-    | 'position'
-    | 'showProgress'
-    | 'testId'
-    | 'title'
-    | 'variant',
-    {
-      'show-progress'?: ZenoToast['showProgress'];
     }
   >;
   /**

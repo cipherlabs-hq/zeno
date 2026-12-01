@@ -67,7 +67,6 @@ import type {
   ZenoTag,
   ZenoTextarea,
   ZenoThemeToggle,
-  ZenoToast,
   ZenoToaster,
   ZenoToggletip,
   ZenoTooltip,
@@ -1432,20 +1431,6 @@ export interface ZenoElements {
        */
       onToggle?: (event: CustomEvent<{ theme: ThemePreference }>) => void;
     }
-  >;
-  'zeno-toast': ElementComponent<
-    ZenoToast,
-    | 'closable'
-    | 'duration'
-    | 'icon'
-    | 'light'
-    | 'message'
-    | 'position'
-    | 'showProgress'
-    | 'testId'
-    | 'title'
-    | 'variant',
-    Record<never, never>
   >;
   /**
    * Where toasts appear. Put one on the page, near the end of `<body>`, and
