@@ -1,0 +1,123 @@
+---
+title: Tailwind CSS
+description: The official mapping from Zeno's tokens to Tailwind CSS v4 theme variables, as a ready-made stylesheet.
+slug: /tailwind
+---
+
+# Tailwind CSS
+
+`@usezeno/tokens/tailwind.css` points Tailwind CSS v4's theme variables at
+Zeno's tokens, so `bg-primary`, `text-muted-foreground`, `border-input`,
+`rounded-lg`, `shadow-md` and `ease-out` draw Zeno's values, and a brand theme
+or dark mode changes all of them.
+
+```css
+@import 'tailwindcss';
+@import '@usezeno/tokens/css';
+@import '@usezeno/tokens/themes/addressed.css'; /* a brand, if you use one */
+@import '@usezeno/tokens/registers.css'; /* data-register, if you use it */
+@import '@usezeno/tokens/tailwind.css';
+```
+
+The colour names follow the shadcn/ui convention (`background`, `card`,
+`primary`, `muted`, `destructive`, `ring`...), which most Tailwind component
+kits read. Status colours add `success`, `warning`, `danger` and `info`, each
+with `-foreground`, `-subtle`, `-text` and `-border`.
+
+## `@theme`, not `@theme inline`
+
+Everything except the display font is in `@theme`. Tailwind then writes each
+variable on `:root` (`--color-primary: var(--zeno-color-accent-solid)`) and
+utilities read the Tailwind variable. That keeps runtime overrides working: an
+app that sets `--color-primary` on `<html>` for a customer's brand colour
+changes every `bg-primary`. With `@theme inline` the utilities would read the
+Zeno variable directly and ignore that override.
+
+The cost: a variable defined on `:root` resolves there. Set `data-theme` and
+`data-brand` on `<html>`. For a dark panel inside a light page, set the
+Tailwind variables on the panel too, or write your own mapping with
+`@theme inline`.
+
+`--font-display` is the exception, in `@theme inline`: `font-display` reads
+`--zeno-font-family-display` on the element itself, so headings follow the
+register they are in (the sans in `data-register="app"`, the brand serif in
+`data-register="editorial"`).
+
+## Not mapped
+
+- **Spacing and type sizes.** Tailwind's `--spacing` and `text-*` stay as they
+  are. The app register sets the size of text that has no size class.
+- **Breakpoints.** Tailwind's stay; changing them moves every responsive class.
+- **Palettes.** `--zeno-palette-*` are a brand's raw scales. Map the ones you
+  need under your own names, for example
+  `--color-rose-500: var(--zeno-palette-rose-500)`.
+
+## The table
+
+The stylesheet is generated from `packages/tokens/tailwind-mapping.mjs`, and a
+test checks that every Zeno variable it reads exists.
+
+| Tailwind                               | Zeno                              | Note                                  |
+| -------------------------------------- | --------------------------------- | ------------------------------------- |
+| `--font-sans`                          | `--zeno-font-family-sans`         |                                       |
+| `--font-mono`                          | `--zeno-font-family-mono`         |                                       |
+| `--font-serif`                         | `--zeno-font-family-serif`        |                                       |
+| `--color-background`                   | `--zeno-color-background-page`    |                                       |
+| `--color-foreground`                   | `--zeno-color-text-primary`       |                                       |
+| `--color-card`                         | `--zeno-color-background-surface` |                                       |
+| `--color-card-foreground`              | `--zeno-color-text-primary`       |                                       |
+| `--color-popover`                      | `--zeno-color-background-surface` |                                       |
+| `--color-popover-foreground`           | `--zeno-color-text-primary`       |                                       |
+| `--color-primary`                      | `--zeno-color-accent-solid`       |                                       |
+| `--color-primary-foreground`           | `--zeno-color-accent-on-solid`    |                                       |
+| `--color-secondary`                    | `--zeno-color-background-muted`   |                                       |
+| `--color-secondary-foreground`         | `--zeno-color-text-primary`       |                                       |
+| `--color-muted`                        | `--zeno-color-background-subtle`  |                                       |
+| `--color-muted-foreground`             | `--zeno-color-text-tertiary`      |                                       |
+| `--color-accent`                       | `--zeno-color-accent-subtle`      |                                       |
+| `--color-accent-foreground`            | `--zeno-color-accent-text`        |                                       |
+| `--color-destructive`                  | `--zeno-color-danger-solid`       |                                       |
+| `--color-destructive-foreground`       | `--zeno-color-danger-on-solid`    |                                       |
+| `--color-border`                       | `--zeno-color-border-default`     |                                       |
+| `--color-input`                        | `--zeno-color-border-control`     |                                       |
+| `--color-ring`                         | `--zeno-color-focus-ring`         |                                       |
+| `--color-paper`                        | `--zeno-color-background-paper`   |                                       |
+| `--color-success`                      | `--zeno-color-success-solid`      |                                       |
+| `--color-success-foreground`           | `--zeno-color-success-on-solid`   |                                       |
+| `--color-success-subtle`               | `--zeno-color-success-subtle`     |                                       |
+| `--color-success-text`                 | `--zeno-color-success-text`       |                                       |
+| `--color-success-border`               | `--zeno-color-success-border`     |                                       |
+| `--color-warning`                      | `--zeno-color-warning-solid`      |                                       |
+| `--color-warning-foreground`           | `--zeno-color-warning-on-solid`   |                                       |
+| `--color-warning-subtle`               | `--zeno-color-warning-subtle`     |                                       |
+| `--color-warning-text`                 | `--zeno-color-warning-text`       |                                       |
+| `--color-warning-border`               | `--zeno-color-warning-border`     |                                       |
+| `--color-danger`                       | `--zeno-color-danger-solid`       |                                       |
+| `--color-danger-foreground`            | `--zeno-color-danger-on-solid`    |                                       |
+| `--color-danger-subtle`                | `--zeno-color-danger-subtle`      |                                       |
+| `--color-danger-text`                  | `--zeno-color-danger-text`        |                                       |
+| `--color-danger-border`                | `--zeno-color-danger-border`      |                                       |
+| `--color-info`                         | `--zeno-color-info-solid`         |                                       |
+| `--color-info-foreground`              | `--zeno-color-info-on-solid`      |                                       |
+| `--color-info-subtle`                  | `--zeno-color-info-subtle`        |                                       |
+| `--color-info-text`                    | `--zeno-color-info-text`          |                                       |
+| `--color-info-border`                  | `--zeno-color-info-border`        |                                       |
+| `--radius-xs`                          | `--zeno-radius-xs`                |                                       |
+| `--radius-sm`                          | `--zeno-radius-sm`                |                                       |
+| `--radius-md`                          | `--zeno-radius-md`                |                                       |
+| `--radius-lg`                          | `--zeno-radius-lg`                |                                       |
+| `--radius-xl`                          | `--zeno-radius-xl`                |                                       |
+| `--radius-2xl`                         | `--zeno-radius-2xl`               |                                       |
+| `--radius-3xl`                         | `--zeno-radius-3xl`               |                                       |
+| `--shadow-xs`                          | `--zeno-shadow-xs`                |                                       |
+| `--shadow-sm`                          | `--zeno-shadow-sm`                |                                       |
+| `--shadow-md`                          | `--zeno-shadow-md`                |                                       |
+| `--shadow-lg`                          | `--zeno-shadow-lg`                |                                       |
+| `--shadow-xl`                          | `--zeno-shadow-xl`                |                                       |
+| `--shadow-2xl`                         | `--zeno-shadow-2xl`               |                                       |
+| `--ease-out`                           | `--zeno-motion-easing-out`        |                                       |
+| `--ease-in`                            | `--zeno-motion-easing-in`         |                                       |
+| `--ease-in-out`                        | `--zeno-motion-easing-in-out`     |                                       |
+| `--default-transition-duration`        | `--zeno-motion-duration-sm`       |                                       |
+| `--default-transition-timing-function` | `--zeno-motion-easing-out`        |                                       |
+| `--font-display`                       | `--zeno-font-family-display`      | `@theme inline`: follows the register |
