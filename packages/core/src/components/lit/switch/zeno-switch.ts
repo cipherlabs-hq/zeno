@@ -29,16 +29,33 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --switch-width-sm: 36px;
-        --switch-width-md: 44px;
-        --switch-width-lg: 52px;
-        --switch-height-sm: 20px;
-        --switch-height-md: 24px;
-        --switch-height-lg: 28px;
-        --switch-thumb-size-sm: 16px;
-        --switch-thumb-size-md: 20px;
-        --switch-thumb-size-lg: 24px;
+        /*
+         * The thumb is half the control height; the track is one thumb tall
+         * and two wide, plus the spacing. 36x20, 44x24 and 52x28px by
+         * default; 32x18, 36x20 and 44x24px in the app register.
+         */
         --switch-thumb-spacing: 2px;
+        --switch-thumb-size-sm: calc(var(--zeno-control-height-sm) / 2);
+        --switch-thumb-size-md: calc(var(--zeno-control-height-md) / 2);
+        --switch-thumb-size-lg: calc(var(--zeno-control-height-xl) / 2);
+        --switch-height-sm: calc(
+          var(--switch-thumb-size-sm) + 2 * var(--switch-thumb-spacing)
+        );
+        --switch-height-md: calc(
+          var(--switch-thumb-size-md) + 2 * var(--switch-thumb-spacing)
+        );
+        --switch-height-lg: calc(
+          var(--switch-thumb-size-lg) + 2 * var(--switch-thumb-spacing)
+        );
+        --switch-width-sm: calc(
+          2 * var(--switch-thumb-size-sm) + 2 * var(--switch-thumb-spacing)
+        );
+        --switch-width-md: calc(
+          2 * var(--switch-thumb-size-md) + 2 * var(--switch-thumb-spacing)
+        );
+        --switch-width-lg: calc(
+          2 * var(--switch-thumb-size-lg) + 2 * var(--switch-thumb-spacing)
+        );
         --switch-background-off: var(--zeno-color-border-control);
         --switch-background-on: var(--zeno-color-accent-solid);
         --switch-thumb-color: var(--zeno-color-accent-on-solid);
@@ -63,6 +80,23 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
         position: relative;
         cursor: pointer;
         user-select: none;
+      }
+
+      /*
+       * Touch: the control and its label take presses over at least 44px
+       * each way, centred on them, without changing the layout. The target
+       * overlaps close neighbours rather than pushing them apart.
+       */
+      @media (pointer: coarse) {
+        .switch::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: max(100%, var(--zeno-size-target-touch));
+          height: max(100%, var(--zeno-size-target-touch));
+          transform: translate(-50%, -50%);
+        }
       }
 
       .switch--disabled {

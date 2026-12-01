@@ -50,14 +50,19 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
   (`build-themes.mjs`) stops if it sets any other name Zeno does not define,
   and the contrast test runs every pair against the brand too.
   `dist/themes/<brand>.json` holds its resolved light and dark colours.
-- `data-register="app"` is the dense tool register: sans only, a 14px body,
-  tabular numerals, 32px controls (28px compact) on the
-  `--zeno-control-height-*` scale, and at least 44px on a coarse pointer
-  (`--zeno-size-target-touch`). `data-register="editorial"`
+- `data-register="app"` is the dense tool register, at Linear's density in
+  IBM Plex Sans: a 13px body on a 19.5px line at -0.01em, 12px details on a
+  16px line (`--zeno-font-size-detail`), weights 400, 510 and 590, tabular
+  numerals, 28px controls (24px compact) on the `--zeno-control-height-*`
+  scale, and row heights for nav (28px), table rows (36px) and headers (32px)
+  in `--zeno-size-row-*`. On a coarse pointer controls are at least 44px
+  (`--zeno-size-target-touch`) and text fields at least 16px. `data-register="editorial"`
   sets headings in the display slot (`--zeno-font-family-display`), keeps
   prose to 65ch and takes the paper colour (`--zeno-color-background-paper`).
   The grain is the `zeno-paper-grain` element, placed at the page root; the
-  register draws no texture of its own.
+  register draws no texture of its own. The rules that style elements are in
+  the `base` cascade layer, so your own classes and utility classes (Tailwind's
+  `max-w-*`, `font-*`) always win; import the file as it is, unlayered.
 - The font files are in a separate package, `@usezeno/fonts`, so this one
   stays small. The font family tokens stay here.
 

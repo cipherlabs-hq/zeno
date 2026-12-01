@@ -91,7 +91,10 @@ export class ZenoCombobox extends FormFieldMixin(ZenoElement) {
         background: transparent;
         color: var(--zeno-color-text-primary);
         font: inherit;
-        font-size: var(--zeno-font-size-sm);
+        font-size: max(
+          var(--zeno-font-size-sm),
+          var(--zeno-font-size-field-min)
+        );
         outline: none;
       }
 

@@ -54,9 +54,33 @@ jobs:
     needs: select-mode
     runs-on: ubuntu-latest
     permissions:
-      contents: write # commit the version changes
-      pull-requests: write # open or update the pull request
+      # Used only when the release app is not set up: GITHUB_TOKEN then
+      # commits the version changes and opens the pull request.
+      contents: write
+      pull-requests: write
+    env:
+      # `secrets` cannot be read in a step's `if`, so check them here.
+      HAS_RELEASE_APP: ${{ vars.RELEASE_APP_ID != '' && secrets.RELEASE_APP_PRIVATE_KEY != '' }}
     steps:
+      # GitHub does not start workflows for a pull request that GITHUB_TOKEN
+      # opened, so CI would need a manual run on "Version packages". A token
+      # from the release GitHub App does start them. docs/releasing.md says
+      # how the app is set up.
+      - name: Get a token from the release app
+        id: app-token
+        if: env.HAS_RELEASE_APP == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Warn that CI will not start on its own
+        if: env.HAS_RELEASE_APP != 'true'
+        run: |
+          echo "::warning title=Release app not set up::RELEASE_APP_ID or RELEASE_APP_PRIVATE_KEY is missing, so GITHUB_TOKEN opens \"Version packages\" and CI will not start on it. Run CI by hand on that branch. docs/releasing.md says how to set up the app."
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -73,6 +97,8 @@ jobs:
       - name: Open or update the version pull request
         uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
+          # The app's token when there is one, so CI runs on the pull request.
+          github-token: ${{ steps.app-token.outputs.token || github.token }}
           # `changeset version`, then the dated entry in CHANGELOG.md.
           script: pnpm release:version
           commit-message: Version packages

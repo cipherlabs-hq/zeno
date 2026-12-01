@@ -37,6 +37,10 @@
       "types": "./dist/web-components.d.ts",
       "default": "./dist/web-components.js"
     },
+    "./toast-store": {
+      "types": "./dist/toast-store.d.ts",
+      "default": "./dist/toast-store.js"
+    },
     "./custom-elements.json": "./dist/custom-elements.json",
     "./package.json": "./package.json",
     "./*": {
