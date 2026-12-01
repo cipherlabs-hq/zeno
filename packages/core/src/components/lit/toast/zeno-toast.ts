@@ -9,8 +9,11 @@ import type { ToastVariant, ToastPosition } from '../types.js';
 
 /**
  * A short message that appears over the page and goes away by itself.
- * For messages raised from code, with stacking, swipe to dismiss, undo and
- * promise states, use `zeno-toaster` and `toast()` instead.
+ *
+ * Deprecated: use `zeno-toaster` and `toast()`, which stack, swipe away,
+ * pause, and take undo and promise states. This element is removed in 1.0.
+ *
+ * @deprecated Use `zeno-toaster` and `toast()`. Removed in 1.0.
  *
  * @slot - The message.
  * @slot action - A button shown with the message.
@@ -27,6 +30,28 @@ import type { ToastVariant, ToastPosition } from '../types.js';
  * @csspart progress-bar
  * @csspart title
  */
+declare const process: { env: { NODE_ENV?: string } };
+
+let warned = false;
+
+/** Warns once per page, outside production builds. */
+function warnDeprecated(): void {
+  if (warned) return;
+  warned = true;
+  let production: boolean;
+  try {
+    // Bundlers replace this expression; where nothing defines it, it throws.
+    production = process.env.NODE_ENV === 'production';
+  } catch {
+    production = false;
+  }
+  if (!production) {
+    console.warn(
+      'zeno-toast is deprecated and will be removed in Zeno 1.0. Use the zeno-toaster element and toast() from @usezeno/core/toaster.'
+    );
+  }
+}
+
 @customElement('zeno-toast')
 export class ZenoToast extends ZenoElement {
   static override styles = [
@@ -227,11 +252,18 @@ export class ZenoToast extends ZenoElement {
         overflow: hidden;
       }
 
+      /* Shrinks with transform, never width, so layout never runs. */
       .toast__progress-bar {
+        width: 100%;
         height: 100%;
         background: currentColor;
-        transition: width linear;
         transform-origin: left;
+        transition: transform var(--zeno-motion-duration-xs)
+          var(--zeno-motion-easing-linear);
+      }
+
+      .toast__progress-bar:dir(rtl) {
+        transform-origin: right;
       }
 
       /* Animations */
@@ -318,6 +350,11 @@ export class ZenoToast extends ZenoElement {
       }
     `,
   ];
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    warnDeprecated();
+  }
 
   @property({ reflect: true }) variant: ToastVariant = 'default';
   @property({ reflect: true }) position: ToastPosition = 'bottom';
@@ -525,7 +562,7 @@ export class ZenoToast extends ZenoElement {
                   <div
                     class="toast__progress-bar"
                     part="progress-bar"
-                    style=${`width: ${this.progress}%; transition-duration: ${this.duration}ms;`}
+                    style=${`transform: scaleX(${this.progress / 100})`}
                   ></div>
                 </div>
               `

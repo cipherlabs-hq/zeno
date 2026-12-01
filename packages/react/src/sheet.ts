@@ -14,6 +14,12 @@ export type { ZenoSheetElement };
  * or between `snap-points`. On a wide screen it is a panel on the end side.
  * Built on a native modal `<dialog>`, like `zeno-drawer`.
  *
+ * With `peek`, the wide-screen panel is not modal: there is no scrim, the
+ * page stays usable and focus is not trapped, so a list beside it can drive
+ * what it shows (Linear's issue peek). Focus moves into the panel only when
+ * it opens, and Escape closes it from anywhere. Below 40rem a peek sheet is
+ * still a modal bottom sheet.
+ *
  * A release carries its speed: a flick moves one snap point or closes, and
  * the sheet settles with a spring. Under reduced motion it moves at once.
  */

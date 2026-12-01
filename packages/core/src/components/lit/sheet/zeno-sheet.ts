@@ -45,6 +45,12 @@ function loadMotion(): Promise<MotionModule> {
  * or between `snap-points`. On a wide screen it is a panel on the end side.
  * Built on a native modal `<dialog>`, like `zeno-drawer`.
  *
+ * With `peek`, the wide-screen panel is not modal: there is no scrim, the
+ * page stays usable and focus is not trapped, so a list beside it can drive
+ * what it shows (Linear's issue peek). Focus moves into the panel only when
+ * it opens, and Escape closes it from anywhere. Below 40rem a peek sheet is
+ * still a modal bottom sheet.
+ *
  * A release carries its speed: a flick moves one snap point or closes, and
  * the sheet settles with a spring. Under reduced motion it moves at once.
  *
@@ -129,6 +135,15 @@ export class ZenoSheet extends ZenoDialogElement {
         height: 100dvh;
       }
 
+      /* Peek: beside the page, not over it. No scrim, a hairline edge. */
+      .sheet--peek {
+        position: fixed;
+        z-index: var(--zeno-z-index-drawer);
+        box-shadow:
+          inset 1px 0 0 var(--zeno-color-border-subtle),
+          var(--zeno-shadow-lg);
+      }
+
       .sheet--end:dir(rtl) {
         --sheet-away: translateX(calc(-100% * var(--zeno-motion-travel)));
       }
@@ -197,12 +212,27 @@ export class ZenoSheet extends ZenoDialogElement {
   @property({ type: Number, reflect: true, attribute: 'active-snap' })
   activeSnap = 0;
 
+  /**
+   * On a wide screen, open as a panel beside the page instead of over it: no
+   * scrim, no focus trap, and the page stays usable. Below 40rem the sheet
+   * is a modal bottom sheet either way.
+   */
+  @property({ type: Boolean, reflect: true }) peek = false;
+
   @state() private narrow = false;
+
+  /** Where focus was before a peek panel opened, to return it on close. */
+  private returnFocus?: HTMLElement;
 
   private media?: MediaQueryList;
   private drag?: Drag;
   private offset = 0;
   private settling?: { stop: () => void };
+
+  /** True when this opening is the non-modal panel. */
+  private get isPeek(): boolean {
+    return this.peek && this.mode === 'end';
+  }
 
   private get mode(): 'bottom' | 'end' {
     if (this.placement === 'auto') return this.narrow ? 'bottom' : 'end';
@@ -219,6 +249,7 @@ export class ZenoSheet extends ZenoDialogElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.media?.removeEventListener('change', this.handleMedia);
+    document.removeEventListener('keydown', this.handlePeekKeyDown);
     this.settling?.stop();
   }
 
@@ -228,10 +259,24 @@ export class ZenoSheet extends ZenoDialogElement {
     this.dialog.addEventListener('pointermove', this.handleSheetPointerMove);
     this.dialog.addEventListener('pointerup', this.handleSheetPointerUp);
     this.dialog.addEventListener('pointercancel', this.handleSheetPointerUp);
-    this.dialog.addEventListener('close', () => this.resetOffset());
+    this.dialog.addEventListener('close', () => {
+      this.resetOffset();
+      this.afterPeekClose();
+    });
   }
 
   protected override updated(changed: PropertyValues): void {
+    // A peek panel opens with show(), not showModal(): the page behind stays
+    // usable. The base class then finds the dialog open and leaves it be.
+    if (
+      changed.has('open') &&
+      this.open &&
+      this.isPeek &&
+      this.dialog &&
+      !this.dialog.open
+    ) {
+      this.openPeek();
+    }
     super.updated(changed);
     if (
       this.open &&
@@ -249,8 +294,62 @@ export class ZenoSheet extends ZenoDialogElement {
   }
 
   override render() {
-    return this.renderDialog(`sheet sheet--${this.mode}`);
+    return this.renderDialog(
+      `sheet sheet--${this.mode}${this.isPeek ? ' sheet--peek' : ''}`
+    );
   }
+
+  private openPeek(): void {
+    let active = document.activeElement as HTMLElement | null;
+    while (active?.shadowRoot?.activeElement) {
+      active = active.shadowRoot.activeElement as HTMLElement;
+    }
+    this.returnFocus = active ?? undefined;
+    this.dialog.show();
+    // Focus goes in once, on opening. Later changes to the content (the
+    // panel following a selection) leave focus where it is.
+    const first = this.dialog.querySelector<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    (first ?? this.dialog).focus();
+    document.addEventListener('keydown', this.handlePeekKeyDown);
+    this.emitEvent('open');
+  }
+
+  private afterPeekClose(): void {
+    document.removeEventListener('keydown', this.handlePeekKeyDown);
+    const target = this.returnFocus;
+    this.returnFocus = undefined;
+    // Only take focus back when it was in the panel; a click on the list
+    // that closed it keeps focus where it landed.
+    const focusInside =
+      this.shadowRoot?.activeElement !== null &&
+      this.shadowRoot?.activeElement !== undefined;
+    if (
+      target?.isConnected &&
+      (focusInside || document.activeElement === document.body)
+    ) {
+      target.focus();
+    }
+  }
+
+  private handlePeekKeyDown = (event: KeyboardEvent): void => {
+    if (
+      event.key !== 'Escape' ||
+      event.defaultPrevented ||
+      !this.open ||
+      this.noEscapeClose ||
+      this.dialog?.matches(':modal')
+    ) {
+      return;
+    }
+    const allowed = this.emitEvent(
+      'request-close',
+      { source: 'escape' },
+      { cancelable: true }
+    );
+    if (allowed) this.close();
+  };
 
   private handleMedia = (event: MediaQueryListEvent): void => {
     this.narrow = event.matches;
