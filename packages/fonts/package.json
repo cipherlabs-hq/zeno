@@ -1,6 +1,6 @@
 {
   "name": "@usezeno/fonts",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Self-hosted IBM Plex and Newsreader for Zeno: @font-face stylesheets and the woff2 files they name, from Fontsource",
   "license": "(MIT AND OFL-1.1)",
   "homepage": "https://zeno.thecipherlabs.com",
