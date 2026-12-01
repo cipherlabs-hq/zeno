@@ -48,7 +48,6 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
         --input-border-color: var(--zeno-color-border-control);
         --input-text-color: var(--zeno-color-text-primary);
         --input-placeholder-color: var(--zeno-color-text-tertiary);
-        --input-focus-ring: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
 
         display: block;
       }
@@ -73,8 +72,7 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
         font-family: var(--zeno-font-family-sans);
         font-size: var(--input-font-size);
         line-height: 1.5;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         -webkit-appearance: none;
         appearance: none;
       }
@@ -154,11 +152,15 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
         pointer-events: auto;
         cursor: pointer;
         transition: color var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
       }
 
       .input__icon--clickable:hover {
         color: var(--zeno-color-text-primary);
+      }
+
+      .input__icon--clickable:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       /* Clear button */
@@ -177,14 +179,18 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
         background: none;
         color: var(--zeno-color-text-secondary);
         cursor: pointer;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         border-radius: var(--zeno-radius-sm);
       }
 
       .input__clear:hover {
         color: var(--zeno-color-text-primary);
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .input__clear:active:not(:disabled) {
+        transform: translateY(-50%) var(--_motion-press);
       }
 
       .input--with-clear {
@@ -193,9 +199,9 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
 
       /* Focus states */
       .input:focus {
-        outline: none;
         border-color: var(--zeno-color-accent-solid);
-        box-shadow: var(--input-focus-ring);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       .input--filled:focus {
@@ -212,6 +218,7 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
       /* Hover states */
       .input:hover:not(:focus):not(:disabled) {
         border-color: var(--zeno-color-border-control-hover);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .input--filled:hover:not(:focus):not(:disabled) {
@@ -231,7 +238,7 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
       }
 
       .input--invalid:focus {
-        box-shadow: 0 0 0 3px var(--zeno-color-danger-subtle-hover);
+        outline-color: var(--zeno-color-danger-solid);
       }
 
       /* Success state */
@@ -240,7 +247,7 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
       }
 
       .input--success:focus {
-        box-shadow: 0 0 0 3px var(--zeno-color-success-subtle-hover);
+        outline-color: var(--zeno-color-success-solid);
       }
 
       /* Loading state */
@@ -292,11 +299,15 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
         color: var(--zeno-color-text-secondary);
         cursor: pointer;
         transition: color var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
       }
 
       .input__password-toggle:hover {
         color: var(--zeno-color-text-primary);
+      }
+
+      .input__password-toggle:active:not(:disabled) {
+        transform: translateY(-50%) var(--_motion-press);
       }
 
       .field-help {
@@ -314,18 +325,8 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
 
         .input:focus {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .input,
-        .input__icon--clickable,
-        .input__clear,
-        .input__password-toggle {
-          transition: none;
         }
       }
 

@@ -35,8 +35,6 @@ export class ZenoButton extends ZenoElement {
         --button-padding-x: var(--zeno-spacing-4);
         --button-font-size: var(--zeno-font-size-md);
         --button-border-radius: var(--zeno-radius-md);
-        --button-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
 
         display: inline-flex;
         vertical-align: middle;
@@ -86,7 +84,7 @@ export class ZenoButton extends ZenoElement {
         cursor: pointer;
         user-select: none;
         white-space: nowrap;
-        transition: var(--button-transition);
+        transition: var(--_motion-control);
         -webkit-tap-highlight-color: transparent;
 
         /* Focus visible for accessibility */
@@ -94,8 +92,18 @@ export class ZenoButton extends ZenoElement {
       }
 
       .button:focus-visible {
-        outline: 2px solid var(--zeno-color-focus-ring);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
+      }
+
+      /* A hover highlight appears at once and fades out when the pointer leaves. */
+      .button:hover:not(:disabled) {
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      /* Press: the button gives a little under the finger. No lift on hover. */
+      .button:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       /* Disabled state */
@@ -139,14 +147,10 @@ export class ZenoButton extends ZenoElement {
 
       .button--primary:hover:not(:disabled) {
         background-color: var(--zeno-color-accent-solid-hover);
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-sm);
       }
 
       .button--primary:active:not(:disabled) {
         background-color: var(--zeno-color-accent-solid-active);
-        transform: translateY(0);
-        box-shadow: var(--zeno-shadow-xs);
       }
 
       /* Secondary variant - Neutral */
@@ -157,14 +161,10 @@ export class ZenoButton extends ZenoElement {
 
       .button--secondary:hover:not(:disabled) {
         background-color: var(--zeno-color-neutral-solid-hover);
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-sm);
       }
 
       .button--secondary:active:not(:disabled) {
         background-color: var(--zeno-color-neutral-solid-active);
-        transform: translateY(0);
-        box-shadow: var(--zeno-shadow-xs);
       }
 
       /* Accent variant */
@@ -175,14 +175,10 @@ export class ZenoButton extends ZenoElement {
 
       .button--accent:hover:not(:disabled) {
         background-color: var(--zeno-color-accent-solid-hover);
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-sm);
       }
 
       .button--accent:active:not(:disabled) {
         background-color: var(--zeno-color-accent-solid-active);
-        transform: translateY(0);
-        box-shadow: var(--zeno-shadow-xs);
       }
 
       /* Ghost variant - Transparent */
@@ -210,19 +206,14 @@ export class ZenoButton extends ZenoElement {
       .button--outline {
         background-color: transparent;
         color: var(--zeno-color-accent-text);
-        border: 2px solid var(--zeno-color-accent-solid);
+        /* An inset ring, so the outline never changes the button's size. */
+        box-shadow: inset 0 0 0 var(--zeno-border-width-thin)
+          var(--zeno-color-accent-solid);
       }
 
       .button--outline:hover:not(:disabled) {
         background-color: var(--zeno-color-accent-solid);
         color: var(--zeno-color-accent-on-solid);
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-sm);
-      }
-
-      .button--outline:active:not(:disabled) {
-        transform: translateY(0);
-        box-shadow: var(--zeno-shadow-xs);
       }
 
       /* Destructive variant - Danger actions */
@@ -233,14 +224,10 @@ export class ZenoButton extends ZenoElement {
 
       .button--destructive:hover:not(:disabled) {
         background-color: var(--zeno-color-danger-solid-hover);
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-sm);
       }
 
       .button--destructive:active:not(:disabled) {
         background-color: var(--zeno-color-danger-solid-active);
-        transform: translateY(0);
-        box-shadow: var(--zeno-shadow-xs);
       }
 
       /* Content wrapper */
@@ -285,52 +272,14 @@ export class ZenoButton extends ZenoElement {
         border: 2px solid transparent;
         border-top-color: currentColor;
         border-radius: 50%;
-        animation: spin var(--zeno-motion-duration-md) linear infinite;
+        animation: spin var(--zeno-motion-duration-2xl) linear infinite;
+        animation-play-state: var(--zeno-motion-loop);
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       @keyframes spin {
         to {
           transform: rotate(360deg);
-        }
-      }
-
-      /* Ripple effect */
-      .button__ripple {
-        position: absolute;
-        border-radius: 50%;
-        background-color: currentColor;
-        opacity: 0.2;
-        transform: scale(0);
-        animation: ripple var(--zeno-motion-duration-lg) ease-out;
-        pointer-events: none;
-      }
-
-      @keyframes ripple {
-        to {
-          transform: scale(4);
-          opacity: 0;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .button {
-          transition: none;
-        }
-
-        .button:hover:not(:disabled) {
-          transform: none;
-        }
-
-        .spinner {
-          animation: none;
-          border-top-color: transparent;
-          border-right-color: currentColor;
-        }
-
-        .button__ripple {
-          animation: none;
-          display: none;
         }
       }
     `,
@@ -368,10 +317,6 @@ export class ZenoButton extends ZenoElement {
    */
   @property({ converter: optionalBoolean }) pressed?: boolean;
 
-  @state() private isRippling = false;
-  @state() private rippleX = 0;
-  @state() private rippleY = 0;
-
   @state() private formDisabled = false;
   @state() private hasPrefix = false;
   @state() private hasSuffix = false;
@@ -401,13 +346,6 @@ export class ZenoButton extends ZenoElement {
       event.preventDefault();
       event.stopPropagation();
       return;
-    }
-
-    if (!this.prefersReducedMotion) {
-      const rect = this.button.getBoundingClientRect();
-      this.rippleX = event.clientX - rect.left;
-      this.rippleY = event.clientY - rect.top;
-      this.isRippling = true;
     }
 
     if (this.href) return;
@@ -441,13 +379,6 @@ export class ZenoButton extends ZenoElement {
     const filled = slot.assignedNodes({ flatten: true }).length > 0;
     if (slot.name === 'prefix') this.hasPrefix = filled;
     if (slot.name === 'suffix') this.hasSuffix = filled;
-  }
-
-  /**
-   * Handle ripple animation end
-   */
-  private handleRippleEnd(): void {
-    this.isRippling = false;
   }
 
   /**
@@ -550,17 +481,6 @@ export class ZenoButton extends ZenoElement {
               <span class="button__spinner" aria-hidden="true">
                 <span class="spinner"></span>
               </span>
-            `
-          : ''
-      }
-      ${
-        this.isRippling
-          ? html`
-              <span
-                class="button__ripple"
-                style="left: ${this.rippleX}px; top: ${this.rippleY}px;"
-                @animationend=${this.handleRippleEnd}
-              ></span>
             `
           : ''
       }

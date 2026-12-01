@@ -38,9 +38,7 @@ export class ZenoSlider extends FormFieldMixin(ZenoElement) {
         --slider-fill-color: var(--zeno-color-accent-solid);
         --slider-thumb-color: var(--zeno-color-accent-solid);
         --slider-thumb-shadow: var(--zeno-shadow-sm);
-        --slider-focus-ring: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
-        --slider-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --slider-transition: var(--_motion-control);
 
         display: block;
         width: 100%;
@@ -117,7 +115,7 @@ export class ZenoSlider extends FormFieldMixin(ZenoElement) {
         height: 100%;
         background: var(--slider-fill-color);
         border-radius: var(--slider-height);
-        transition: width var(--slider-transition);
+        /* No transition: the fill follows the thumb, which follows the pointer. */
       }
 
       /* Custom thumb */
@@ -136,19 +134,20 @@ export class ZenoSlider extends FormFieldMixin(ZenoElement) {
 
       /* Hover state */
       .slider:not(.slider--disabled):hover .slider__thumb {
-        transform: translate(-50%, -50%) scale(1.1);
+        transform: translate(-50%, -50%)
+          scale(calc(1 + 0.1 * var(--zeno-motion-travel)));
       }
 
       /* Focus state */
       .slider__input:focus-visible ~ .slider__track .slider__thumb {
-        box-shadow: var(--slider-thumb-shadow), var(--slider-focus-ring);
         outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
         outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Active state */
       .slider__input:active ~ .slider__track .slider__thumb {
-        transform: translate(-50%, -50%) scale(0.95);
+        transform: translate(-50%, -50%)
+          scale(calc(1 - 0.05 * var(--zeno-motion-travel)));
       }
 
       /* Disabled state */
@@ -173,9 +172,7 @@ export class ZenoSlider extends FormFieldMixin(ZenoElement) {
         .slider__input:focus-visible
         ~ .slider__track
         .slider__thumb {
-        box-shadow:
-          var(--slider-thumb-shadow),
-          0 0 0 3px var(--zeno-color-danger-subtle-hover);
+        outline-color: var(--zeno-color-danger-solid);
       }
 
       /* Marks container */
@@ -226,7 +223,7 @@ export class ZenoSlider extends FormFieldMixin(ZenoElement) {
         pointer-events: none;
         opacity: 0;
         transition: opacity var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
       }
 
       .slider__tooltip::after {
@@ -264,17 +261,8 @@ export class ZenoSlider extends FormFieldMixin(ZenoElement) {
 
         .slider__input:focus-visible ~ .slider__track .slider__thumb {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .slider__fill,
-        .slider__thumb,
-        .slider__tooltip {
-          transition: none;
         }
       }
 

@@ -67,8 +67,7 @@ export class ZenoChip extends ZenoElement {
         line-height: 1;
         white-space: nowrap;
         cursor: default;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         position: relative;
         overflow: hidden;
       }
@@ -79,13 +78,11 @@ export class ZenoChip extends ZenoElement {
       }
 
       .chip--clickable:hover {
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-xs);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .chip--clickable:active {
-        transform: translateY(0);
-        box-shadow: none;
+        transform: var(--_motion-press);
       }
 
       /* Variants */
@@ -229,22 +226,27 @@ export class ZenoChip extends ZenoElement {
         color: currentColor;
         cursor: pointer;
         border-radius: var(--zeno-radius-sm);
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         flex-shrink: 0;
       }
 
       .chip__remove:hover {
         background-color: color-mix(in srgb, currentColor 12%, transparent);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .chip__remove:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .chip__remove:focus-visible {
-        outline: 2px solid currentColor;
+        outline: var(--zeno-focus-ring-width) solid currentColor;
         outline-offset: -2px;
       }
 
       .chip--filled .chip__remove:hover {
         background-color: color-mix(in srgb, currentColor 12%, transparent);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Label */
@@ -270,17 +272,6 @@ export class ZenoChip extends ZenoElement {
         .chip--subtle {
           background-color: ButtonFace;
           color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .chip {
-          transition: none;
-        }
-
-        .chip--clickable:hover {
-          transform: none;
         }
       }
     `,

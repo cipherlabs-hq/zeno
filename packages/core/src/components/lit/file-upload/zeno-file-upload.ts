@@ -65,8 +65,7 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
         --upload-padding-sm: var(--zeno-spacing-4);
         --upload-padding-md: var(--zeno-spacing-6);
         --upload-padding-lg: var(--zeno-spacing-8);
-        --upload-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --upload-transition: var(--_motion-control);
 
         display: block;
         width: 100%;
@@ -111,6 +110,7 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
       .upload__dropzone:hover {
         background: var(--upload-hover-background);
         border-color: var(--zeno-color-accent-solid);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .upload__dropzone--active {
@@ -159,11 +159,16 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
 
       .upload__browse:hover {
         color: var(--zeno-color-accent-solid-hover);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .upload__browse:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .upload__browse:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
         border-radius: var(--zeno-radius-sm);
       }
 
@@ -255,7 +260,7 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
         height: 100%;
         background: var(--zeno-color-accent-solid);
         transition: width var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
       }
 
       /* Remove button */
@@ -277,11 +282,17 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
       .file-item__remove:hover {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-danger-text);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .file-item__remove:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .file-item__remove:focus-visible {
-        outline: 2px solid var(--zeno-color-danger-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid
+          var(--zeno-color-danger-solid);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Compact variant */
@@ -304,16 +315,6 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
           border-color: ButtonText;
           outline: 2px solid ButtonText;
           outline-offset: -4px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .upload__dropzone,
-        .file-item,
-        .file-item__progress-bar,
-        .file-item__remove {
-          transition: none;
         }
       }
 

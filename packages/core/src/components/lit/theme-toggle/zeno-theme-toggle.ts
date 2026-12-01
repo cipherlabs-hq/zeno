@@ -39,8 +39,7 @@ export class ZenoThemeToggle extends ZenoElement {
         --toggle-hover-background: var(--zeno-color-background-hover);
         --toggle-active-background: var(--zeno-color-accent-solid);
         --toggle-color: var(--zeno-color-text-primary);
-        --toggle-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        --toggle-transition: var(--_motion-control);
 
         display: inline-block;
       }
@@ -82,18 +81,18 @@ export class ZenoThemeToggle extends ZenoElement {
       /* Hover state */
       .theme-toggle:hover {
         background: var(--toggle-hover-background);
-        transform: scale(1.05);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Focus state */
       .theme-toggle:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Active state */
       .theme-toggle:active {
-        transform: scale(0.95);
+        transform: var(--_motion-press);
       }
 
       /* Icon container */
@@ -102,10 +101,15 @@ export class ZenoThemeToggle extends ZenoElement {
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: var(--toggle-transition);
+        transition:
+          opacity var(--zeno-motion-duration-md)
+            var(--zeno-motion-easing-out-strong),
+          transform var(--zeno-motion-duration-md)
+            var(--zeno-motion-easing-out-strong);
       }
 
-      /* Icon states */
+      /* Icon states. The icon that leaves turns away and shrinks; under
+         reduced motion it only fades. */
       .theme-toggle__icon--sun {
         opacity: 1;
         transform: rotate(0deg) scale(1);
@@ -113,12 +117,14 @@ export class ZenoThemeToggle extends ZenoElement {
 
       .theme-toggle__icon--moon {
         opacity: 0;
-        transform: rotate(-180deg) scale(0);
+        transform: rotate(calc(-90deg * var(--zeno-motion-travel)))
+          scale(calc(1 - 0.5 * var(--zeno-motion-travel)));
       }
 
       .theme-toggle--dark .theme-toggle__icon--sun {
         opacity: 0;
-        transform: rotate(180deg) scale(0);
+        transform: rotate(calc(90deg * var(--zeno-motion-travel)))
+          scale(calc(1 - 0.5 * var(--zeno-motion-travel)));
       }
 
       .theme-toggle--dark .theme-toggle__icon--moon {
@@ -128,8 +134,7 @@ export class ZenoThemeToggle extends ZenoElement {
 
       /* Animated variant */
       .theme-toggle--animated .theme-toggle__icon {
-        transition: all var(--zeno-motion-duration-lg)
-          var(--zeno-motion-easing-spring);
+        transition-duration: var(--zeno-motion-duration-lg);
       }
 
       /* Minimal variant */
@@ -139,17 +144,19 @@ export class ZenoThemeToggle extends ZenoElement {
 
       .theme-toggle--minimal:hover {
         background: var(--toggle-hover-background);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Outlined variant */
       .theme-toggle--outlined {
         background: transparent;
-        border: 2px solid var(--zeno-color-border-default);
+        border: 1px solid var(--zeno-color-border-default);
       }
 
       .theme-toggle--outlined:hover {
         border-color: var(--zeno-color-accent-solid);
         background: var(--zeno-color-accent-subtle);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* System indicator */
@@ -163,7 +170,8 @@ export class ZenoThemeToggle extends ZenoElement {
         border: 2px solid var(--toggle-background);
         border-radius: 50%;
         opacity: 0;
-        transition: opacity var(--toggle-transition);
+        transition: opacity var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-out);
       }
 
       .theme-toggle--system .theme-toggle__system {
@@ -177,6 +185,7 @@ export class ZenoThemeToggle extends ZenoElement {
 
       .theme-toggle--loading .theme-toggle__icon {
         animation: rotate 1s linear infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       @keyframes rotate {
@@ -200,26 +209,6 @@ export class ZenoThemeToggle extends ZenoElement {
 
         .theme-toggle:focus-visible {
           outline-width: 3px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .theme-toggle,
-        .theme-toggle__icon {
-          transition: none;
-        }
-
-        .theme-toggle:hover {
-          transform: none;
-        }
-
-        .theme-toggle--loading .theme-toggle__icon {
-          animation: none;
-        }
-
-        .theme-toggle--animated .theme-toggle__icon {
-          transition: opacity 0.2s ease;
         }
       }
 

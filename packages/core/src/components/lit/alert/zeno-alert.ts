@@ -2,6 +2,7 @@ import { html, css, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ZenoElement } from '../base/zeno-element.js';
+import { motionDuration } from '../../../lib/motion.js';
 // Elements this one renders, so that importing it alone is enough.
 import '../icon/zeno-icon.js';
 import type { AlertVariant } from '../types.js';
@@ -34,8 +35,7 @@ export class ZenoAlert extends ZenoElement {
         --alert-border-width: 1px;
         --alert-icon-size: 20px;
         --alert-font-size: var(--zeno-font-size-md);
-        --alert-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        --alert-transition: var(--_motion-control);
 
         display: block;
       }
@@ -191,17 +191,23 @@ export class ZenoAlert extends ZenoElement {
       }
 
       .alert__close:hover {
+        transition-duration: var(--_motion-hover-in);
         opacity: 1;
         background: color-mix(in srgb, currentColor 12%, transparent);
       }
 
       .alert--filled .alert__close:hover {
         background: color-mix(in srgb, currentColor 12%, transparent);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .alert__close:active {
+        transform: var(--_motion-press);
       }
 
       .alert__close:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid currentColor;
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Compact variant */
@@ -223,37 +229,29 @@ export class ZenoAlert extends ZenoElement {
         height: 24px;
       }
 
-      /* Animation */
-      @keyframes slideIn {
+      /* Animation: a short rise and fade, no slide across the page. */
+      @keyframes alert-in {
         from {
-          transform: translateX(-100%);
+          transform: translateY(calc(-8px * var(--zeno-motion-travel)));
           opacity: 0;
-        }
-        to {
-          transform: translateX(0);
-          opacity: 1;
         }
       }
 
-      @keyframes slideOut {
-        from {
-          transform: translateX(0);
-          opacity: 1;
-        }
+      @keyframes alert-out {
         to {
-          transform: translateX(-100%);
+          transform: translateY(calc(-4px * var(--zeno-motion-travel)));
           opacity: 0;
         }
       }
 
       .alert--animate-in {
-        animation: slideIn var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        animation: alert-in var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-out-strong);
       }
 
       .alert--animate-out {
-        animation: slideOut var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        animation: alert-out var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-in) forwards;
       }
 
       /* High contrast mode */
@@ -264,18 +262,6 @@ export class ZenoAlert extends ZenoElement {
 
         .alert--filled {
           border-color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .alert {
-          transition: none;
-        }
-
-        .alert--animate-in,
-        .alert--animate-out {
-          animation: none;
         }
       }
 
@@ -362,11 +348,15 @@ export class ZenoAlert extends ZenoElement {
     this.animateOut = true;
     this.animateIn = false;
 
-    // Wait for animation to complete
-    setTimeout(() => {
-      this.isVisible = false;
-      this.emitEvent('hide');
-    }, 300);
+    // Wait for the exit animation, which is duration.sm (shorter under
+    // reduced motion).
+    setTimeout(
+      () => {
+        this.isVisible = false;
+        this.emitEvent('hide');
+      },
+      motionDuration(this, 'sm')
+    );
   }
 
   /**

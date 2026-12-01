@@ -41,8 +41,7 @@ export class ZenoNavRail extends ZenoElement {
         --nav-rail-border-color: var(--zeno-color-border-subtle);
         --nav-rail-item-height: 56px;
         --nav-rail-item-padding: var(--zeno-spacing-3);
-        --nav-rail-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        --nav-rail-transition: var(--_motion-control);
 
         display: block;
         height: 100%;
@@ -56,7 +55,7 @@ export class ZenoNavRail extends ZenoElement {
         height: 100%;
         background: var(--nav-rail-background);
         border-right: 1px solid var(--nav-rail-border-color);
-        transition: width var(--nav-rail-transition);
+        /* The width snaps: animating it would re-lay out the page every frame. */
         overflow: hidden;
       }
 
@@ -96,11 +95,16 @@ export class ZenoNavRail extends ZenoElement {
       .nav-rail__toggle:hover {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-text-primary);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .nav-rail__toggle:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .nav-rail__toggle:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Items container */
@@ -185,10 +189,11 @@ export class ZenoNavRail extends ZenoElement {
       .nav-rail__link:hover {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-text-primary);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .nav-rail__link:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
         outline-offset: -2px;
       }
 
@@ -282,7 +287,7 @@ export class ZenoNavRail extends ZenoElement {
         opacity: 0;
         visibility: hidden;
         transition: opacity var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
         z-index: var(--zeno-z-index-tooltip);
       }
 
@@ -325,16 +330,6 @@ export class ZenoNavRail extends ZenoElement {
         .nav-rail__link--active {
           outline: 2px solid ButtonText;
           outline-offset: -2px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .nav-rail,
-        .nav-rail__link,
-        .nav-rail__badge,
-        .nav-rail__tooltip {
-          transition: none;
         }
       }
 

@@ -36,8 +36,6 @@ export class ZenoProgressBar extends ZenoElement {
         );
         --progress-stripe-size: 1rem;
         --progress-animation-duration: 1s;
-        --progress-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
 
         display: block;
         width: 100%;
@@ -77,7 +75,13 @@ export class ZenoProgressBar extends ZenoElement {
         height: 100%;
         background: var(--progress-color);
         border-radius: var(--progress-border-radius);
-        transition: width var(--progress-transition);
+        /*
+         * Width, not scaleX: the bar is not something you press, it sits in an
+         * overflow-hidden track (so only the track repaints), and scaleX would
+         * squash the stripes and the rounded end.
+         */
+        transition: width var(--zeno-motion-duration-lg)
+          var(--zeno-motion-easing-out);
         position: relative;
         overflow: hidden;
       }
@@ -131,6 +135,7 @@ export class ZenoProgressBar extends ZenoElement {
       .progress--animated .progress__bar {
         animation: progress-stripes var(--progress-animation-duration) linear
           infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       /* Indeterminate state */
@@ -139,13 +144,15 @@ export class ZenoProgressBar extends ZenoElement {
           transform: translateX(-100%);
         }
         100% {
-          transform: translateX(100%);
+          transform: translateX(340%);
         }
       }
 
       .progress--indeterminate .progress__bar {
         width: 30% !important;
-        animation: progress-indeterminate 1.5s ease-in-out infinite;
+        animation: progress-indeterminate 1.5s var(--zeno-motion-easing-in-out)
+          infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       /* Label */
@@ -220,18 +227,6 @@ export class ZenoProgressBar extends ZenoElement {
 
         .progress__label {
           color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .progress__bar {
-          transition: none;
-        }
-
-        .progress--animated .progress__bar,
-        .progress--indeterminate .progress__bar {
-          animation: none;
         }
       }
 

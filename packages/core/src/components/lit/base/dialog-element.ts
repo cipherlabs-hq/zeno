@@ -39,11 +39,10 @@ export abstract class ZenoDialogElement extends ZenoElement {
       font-family: var(--zeno-font-family-sans);
       box-shadow: var(--zeno-shadow-xl);
       opacity: 0;
+      /* Leaving: duration.md on the exit curve. */
       transition:
-        opacity var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out),
-        transform var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out),
+        opacity var(--zeno-motion-duration-md) var(--zeno-motion-easing-in),
+        transform var(--zeno-motion-duration-md) var(--zeno-motion-easing-in),
         overlay var(--zeno-motion-duration-md) allow-discrete,
         display var(--zeno-motion-duration-md) allow-discrete;
     }
@@ -52,14 +51,21 @@ export abstract class ZenoDialogElement extends ZenoElement {
       display: flex;
       opacity: 1;
       transform: none;
+      /* Arriving: duration.lg on the entrance curve. Entrances outlast exits. */
+      transition:
+        opacity var(--zeno-motion-duration-lg)
+          var(--zeno-motion-easing-out-strong),
+        transform var(--zeno-motion-duration-lg)
+          var(--zeno-motion-easing-out-strong),
+        overlay var(--zeno-motion-duration-lg) allow-discrete,
+        display var(--zeno-motion-duration-lg) allow-discrete;
     }
 
     dialog::backdrop {
       background: var(--zeno-color-background-scrim);
       opacity: 0;
       transition:
-        opacity var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out),
+        opacity var(--zeno-motion-duration-md) var(--zeno-motion-easing-out),
         overlay var(--zeno-motion-duration-md) allow-discrete,
         display var(--zeno-motion-duration-md) allow-discrete;
     }
@@ -121,9 +127,18 @@ export abstract class ZenoDialogElement extends ZenoElement {
       cursor: pointer;
     }
 
+    .dialog__close {
+      transition: var(--_motion-control);
+    }
+
     .dialog__close:hover {
       background: var(--zeno-color-background-hover);
       color: var(--zeno-color-text-primary);
+      transition-duration: var(--_motion-hover-in);
+    }
+
+    .dialog__close:active {
+      transform: var(--_motion-press);
     }
 
     .dialog__close svg {
@@ -152,13 +167,6 @@ export abstract class ZenoDialogElement extends ZenoElement {
     @media (forced-colors: active) {
       dialog {
         border: 1px solid CanvasText;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      dialog,
-      dialog::backdrop {
-        transition: none;
       }
     }
   `;
