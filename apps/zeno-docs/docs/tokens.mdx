@@ -209,6 +209,27 @@ scale that every control reads: 32px by default and 28px compact.
 On a coarse pointer (a touch screen) every control is at least 44px
 (`--zeno-size-target-touch`), so density never costs a tap target.
 
+### Dark editorial pages
+
+A register sets type; a theme sets colour. So a dark editorial page, such as
+a marketing site, is the editorial register with the dark theme on the same
+element:
+
+```html
+<body data-brand="addressed" data-register="editorial" data-theme="dark"></body>
+```
+
+Headlines stay in the display serif (Newsreader in the Addressed brand), the
+background is the dark paper (`--zeno-color-background-paper`: warm
+near-black `#1f1a1c` in Addressed, not pure black, which reads better beside
+photography), text is light ink with greys for secondary and tertiary text,
+and the brand accent (rose in Addressed) is the only colour. Guest pages keep
+`data-theme="light"`.
+
+The contrast test checks the editorial pairs on paper in every theme and
+brand, light and dark: primary, secondary and tertiary text, the accent text
+and links at 4.5:1, and the solid accent at 3:1.
+
 The editorial register sets only the paper colour. The grain is one element,
 `zeno-paper-grain`: put it at the page root for paper, or over a photo or a
 positioned panel. There is no second texture to keep in step.
@@ -231,10 +252,17 @@ Every face uses `font-display: swap` and a `unicode-range`, so a browser
 downloads a subset only when the page uses its characters. Bundlers that
 handle CSS `url()` (Vite, webpack, Parcel) copy the files into your build.
 
-`--zeno-font-family-display` is the display slot. It points at
-`--zeno-font-family-serif` by default and is meant for large headings on
-editorial pages only: never body text, labels or tables. The app register
-points it at the sans.
+`--zeno-font-family-display` is the display slot, for large headings: never
+body text, labels or tables. It is the sans by default and in the app
+register. The editorial register sets it to `--zeno-font-family-serif` on the
+element that carries `data-register="editorial"`, so the serif reaches only
+what is inside that register.
+
+Read the slot where it is used: `font-family: var(--zeno-font-family-display)`.
+A variable of your own defined at `:root` as
+`var(--zeno-font-family-display)` is resolved once, at `:root`, and does not
+follow a register set further down the page. With Tailwind, map it with
+`@theme inline` so the utility reads the Zeno variable on each element.
 
 ## Contrast
 

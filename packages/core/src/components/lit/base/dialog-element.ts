@@ -235,6 +235,36 @@ export abstract class ZenoDialogElement extends ZenoElement {
     }
   }
 
+  /**
+   * Turns the open dialog from modal to not modal, or back, without closing
+   * it: `open` stays true and no `open` or `close` event is sent. Focus that
+   * was inside the dialog stays on the same element. Becoming modal moves
+   * focus in when it was outside, as showModal() does, and locks scrolling.
+   */
+  protected setModal(modal: boolean): void {
+    const dialog = this.dialog;
+    if (!dialog?.open || dialog.matches(':modal') === modal) return;
+    let focused = document.activeElement as HTMLElement | null;
+    while (focused?.shadowRoot?.activeElement) {
+      focused = focused.shadowRoot.activeElement as HTMLElement;
+    }
+    const inside =
+      focused !== null &&
+      (this.contains(focused) || this.shadowRoot!.contains(focused));
+    // A native dialog cannot change modality while open. Its `close` event
+    // still arrives, a task later, and is ignored because the dialog is open
+    // again by then.
+    dialog.close();
+    if (modal) {
+      dialog.showModal();
+      this.releaseScroll ??= lockScroll();
+    } else {
+      dialog.show();
+      this.unlockScroll();
+    }
+    if (inside && focused!.isConnected) focused!.focus();
+  }
+
   /** The dialog element, with the shared parts inside `content`. */
   protected renderDialog(classes: string): TemplateResult {
     const named = Boolean(this.heading) || this.hasHeaderContent;
@@ -321,6 +351,8 @@ export abstract class ZenoDialogElement extends ZenoElement {
   }
 
   private handleNativeClose(): void {
+    // Open again: this close was setModal() reopening it.
+    if (this.dialog.open) return;
     this.unlockScroll();
     this.open = false;
     this.emitEvent('close', { returnValue: this.returnValue });

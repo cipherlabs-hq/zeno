@@ -5,7 +5,7 @@ export default {
     {
       title: 'Kinds',
       description:
-        'Put one `<zeno-toaster>` on the page and call `toast()` from anywhere. Import it from `@usezeno/core/toaster`, or, in a page without a bundler, read it from the element class as these examples do.',
+        'Put one `<zeno-toaster>` on the page and call `toast()` from anywhere. Import `toast` from `@usezeno/core/toast-store`, which loads no Lit and no element, so a module that only shows toasts stays small; register the toaster once where it is mounted (`@usezeno/core/toaster`). In a page without a bundler, read it from the element class as these examples do.',
       html: `<zeno-button variant="outline" data-kind="default">Default</zeno-button>
 <zeno-button variant="outline" data-kind="success">Success</zeno-button>
 <zeno-button variant="outline" data-kind="error">Error</zeno-button>

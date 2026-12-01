@@ -44,6 +44,27 @@ add(
   SURFACES
 );
 add(TEXT, 'error messages', ['color.text.invalid'], SURFACES);
+// Editorial pages sit on paper, light for guests and dark for marketing
+// (data-register="editorial" data-theme="dark"): ink, grey and the accent
+// must all read on it.
+add(
+  TEXT,
+  'editorial text on paper',
+  [
+    'color.text.primary',
+    'color.text.secondary',
+    'color.text.tertiary',
+    'color.accent.text',
+    'color.link.default',
+  ],
+  ['color.background.paper']
+);
+add(
+  UI,
+  'the accent on paper',
+  ['color.accent.solid'],
+  ['color.background.paper']
+);
 add(
   TEXT,
   'links in every state',

@@ -43,8 +43,9 @@ export function SignUp() {
   `<input>`.
 - For a ref, the element classes are exported as types with an `Element`
   suffix: `useRef<ZenoModalElement>(null)`.
-- Importing the package registers every element. There are no per-component
-  entry points yet.
+- Using a component registers its element and the elements it renders, and
+  nothing else. To register every element at once, import
+  `@usezeno/core/web-components`.
 
 `src/index.ts` is generated. Change the element, then run `pnpm generate` at
 the repository root.
