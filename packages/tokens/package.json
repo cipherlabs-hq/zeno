@@ -43,14 +43,6 @@
       "default": "./dist/themes/addressed.css"
     },
     "./themes/addressed.json": "./dist/themes/addressed.json",
-    "./fonts.css": {
-      "types": "./dist/fonts.css.d.ts",
-      "default": "./dist/fonts.css"
-    },
-    "./fonts/*.css": {
-      "types": "./dist/fonts/*.css.d.ts",
-      "default": "./dist/fonts/*.css"
-    },
     "./tokens.json": "./dist/tokens.json",
     "./package.json": "./package.json"
   },
@@ -63,14 +55,10 @@
     "provenance": true
   },
   "scripts": {
-    "build": "node build.mjs && node build-themes.mjs && node build-fonts.mjs",
+    "build": "node build.mjs && node build-themes.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
-    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
-    "@fontsource-variable/newsreader": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-serif": "^5.3.0",
     "style-dictionary": "^5.8.0"
   }
 }

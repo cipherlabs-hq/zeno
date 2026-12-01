@@ -1,0 +1,63 @@
+{
+  "name": "@usezeno/fonts",
+  "version": "0.0.0",
+  "description": "Self-hosted IBM Plex and Newsreader for Zeno: @font-face stylesheets and the woff2 files they name, from Fontsource",
+  "license": "(MIT AND OFL-1.1)",
+  "homepage": "https://zeno.thecipherlabs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cipherlabs-hq/zeno.git",
+    "directory": "packages/fonts"
+  },
+  "bugs": {
+    "url": "https://github.com/cipherlabs-hq/zeno/issues"
+  },
+  "keywords": [
+    "fonts",
+    "ibm-plex",
+    "newsreader",
+    "self-hosted",
+    "design-system",
+    "zeno"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./css": {
+      "types": "./dist/fonts.css.d.ts",
+      "default": "./dist/fonts.css"
+    },
+    "./ibm-plex-serif.css": {
+      "types": "./dist/ibm-plex-serif.css.d.ts",
+      "default": "./dist/ibm-plex-serif.css"
+    },
+    "./newsreader.css": {
+      "types": "./dist/newsreader.css.d.ts",
+      "default": "./dist/newsreader.css"
+    },
+    "./newsreader-italic.css": {
+      "types": "./dist/newsreader-italic.css.d.ts",
+      "default": "./dist/newsreader-italic.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-serif": "^5.3.0"
+  }
+}

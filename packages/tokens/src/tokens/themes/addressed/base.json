@@ -268,7 +268,7 @@
           "Times New Roman",
           "serif"
         ],
-        "$description": "Newsreader, by owner decision. Load @usezeno/tokens/fonts/newsreader.css (and newsreader-italic.css where names or one-word emphasis need it)."
+        "$description": "Newsreader, by owner decision. Load @usezeno/fonts/newsreader.css (and newsreader-italic.css where names or one-word emphasis need it)."
       }
     }
   }

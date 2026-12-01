@@ -2,7 +2,7 @@
   "font": {
     "family": {
       "$type": "fontFamily",
-      "$description": "IBM Plex is named first. Import @usezeno/tokens/fonts.css to self-host it from your own bundle; without it the system stack is used.",
+      "$description": "IBM Plex is named first. Import @usezeno/fonts/css to self-host it from your own bundle; without it the system stack is used.",
       "sans": {
         "$value": [
           "IBM Plex Sans",
@@ -34,7 +34,7 @@
           "Times New Roman",
           "serif"
         ],
-        "$description": "The serif a brand reads in. @usezeno/tokens/fonts/ibm-plex-serif.css loads Plex Serif; a brand theme may name another."
+        "$description": "The serif a brand reads in. @usezeno/fonts/ibm-plex-serif.css loads Plex Serif; a brand theme may name another."
       },
       "display": {
         "$value": "{font.family.serif}",

@@ -41,8 +41,8 @@ system asks for dark. The `data-theme` attribute overrides that:
 import '@usezeno/tokens/css';
 import '@usezeno/tokens/themes/addressed.css'; // then data-brand="addressed"
 import '@usezeno/tokens/registers.css'; // data-register="app" or "editorial"
-import '@usezeno/tokens/fonts.css'; // IBM Plex Sans and Mono, self-hosted
-import '@usezeno/tokens/fonts/newsreader.css'; // the Addressed display serif
+import '@usezeno/fonts/css'; // IBM Plex Sans and Mono, self-hosted
+import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
 ```
 
 - A brand theme (`src/tokens/themes/<brand>/base.json`, `light.json`,
@@ -51,12 +51,14 @@ import '@usezeno/tokens/fonts/newsreader.css'; // the Addressed display serif
   and the contrast test runs every pair against the brand too.
   `dist/themes/<brand>.json` holds its resolved light and dark colours.
 - `data-register="app"` is the dense tool register: sans only, a 14px body,
-  tabular numerals. `data-register="editorial"` sets headings in the display
-  slot (`--zeno-font-family-display`), keeps prose to 65ch and draws paper
-  (`--zeno-color-background-paper`, `--zeno-paper-texture`).
-- `build-fonts.mjs` copies only the woff2 files the font stylesheets name out
-  of Fontsource (OFL, licence texts in `dist/fonts/ofl`). The Newsreader italic
-  is its own stylesheet so it loads only where a page imports it.
+  tabular numerals, 32px controls (28px compact), and at least 44px on a
+  coarse pointer (`--zeno-size-target-touch`). `data-register="editorial"`
+  sets headings in the display slot (`--zeno-font-family-display`), keeps
+  prose to 65ch and takes the paper colour (`--zeno-color-background-paper`).
+  The grain is the `zeno-paper-grain` element, placed at the page root; the
+  register draws no texture of its own.
+- The font files are in a separate package, `@usezeno/fonts`, so this one
+  stays small. The font family tokens stay here.
 
 ## Source layout
 

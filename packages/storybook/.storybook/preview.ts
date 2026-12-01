@@ -2,8 +2,8 @@ import type { Preview } from '@storybook/web-components-vite';
 import '@usezeno/tokens/css';
 import '@usezeno/tokens/themes/addressed.css';
 import '@usezeno/tokens/registers.css';
-import '@usezeno/tokens/fonts.css';
-import '@usezeno/tokens/fonts/newsreader.css';
+import '@usezeno/fonts/css';
+import '@usezeno/fonts/newsreader.css';
 import './preview.css';
 import '@usezeno/core/web-components';
 
