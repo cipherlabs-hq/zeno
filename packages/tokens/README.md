@@ -35,11 +35,35 @@ system asks for dark. The `data-theme` attribute overrides that:
 | `<html data-theme="dark">`  | Dark, whatever the operating system says        |
 | `data-theme` on any element | That theme for the element and everything in it |
 
+## Brand themes, registers and fonts
+
+```js
+import '@usezeno/tokens/css';
+import '@usezeno/tokens/themes/addressed.css'; // then data-brand="addressed"
+import '@usezeno/tokens/registers.css'; // data-register="app" or "editorial"
+import '@usezeno/tokens/fonts.css'; // IBM Plex Sans and Mono, self-hosted
+import '@usezeno/tokens/fonts/newsreader.css'; // the Addressed display serif
+```
+
+- A brand theme (`src/tokens/themes/<brand>/base.json`, `light.json`,
+  `dark.json`) overrides Zeno tokens and may add palette families. The build
+  (`build-themes.mjs`) stops if it sets any other name Zeno does not define,
+  and the contrast test runs every pair against the brand too.
+  `dist/themes/<brand>.json` holds its resolved light and dark colours.
+- `data-register="app"` is the dense tool register: sans only, a 14px body,
+  tabular numerals. `data-register="editorial"` sets headings in the display
+  slot (`--zeno-font-family-display`), keeps prose to 65ch and draws paper
+  (`--zeno-color-background-paper`, `--zeno-paper-texture`).
+- `build-fonts.mjs` copies only the woff2 files the font stylesheets name out
+  of Fontsource (OFL, licence texts in `dist/fonts/ofl`). The Newsreader italic
+  is its own stylesheet so it loads only where a page imports it.
+
 ## Source layout
 
 - `src/tokens/base` holds tokens that are the same in every theme: the colour
   palette, spacing, radius, type, motion, sizes, breakpoints, z-index, opacity
   and border widths.
+- `src/tokens/themes/<brand>` holds brand themes, built by `build-themes.mjs`.
 - `src/tokens/theme/light.json` and `dark.json` hold the tokens that change
   with the theme: `color.*` and `shadow.*`. Both files must define the same
   names. The build stops if they differ.

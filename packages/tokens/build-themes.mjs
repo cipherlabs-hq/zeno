@@ -1,0 +1,331 @@
+// Builds the brand themes and the type registers that sit on top of the Zeno
+// tokens. Runs after build.mjs.
+//
+//   dist/themes/<brand>.css   overrides applied by data-brand="<brand>"
+//   dist/themes/<brand>.json  the brand's full resolved light and dark colours
+//   dist/css/registers.css    data-register="app" and data-register="editorial"
+//
+// A brand lives in src/tokens/themes/<brand>/: base.json (palette steps and
+// theme-independent overrides such as radius), light.json and dark.json
+// (colour and shadow overrides). A brand may add palette families, but every
+// other token it sets must already exist in Zeno: the build stops otherwise,
+// so a brand can never invent a name a component does not read.
+
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import StyleDictionary from 'style-dictionary';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const PREFIX = 'zeno';
+const THEMES = ['light', 'dark'];
+
+const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+
+function isObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isToken(node) {
+  return isObject(node) && '$value' in node;
+}
+
+/** Every token path in a token tree, as dotted strings. */
+function tokenPaths(tree, prefix = []) {
+  return Object.entries(tree).flatMap(([key, node]) => {
+    if (key.startsWith('$') || !isObject(node)) return [];
+    const path = [...prefix, key];
+    return isToken(node) ? [path.join('.')] : tokenPaths(node, path);
+  });
+}
+
+/** Merges `override` into `target`; the override's tokens replace whole tokens. */
+function merge(target, override) {
+  for (const [key, node] of Object.entries(override)) {
+    if (isToken(node) || !isObject(node) || !isObject(target[key])) {
+      target[key] = structuredClone(node);
+    } else {
+      merge(target[key], node);
+    }
+  }
+  return target;
+}
+
+async function zenoTree(theme) {
+  const dir = resolve(root, 'src/tokens/base');
+  const tree = {};
+  for (const file of (await readdir(dir)).sort()) {
+    merge(tree, await readJson(resolve(dir, file)));
+  }
+  return merge(
+    tree,
+    await readJson(resolve(root, `src/tokens/theme/${theme}.json`))
+  );
+}
+
+async function resolveTree(tokens) {
+  const sd = new StyleDictionary({
+    tokens,
+    log: { warnings: 'error', verbosity: 'default' },
+    platforms: { css: { prefix: PREFIX, transforms: ['name/kebab'] } },
+  });
+  const { allTokens } = await sd.getPlatformTokens('css');
+  return new Map(
+    allTokens.map(token => [
+      token.path.join('.'),
+      {
+        path: token.path,
+        type: token.$type,
+        value: token.$value,
+        original: token.original.$value,
+      },
+    ])
+  );
+}
+
+function kebab(segment) {
+  return segment.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+}
+
+function cssName(path) {
+  return [PREFIX, ...path.map(kebab)].join('-');
+}
+
+// The same rules as build.mjs: a pure reference stays a var(), so a brand
+// palette step can be overridden again further down the page.
+function cssValue({ type, value, original }) {
+  const reference =
+    typeof original === 'string' && /^\{[^{}]+\}$/.test(original)
+      ? original.slice(1, -1).split('.')
+      : undefined;
+  if (reference) return `var(--${cssName(reference)})`;
+  if (type === 'fontFamily') {
+    return value
+      .map(name => (/^[A-Za-z-]+$/.test(name) ? name : `'${name}'`))
+      .join(', ');
+  }
+  if (type === 'cubicBezier') return `cubic-bezier(${value.join(', ')})`;
+  return String(value);
+}
+
+function declarations(tokens, indent) {
+  return tokens
+    .map(token => `${indent}--${cssName(token.path)}: ${cssValue(token)};`)
+    .join('\n');
+}
+
+function nest(tokens) {
+  const tree = {};
+  for (const token of tokens) {
+    let node = tree;
+    token.path.slice(0, -1).forEach(key => {
+      node[key] ??= {};
+      node = node[key];
+    });
+    node[token.path.at(-1)] = { type: token.type, value: token.value };
+  }
+  return tree;
+}
+
+async function buildBrand(brand) {
+  const dir = resolve(root, 'src/tokens/themes', brand);
+  const brandBase = await readJson(resolve(dir, 'base.json'));
+  const zenoLight = await zenoTree('light');
+  const known = new Set(tokenPaths(zenoLight));
+
+  // New palette families are allowed; anything else must already exist.
+  for (const family of Object.keys(brandBase.palette ?? {})) {
+    if (family.startsWith('$')) continue;
+    if (zenoLight.palette?.[family]) {
+      throw new Error(
+        `${brand}: palette.${family} already exists in Zeno. Give the brand's family its own name.`
+      );
+    }
+  }
+  const overrides = {};
+  for (const theme of THEMES) {
+    overrides[theme] = await readJson(resolve(dir, `${theme}.json`));
+    const zeno = new Set(tokenPaths(await zenoTree(theme)));
+    const unknown = [
+      ...tokenPaths(overrides[theme]),
+      ...tokenPaths({ ...brandBase, palette: {} }),
+    ].filter(path => !zeno.has(path) || !known.has(path));
+    if (unknown.length > 0) {
+      throw new Error(
+        `${brand} (${theme}) sets tokens Zeno does not define: ${unknown.join(', ')}`
+      );
+    }
+  }
+
+  const resolved = {};
+  for (const theme of THEMES) {
+    const tree = merge(
+      merge(await zenoTree(theme), brandBase),
+      overrides[theme]
+    );
+    resolved[theme] = await resolveTree(tree);
+  }
+
+  const pick = (theme, paths) => paths.map(path => resolved[theme].get(path));
+  const basePaths = tokenPaths(brandBase);
+  const themePaths = {
+    light: tokenPaths(overrides.light),
+    dark: tokenPaths(overrides.dark),
+  };
+  const base = pick('light', basePaths);
+  const light = pick('light', themePaths.light);
+  const dark = pick('dark', themePaths.dark);
+
+  const b = `[data-brand='${brand}']`;
+  const css = `/**
+ * Zeno brand theme "${brand}". Generated by build-themes.mjs from
+ * src/tokens/themes/${brand}. Do not edit.
+ *
+ * Load it after @usezeno/tokens/css, then set data-brand="${brand}" on <html>
+ * or on any element. It follows the same light and dark rules as the Zeno
+ * tokens: the operating system decides, data-theme="light" or "dark" on
+ * <html>, on the branded element or inside it forces one. When both <html>
+ * and the branded element set data-theme, the branded element's wins.
+ */
+
+:is(:root, *)${b} {
+${declarations(base, '  ')}
+${declarations(light, '  ')}
+}
+
+@media (prefers-color-scheme: dark) {
+  :is(:root, *)${b}:not([data-theme], [data-theme] *) {
+    color-scheme: dark;
+${declarations(dark, '    ')}
+  }
+}
+
+/* data-theme on the branded element itself wins over one on an ancestor. */
+:is(${b}[data-theme='dark'], [data-theme='dark'] ${b}:not([data-theme='light']), ${b} [data-theme='dark']) {
+  color-scheme: dark;
+${declarations(dark, '  ')}
+}
+
+:is(${b}[data-theme='light'], [data-theme='light'] ${b}:not([data-theme='dark']), ${b} [data-theme='light']) {
+  color-scheme: light;
+${declarations(light, '  ')}
+}
+`;
+
+  const full = theme =>
+    nest(
+      [...resolved[theme].values()].filter(token =>
+        ['color', 'shadow'].includes(token.path[0])
+      )
+    );
+  const out = resolve(root, 'dist/themes');
+  await mkdir(out, { recursive: true });
+  await writeFile(resolve(out, `${brand}.css`), css);
+  await writeFile(resolve(out, `${brand}.css.d.ts`), 'export {};\n');
+  await writeFile(
+    resolve(out, `${brand}.json`),
+    JSON.stringify({ light: full('light'), dark: full('dark') }, null, 2) + '\n'
+  );
+  return base.length + light.length + dark.length;
+}
+
+// The two registers. They change type, not colour, so they work under any
+// brand and either theme. Selectors in :where() add no specificity: an app's
+// own rule for a heading or a paragraph always wins.
+const REGISTERS = `/**
+ * Zeno type registers. Generated by build-themes.mjs. Do not edit.
+ *
+ * data-register="app": the dense instrument. IBM Plex Sans only (the display
+ * slot points at the sans), a smaller type scale, slightly tighter tracking
+ * and tabular numerals so counts, prices and dates line up.
+ *
+ * data-register="editorial": guest-facing and marketing pages. Headings use
+ * the display slot (the brand's serif) at normal tracking, running text keeps
+ * a 65ch measure, and the page is paper with a faint grain. For grain over a
+ * photo or a positioned panel, use the zeno-paper-grain element.
+ */
+
+:is(:root, *)[data-register='app'] {
+  --zeno-font-family-display: var(--zeno-font-family-sans);
+  --zeno-font-size-2xs: 0.6875rem;
+  --zeno-font-size-xs: 0.75rem;
+  --zeno-font-size-sm: 0.8125rem;
+  --zeno-font-size-md: 0.875rem;
+  --zeno-font-size-lg: 1rem;
+  --zeno-font-size-xl: 1.125rem;
+  --zeno-font-size-2xl: 1.25rem;
+  --zeno-font-size-3xl: 1.5rem;
+  --zeno-font-letter-spacing-body: -0.006em;
+  --zeno-font-numeric: tabular-nums lining-nums;
+
+  font-family: var(--zeno-font-family-sans);
+  font-size: var(--zeno-font-size-md);
+  letter-spacing: var(--zeno-font-letter-spacing-body);
+  font-variant-numeric: var(--zeno-font-numeric);
+}
+
+:where([data-register='app']) :where(h1, h2, h3) {
+  font-family: var(--zeno-font-family-display);
+  letter-spacing: var(--zeno-font-letter-spacing-display);
+}
+
+:where([data-register='app']) :where(code, kbd, samp) {
+  letter-spacing: 0;
+}
+
+:is(:root, *)[data-register='editorial'] {
+  --zeno-font-family-display: var(--zeno-font-family-serif);
+  --zeno-font-letter-spacing-body: 0;
+  --zeno-font-numeric: proportional-nums lining-nums;
+
+  font-family: var(--zeno-font-family-sans);
+  font-variant-numeric: var(--zeno-font-numeric);
+  line-height: var(--zeno-font-line-height-relaxed);
+  background-color: var(--zeno-color-background-paper);
+  background-image: var(--zeno-paper-texture);
+  color: var(--zeno-color-text-primary);
+}
+
+:where([data-register='editorial']) :where(h1, h2, h3) {
+  font-family: var(--zeno-font-family-display);
+  font-weight: var(--zeno-font-weight-regular);
+  font-optical-sizing: auto;
+  letter-spacing: 0;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+:where([data-register='editorial']) :where(p, li, blockquote, figcaption) {
+  max-width: var(--zeno-size-measure-prose);
+  text-wrap: pretty;
+}
+
+@media (forced-colors: active) {
+  :is(:root, *)[data-register='editorial'] {
+    background-image: none;
+  }
+}
+
+@media print {
+  :is(:root, *)[data-register='editorial'] {
+    background-image: none;
+  }
+}
+`;
+
+const brands = (
+  await readdir(resolve(root, 'src/tokens/themes'), { withFileTypes: true })
+)
+  .filter(entry => entry.isDirectory())
+  .map(entry => entry.name)
+  .sort();
+const counts = [];
+for (const brand of brands) {
+  counts.push(`${brand} (${await buildBrand(brand)} overrides)`);
+}
+await mkdir(resolve(root, 'dist/css'), { recursive: true });
+await writeFile(resolve(root, 'dist/css/registers.css'), REGISTERS);
+await writeFile(resolve(root, 'dist/css/registers.css.d.ts'), 'export {};\n');
+console.log(
+  `@usezeno/tokens: brands ${counts.join(', ')}; registers app, editorial`
+);

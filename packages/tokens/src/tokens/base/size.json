@@ -70,6 +70,13 @@
       "min": {
         "$value": "24px"
       }
+    },
+    "measure": {
+      "$type": "dimension",
+      "$description": "The longest comfortable line of running text.",
+      "prose": {
+        "$value": "65ch"
+      }
     }
   }
 }

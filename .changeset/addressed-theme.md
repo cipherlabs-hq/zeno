@@ -1,0 +1,5 @@
+---
+'@usezeno/tokens': minor
+---
+
+Brand themes, type registers and self-hosted fonts. `@usezeno/tokens/themes/addressed.css` with `data-brand="addressed"` maps the Addressed dusty rose (`#a65a65`), a warm ink, paper surfaces, a brick for danger, sage, ochre and slate status colours, ink-tinted shadows and square-ish radii onto the Zeno tokens, in light and dark; it passes every Zeno contrast pair. A brand may only override names Zeno defines (the build checks). `@usezeno/tokens/registers.css` adds `data-register="app"` (dense, sans only, tabular numerals) and `data-register="editorial"` (display serif headings, 65ch measure, paper and grain). `@usezeno/tokens/fonts.css` self-hosts IBM Plex Sans (variable) and Plex Mono; `fonts/ibm-plex-serif.css`, `fonts/newsreader.css` and `fonts/newsreader-italic.css` are separate. New tokens: `font.family.serif`, `font.family.display`, `font.letterSpacing.display`/`body`/`caps`, `font.numeric`, `size.measure.prose`, `color.background.paper` and `paper.texture`.
