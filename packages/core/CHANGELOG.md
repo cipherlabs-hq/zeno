@@ -1,5 +1,54 @@
 # @usezeno/core
 
+## 0.2.0
+
+### Minor Changes
+
+- 5040b1c: `data-register="app"` follows Linear's density, still in IBM Plex Sans:
+
+  - Body 13px on a 19.5px line (was 14px), letter-spacing -0.01em. The register's type scale moves down with it: `sm` 12px, `md` 13px, `lg` 14px, `xl` 16px, `2xl` 18px, `3xl` 20px.
+  - Details 12px on a 16px line, as new tokens `--zeno-font-size-detail` and `--zeno-font-line-height-detail` (12px and 1.3333 outside the register).
+  - Weights 400, 510 and 590 on Plex Sans's variable axis (`--zeno-font-weight-regular`, `-medium`, `-semibold`).
+  - Controls 28px, 24px compact (were 32px and 28px): `--zeno-control-height-xs` to `-xl` are 20, 24, 28, 32 and 36px.
+  - New row tokens for app markup: `--zeno-size-row-nav` (28px), `--zeno-size-row-table` (36px) and `--zeno-size-row-table-header` (32px); 36, 48 and 40px outside the register. Zeno's own elements do not read them yet.
+  - Tabular numerals stay on.
+  - On a coarse pointer controls stay at least 44px, nav rows go to 44px, and text fields use at least 16px type so iOS Safari does not zoom in. New token `--zeno-font-size-field-min` (0px, no floor, outside the register); `zeno-input`, `zeno-textarea`, `zeno-combobox` and the `zeno-select` search field read it (the date picker's field is a button, which iOS does not zoom).
+
+  Nothing changes outside `data-register="app"`.
+
+  The registers also follow one discipline (the Sift reference): few sizes, hierarchy from colour, flat surfaces.
+
+  - Type roles, one short scale per register: `--zeno-font-size-display`, `-lead`, `-heading`, `-body` and `-detail`. The app register uses three sizes (13 body, 12 details, 16 heading; lead and display point at body and heading). The editorial register uses display (36 to 56px, fluid), lead 20px, body 17px and detail 14px. The Tokens page has the table.
+  - New `--zeno-color-border-hairline` (8% ink in light, 8% white in dark), `--zeno-color-border-divider` (table and list rows; the subtle border by default), `--zeno-color-border-surface` (a card's outline; none by default) and `--zeno-shadow-surface` (a card's shadow; `xs` by default). `zeno-card` at its default elevation and `zeno-data-table` read them. In the app register cards are flat with a 1px hairline and no shadow, and table rows divide with hairlines. Outside the register nothing changes.
+
+- 2861243: The postal icon set takes the `zeno-icon` name, and the Feather `zeno-icon` of `@usezeno/core` is deprecated. Nothing that worked in 0.1 stops working before 1.0.
+
+  - `@usezeno/icons/element` now defines `<zeno-icon>` (class `ZenoIcon`, also at `@usezeno/icons/zeno-icon` without registering it, and as a React component in `@usezeno/icons/react-element`). It still defines `<zeno-postal-icon>` and exports `ZenoPostalIcon`, which are deprecated, warn once outside production builds, and go at 1.0. `size` also takes a plain number of pixels (`size="18"`).
+  - Nine new icons drawn in the postal style for Zeno's own elements: `chevron-up`, `menu`, `sun`, `moon`, `file`, `file-text`, `image`, `video` and `music`. The set has 77 icons.
+  - `@usezeno/core` depends on `@usezeno/icons`. Its `zeno-icon` keeps the whole 0.1 API and draws the postal icon for any name in the set, so every icon the Zeno elements draw (alert, input, select, date picker, toaster, pagination, theme toggle, file upload...) is now postal, at a 1.5px stroke. Feather names with a postal equivalent (`x`, `alert-triangle`, `alert-circle`, `external-link`, `more-horizontal`, `user`, `upload-cloud`, `help-circle`, `map-pin`, `mail`, `refresh-cw`, `film`) draw that icon. Other Feather names still draw the Feather shape. Names an app registers keep their own drawing. `size` also takes any CSS length.
+  - Deprecated, with one console warning each outside production: the core `ZenoIcon` class and `@usezeno/core/icon`, Feather names, `src`, a slotted SVG, `variant`, `rotate`, `pulse`, and `ZenoIcon.registerIcon()`/`registerIcons()`/`getIcon()`/`clearIcons()`. The custom-elements manifest marks the element deprecated, and the React, Vue and Svelte bindings carry the `@deprecated` note.
+  - Both packages define `zeno-icon` only if the tag is free, so loading both never throws. If `@usezeno/icons/element` loads first, the postal-only element keeps the tag and the deprecated 0.1 features do not work; load `@usezeno/core` first while you still use them.
+
+  At 1.0 the core element, its Feather set and `zeno-postal-icon` are removed, and `zeno-icon` is the postal element from `@usezeno/icons`. The Icons page on the site has the name table for moving off Feather.
+
+- ea15357: Breaking: `zeno-toast`, deprecated in 0.1.0, is removed. So are its entry point `@usezeno/core/toast`, the `ZenoToast` class export, the React `ZenoToast` component (`@usezeno/react` and `@usezeno/react/toast`) and its Vue and Svelte template types. Use one `<zeno-toaster>` on the page and call `toast()` from `@usezeno/core/toaster`: `toast('Saved')`, `toast.success(title, { description })`, `toast.error(...)`, with `duration`, an `action` or `undo`. A page that still has `<zeno-toast>` markup shows nothing for it, because the tag is no longer defined. The Vue `ZToast` single-file component is a separate implementation and is not affected.
+- 77491e9: `zeno-checkbox`, `zeno-radio` and `zeno-switch` are on the `--zeno-control-height-*` scale. The box, the radio button and the switch thumb are half the control height (sm, md and lg read `-sm`, `-md` and `-xl`, as fields do), and the switch track is one thumb tall and two wide, plus its spacing. In the default register nothing changes size: 16, 20 and 24px boxes, 36x20, 44x24 and 52x28px switches. In `data-register="app"` they are denser: 14, 16 and 20px boxes, 32x18, 36x20 and 44x24px switches. On a coarse pointer all three take presses over at least 44px (`--zeno-size-target-touch`) around the control and its label, without changing the layout. `--checkbox-size-*`, `--radio-size-*` and `--switch-*-{sm,md,lg}` can still be set to fixed sizes.
+- f340602: New entry point `@usezeno/core/toast-store`: `toast()`, `toastStore` and the toast types, with no Lit and no element. A module that only calls `toast()` no longer loads the toaster, Lit and the icon element through `@usezeno/core/toaster`. Register `<zeno-toaster>` once, where it is mounted; it reads the same list. `@usezeno/core/toaster` still exports `toast` as before.
+- 1804616: `zeno-tooltip` has an explicit delay group. `group="toolbar"` puts tooltips in a named group: inside it, once one has shown, the next shows at once with no entrance; a warm group does not warm another, so moving from a toolbar to a list waits again. `group="none"` always waits its `delay`. `skip-delay` (default 300) sets how long a group stays warm after a tooltip closes. Tooltips with no `group` keep today's page-wide group, so nothing changes unless you set it. Only one tooltip shows at a time, whatever its group.
+
+### Patch Changes
+
+- a080257: `zeno-sheet` with `peek` now follows the window while open: crossing 40rem turns the side panel into a modal bottom sheet, or back, without closing it and without sending `open` or `close`. Focus inside the sheet stays on the same element; if the page had focus when the panel becomes modal, focus moves into the sheet. The swap does not replay the entrance.
+- Updated dependencies [5040b1c]
+- Updated dependencies [9224a7f]
+- Updated dependencies [8249ae8]
+- Updated dependencies [2861243]
+- Updated dependencies [cecaec0]
+- Updated dependencies [77491e9]
+- Updated dependencies [802af26]
+  - @usezeno/tokens@0.2.0
+  - @usezeno/icons@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes
