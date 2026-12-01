@@ -268,7 +268,6 @@ export class ZenoCommandMenu extends ZenoElement {
     super.updated(changed);
     if (!changed.has('open')) return;
     if (this.open && !this.dialog.open) {
-      this.list.setQuery('');
       this.dialog.showModal();
       this.releaseScroll ??= lockScroll();
       this.input.focus();
@@ -353,6 +352,8 @@ export class ZenoCommandMenu extends ZenoElement {
   }
 
   private handleNativeClose(): void {
+    // The next opening starts with an empty search.
+    this.list.setQuery('');
     this.releaseScroll?.();
     this.releaseScroll = undefined;
     this.open = false;

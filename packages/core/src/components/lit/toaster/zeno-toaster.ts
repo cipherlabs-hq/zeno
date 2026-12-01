@@ -148,6 +148,8 @@ export class ZenoToaster extends ZenoElement {
 
         position: absolute;
         inset-inline: 0;
+        /* The newest toast is in front. */
+        z-index: calc(100 - var(--index));
         box-sizing: border-box;
         height: var(--toast-height, auto);
         overflow: hidden;
