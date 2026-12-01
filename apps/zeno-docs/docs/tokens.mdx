@@ -204,7 +204,8 @@ import '@usezeno/tokens/registers.css';
 The register's rules for headings and paragraphs carry no specificity, so a
 class of your own always wins.
 
-The app register sets the control heights: 32px by default and 28px compact.
+The app register sets the control heights on the `--zeno-control-height-*`
+scale that every control reads: 32px by default and 28px compact.
 On a coarse pointer (a touch screen) every control is at least 44px
 (`--zeno-size-target-touch`), so density never costs a tap target.
 

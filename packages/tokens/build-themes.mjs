@@ -259,10 +259,11 @@ const REGISTERS = `/**
   --zeno-font-size-3xl: 1.5rem;
   --zeno-font-letter-spacing-body: -0.006em;
   --zeno-font-numeric: tabular-nums lining-nums;
-  --zeno-size-control-xs: 24px;
-  --zeno-size-control-sm: 28px;
-  --zeno-size-control-md: 32px;
-  --zeno-size-control-lg: 36px;
+  --zeno-control-height-xs: 24px;
+  --zeno-control-height-sm: 28px;
+  --zeno-control-height-md: 32px;
+  --zeno-control-height-lg: 36px;
+  --zeno-control-height-xl: 40px;
 
   font-family: var(--zeno-font-family-sans);
   font-size: var(--zeno-font-size-md);
@@ -273,10 +274,11 @@ const REGISTERS = `/**
 /* Touch: dense, but never below a 44px target. */
 @media (pointer: coarse) {
   :is(:root, *)[data-register='app'] {
-    --zeno-size-control-xs: var(--zeno-size-target-touch);
-    --zeno-size-control-sm: var(--zeno-size-target-touch);
-    --zeno-size-control-md: var(--zeno-size-target-touch);
-    --zeno-size-control-lg: 48px;
+    --zeno-control-height-xs: var(--zeno-size-target-touch);
+    --zeno-control-height-sm: var(--zeno-size-target-touch);
+    --zeno-control-height-md: var(--zeno-size-target-touch);
+    --zeno-control-height-lg: var(--zeno-size-target-touch);
+    --zeno-control-height-xl: 48px;
   }
 }
 

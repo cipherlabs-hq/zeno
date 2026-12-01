@@ -36,22 +36,27 @@ const APP = ":is(:root, *)[data-register='app']";
 const EDITORIAL = ":is(:root, *)[data-register='editorial']";
 
 test('the app register is dense: 32px controls, 28px compact', () => {
+  // The scale the elements read must exist in the base tokens.
+  assert.match(tokens, /--zeno-control-height-md: 2\.5rem;/);
   const app = block(css, APP);
-  assert.equal(value(app, '--zeno-size-control-md'), '32px');
-  assert.equal(value(app, '--zeno-size-control-sm'), '28px');
-  assert.equal(value(app, '--zeno-size-control-xs'), '24px');
-  assert.equal(value(app, '--zeno-size-control-lg'), '36px');
+  assert.equal(value(app, '--zeno-control-height-md'), '32px');
+  assert.equal(value(app, '--zeno-control-height-sm'), '28px');
+  assert.equal(value(app, '--zeno-control-height-xs'), '24px');
+  assert.equal(value(app, '--zeno-control-height-lg'), '36px');
+  assert.equal(value(app, '--zeno-control-height-xl'), '40px');
+  // Density is the control-height scale only; the size.control tokens stay.
+  assert.doesNotMatch(css, /--zeno-size-control-/);
 });
 
 test('on a coarse pointer every app control is at least 44px', () => {
   const touch = block(block(css, '@media (pointer: coarse)'), APP);
-  for (const step of ['xs', 'sm', 'md']) {
+  for (const step of ['xs', 'sm', 'md', 'lg']) {
     assert.equal(
-      value(touch, `--zeno-size-control-${step}`),
+      value(touch, `--zeno-control-height-${step}`),
       'var(--zeno-size-target-touch)'
     );
   }
-  assert.equal(value(touch, '--zeno-size-control-lg'), '48px');
+  assert.equal(value(touch, '--zeno-control-height-xl'), '48px');
   assert.equal(value(tokens, '--zeno-size-target-touch'), '44px');
 });
 

@@ -51,8 +51,9 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
   and the contrast test runs every pair against the brand too.
   `dist/themes/<brand>.json` holds its resolved light and dark colours.
 - `data-register="app"` is the dense tool register: sans only, a 14px body,
-  tabular numerals, 32px controls (28px compact), and at least 44px on a
-  coarse pointer (`--zeno-size-target-touch`). `data-register="editorial"`
+  tabular numerals, 32px controls (28px compact) on the
+  `--zeno-control-height-*` scale, and at least 44px on a coarse pointer
+  (`--zeno-size-target-touch`). `data-register="editorial"`
   sets headings in the display slot (`--zeno-font-family-display`), keeps
   prose to 65ch and takes the paper colour (`--zeno-color-background-paper`).
   The grain is the `zeno-paper-grain` element, placed at the page root; the
