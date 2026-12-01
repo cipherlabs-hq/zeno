@@ -3,107 +3,115 @@ export default {
 
   examples: [
     {
-      title: 'Built-in names',
+      title: 'The postal set',
       description:
-        'These 50 names are built in, drawn from Feather (MIT). Each one here has a `label` with its name. An icon without a `label` is decoration and is hidden from assistive technology.',
-      html: `<zeno-icon name="arrow-left" label="arrow-left"></zeno-icon>
+        'The 77 icons of `@usezeno/icons`, drawn by hand on a 24px grid with a 1.5px stroke. Each one here has a `label` with its name. An icon without a `label` is decoration and is hidden from assistive technology.',
+      html: `<zeno-icon name="address-label" label="address-label"></zeno-icon>
+<zeno-icon name="alert" label="alert"></zeno-icon>
+<zeno-icon name="archive" label="archive"></zeno-icon>
+<zeno-icon name="arrow-left" label="arrow-left"></zeno-icon>
 <zeno-icon name="arrow-right" label="arrow-right"></zeno-icon>
+<zeno-icon name="assist" label="assist"></zeno-icon>
+<zeno-icon name="ban" label="ban"></zeno-icon>
+<zeno-icon name="bed" label="bed"></zeno-icon>
+<zeno-icon name="calendar" label="calendar"></zeno-icon>
+<zeno-icon name="calendar-check" label="calendar-check"></zeno-icon>
+<zeno-icon name="calendar-plus" label="calendar-plus"></zeno-icon>
+<zeno-icon name="camera" label="camera"></zeno-icon>
+<zeno-icon name="card" label="card"></zeno-icon>
+<zeno-icon name="chart" label="chart"></zeno-icon>
+<zeno-icon name="check" label="check"></zeno-icon>
+<zeno-icon name="check-circle" label="check-circle"></zeno-icon>
 <zeno-icon name="chevron-down" label="chevron-down"></zeno-icon>
-<zeno-icon name="chevron-up" label="chevron-up"></zeno-icon>
 <zeno-icon name="chevron-left" label="chevron-left"></zeno-icon>
 <zeno-icon name="chevron-right" label="chevron-right"></zeno-icon>
-<zeno-icon name="chevrons-left" label="chevrons-left"></zeno-icon>
-<zeno-icon name="chevrons-right" label="chevrons-right"></zeno-icon>
-<zeno-icon name="check" label="check"></zeno-icon>
-<zeno-icon name="x" label="x"></zeno-icon>
-<zeno-icon name="plus" label="plus"></zeno-icon>
-<zeno-icon name="minus" label="minus"></zeno-icon>
-<zeno-icon name="search" label="search"></zeno-icon>
-<zeno-icon name="menu" label="menu"></zeno-icon>
-<zeno-icon name="more-horizontal" label="more-horizontal"></zeno-icon>
+<zeno-icon name="chevron-up" label="chevron-up"></zeno-icon>
+<zeno-icon name="clock" label="clock"></zeno-icon>
+<zeno-icon name="close" label="close"></zeno-icon>
 <zeno-icon name="copy" label="copy"></zeno-icon>
 <zeno-icon name="download" label="download"></zeno-icon>
-<zeno-icon name="upload" label="upload"></zeno-icon>
-<zeno-icon name="upload-cloud" label="upload-cloud"></zeno-icon>
-<zeno-icon name="external-link" label="external-link"></zeno-icon>
-<zeno-icon name="link" label="link"></zeno-icon>
-<zeno-icon name="filter" label="filter"></zeno-icon>
-<zeno-icon name="refresh-cw" label="refresh-cw"></zeno-icon>
+<zeno-icon name="edit" label="edit"></zeno-icon>
+<zeno-icon name="envelope" label="envelope"></zeno-icon>
+<zeno-icon name="envelope-check" label="envelope-check"></zeno-icon>
+<zeno-icon name="envelope-x" label="envelope-x"></zeno-icon>
+<zeno-icon name="external" label="external"></zeno-icon>
 <zeno-icon name="eye" label="eye"></zeno-icon>
 <zeno-icon name="eye-off" label="eye-off"></zeno-icon>
-<zeno-icon name="info" label="info"></zeno-icon>
-<zeno-icon name="help-circle" label="help-circle"></zeno-icon>
-<zeno-icon name="alert-circle" label="alert-circle"></zeno-icon>
-<zeno-icon name="alert-triangle" label="alert-triangle"></zeno-icon>
-<zeno-icon name="check-circle" label="check-circle"></zeno-icon>
-<zeno-icon name="x-circle" label="x-circle"></zeno-icon>
-<zeno-icon name="map" label="map"></zeno-icon>
-<zeno-icon name="map-pin" label="map-pin"></zeno-icon>
-<zeno-icon name="crosshair" label="crosshair"></zeno-icon>
-<zeno-icon name="navigation" label="navigation"></zeno-icon>
-<zeno-icon name="calendar" label="calendar"></zeno-icon>
-<zeno-icon name="clock" label="clock"></zeno-icon>
-<zeno-icon name="home" label="home"></zeno-icon>
-<zeno-icon name="user" label="user"></zeno-icon>
-<zeno-icon name="settings" label="settings"></zeno-icon>
-<zeno-icon name="mail" label="mail"></zeno-icon>
-<zeno-icon name="heart" label="heart"></zeno-icon>
-<zeno-icon name="star" label="star"></zeno-icon>
-<zeno-icon name="sun" label="sun"></zeno-icon>
-<zeno-icon name="moon" label="moon"></zeno-icon>
 <zeno-icon name="file" label="file"></zeno-icon>
 <zeno-icon name="file-text" label="file-text"></zeno-icon>
+<zeno-icon name="first-class" label="first-class"></zeno-icon>
+<zeno-icon name="gift" label="gift"></zeno-icon>
+<zeno-icon name="globe" label="globe"></zeno-icon>
+<zeno-icon name="guest-add" label="guest-add"></zeno-icon>
+<zeno-icon name="guest-remove" label="guest-remove"></zeno-icon>
+<zeno-icon name="guests" label="guests"></zeno-icon>
+<zeno-icon name="heart" label="heart"></zeno-icon>
+<zeno-icon name="help" label="help"></zeno-icon>
 <zeno-icon name="image" label="image"></zeno-icon>
+<zeno-icon name="info" label="info"></zeno-icon>
+<zeno-icon name="key" label="key"></zeno-icon>
+<zeno-icon name="lock" label="lock"></zeno-icon>
+<zeno-icon name="mailbox" label="mailbox"></zeno-icon>
+<zeno-icon name="meal" label="meal"></zeno-icon>
+<zeno-icon name="menu" label="menu"></zeno-icon>
+<zeno-icon name="minus" label="minus"></zeno-icon>
+<zeno-icon name="moon" label="moon"></zeno-icon>
+<zeno-icon name="more" label="more"></zeno-icon>
 <zeno-icon name="music" label="music"></zeno-icon>
-<zeno-icon name="film" label="film"></zeno-icon>`,
+<zeno-icon name="person" label="person"></zeno-icon>
+<zeno-icon name="phone" label="phone"></zeno-icon>
+<zeno-icon name="photo-add" label="photo-add"></zeno-icon>
+<zeno-icon name="pin" label="pin"></zeno-icon>
+<zeno-icon name="plane" label="plane"></zeno-icon>
+<zeno-icon name="plus" label="plus"></zeno-icon>
+<zeno-icon name="print" label="print"></zeno-icon>
+<zeno-icon name="refresh" label="refresh"></zeno-icon>
+<zeno-icon name="reply" label="reply"></zeno-icon>
+<zeno-icon name="scheduled" label="scheduled"></zeno-icon>
+<zeno-icon name="seal-check" label="seal-check"></zeno-icon>
+<zeno-icon name="search" label="search"></zeno-icon>
+<zeno-icon name="send" label="send"></zeno-icon>
+<zeno-icon name="smartphone" label="smartphone"></zeno-icon>
+<zeno-icon name="spinner" label="spinner"></zeno-icon>
+<zeno-icon name="sun" label="sun"></zeno-icon>
+<zeno-icon name="text" label="text"></zeno-icon>
+<zeno-icon name="text-lines" label="text-lines"></zeno-icon>
+<zeno-icon name="toast" label="toast"></zeno-icon>
+<zeno-icon name="trash" label="trash"></zeno-icon>
+<zeno-icon name="undo" label="undo"></zeno-icon>
+<zeno-icon name="upload" label="upload"></zeno-icon>
+<zeno-icon name="video" label="video"></zeno-icon>
+<zeno-icon name="warning" label="warning"></zeno-icon>
+<zeno-icon name="x-circle" label="x-circle"></zeno-icon>`,
     },
     {
       title: 'Pixel sizes',
       description:
-        'A number in `size` is a size in pixels, for an icon that should not grow with the text.',
-      html: `<zeno-icon name="map" size="16"></zeno-icon>
-<zeno-icon name="map" size="20"></zeno-icon>
-<zeno-icon name="map" size="24"></zeno-icon>`,
+        'A number in `size` is a size in pixels, for an icon that should not grow with the text. The set is drawn for 16 to 24px.',
+      html: `<zeno-icon name="envelope" size="16"></zeno-icon>
+<zeno-icon name="envelope" size="20"></zeno-icon>
+<zeno-icon name="envelope" size="24"></zeno-icon>`,
     },
     {
-      title: 'Sizes',
+      title: 'Active',
       description:
-        'Sizes are in `em`, so an icon grows with the text around it. The icon takes the text colour.',
-      html: `<zeno-icon name="star" size="xs"></zeno-icon>
-<zeno-icon name="star" size="sm"></zeno-icon>
-<zeno-icon name="star" size="md"></zeno-icon>
-<zeno-icon name="star" size="lg"></zeno-icon>
-<zeno-icon name="star" size="xl"></zeno-icon>`,
-    },
-    {
-      title: 'Variants',
-      description:
-        '`outline` draws the lines, `fill` fills the shape, and `both` does both. Use `fill` only on icons that are closed shapes.',
-      html: `<zeno-icon name="heart" size="xl" variant="outline"></zeno-icon>
-<zeno-icon name="heart" size="xl" variant="fill"></zeno-icon>
-<zeno-icon name="heart" size="xl" variant="both"></zeno-icon>
-<zeno-icon name="star" size="xl" variant="outline"></zeno-icon>
-<zeno-icon name="star" size="xl" variant="fill"></zeno-icon>
-<zeno-icon name="star" size="xl" variant="both"></zeno-icon>`,
+        '`active` fills the accent area with the theme accent at 35%, for a selected navigation item or a toggled control.',
+      html: `<zeno-icon name="envelope" size="24"></zeno-icon>
+<zeno-icon name="envelope" size="24" active></zeno-icon>
+<zeno-icon name="calendar" size="24" active></zeno-icon>`,
     },
     {
       title: 'An icon with a meaning',
       description:
-        'Give the icon a `label` when it stands alone and carries meaning. `rotate` spins the icon and `pulse` fades it in and out.',
-      html: `<p><zeno-icon name="check" label="Saved"></zeno-icon></p>
-<p><zeno-icon name="settings" rotate></zeno-icon> Applying settings</p>
-<p><zeno-icon name="heart" pulse></zeno-icon> Waiting for a reply</p>`,
+        'Give the icon a `label` when it stands alone and carries meaning.',
+      html: `<p><zeno-icon name="check" label="Saved"></zeno-icon></p>`,
     },
     {
-      title: 'Your own SVG',
+      title: 'Deprecated: Feather names and 0.1 features',
       description:
-        'Without `name` and `src` the icon shows the SVG placed inside it. The SVG takes the line style and colour of the icon.',
-      html: `<zeno-icon size="xl" label="Email">
-  <svg viewBox="0 0 24 24">
-    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-    <path d="M3 7l9 6 9-6"></path>
-  </svg>
-</zeno-icon>`,
+        'The `zeno-icon` of `@usezeno/core` still draws a Feather name the postal set does not have, and still takes `src`, a slotted SVG, `variant`, `rotate` and `pulse`. Each one warns once in the console outside production. They are removed in 1.0. See [Icons](/icons).',
+      html: `<zeno-icon name="filter" size="24"></zeno-icon>
+<zeno-icon name="x" size="24"></zeno-icon>`,
     },
   ],
 
@@ -117,8 +125,10 @@ export default {
   ],
 
   gaps: [
-    // zeno-icon.ts:224-228: an unregistered name falls through to the empty slot; no console warning.
-    'A `name` that is not registered shows nothing and gives no warning.',
+    // zeno-icon.ts renderIcon(): an unknown name falls through to the empty slot; no console warning.
+    'A `name` that is not in the postal set or the registry shows nothing and gives no warning.',
+    // Two packages define zeno-icon before 1.0; customElements keeps the first.
+    'Before 1.0 the element that defines `zeno-icon` depends on load order. If `@usezeno/icons/element` loads before `@usezeno/core`, the 0.1 features (`src`, slot, Feather names, `variant`, `rotate`, `pulse`, sizes in `em`) do not work.',
     // zeno-icon.ts:69-73 sets stroke: none for fill; 239-244: x, plus, minus and menu are made of <line> only.
     '`variant="fill"` removes the stroke. Icons that are only lines (`x`, `plus`, `minus`, `menu`) disappear, and the chevrons and `check` become filled triangles.',
     // zeno-icon.ts:124-129, 212-222: src is drawn as a mask with a background colour; fill and stroke do not apply.

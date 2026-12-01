@@ -28,7 +28,7 @@ describe('zeno-link', () => {
     expect(a.rel).toBe('noopener noreferrer');
     expect(a.textContent).toContain('(opens in a new tab)');
     const icon = link.shadowRoot!.querySelector('[part="icon"] zeno-icon')!;
-    expect(icon.getAttribute('name')).toBe('external-link');
+    expect(icon.getAttribute('name')).toBe('external');
     expect(icon.shadowRoot!.querySelector('svg')).not.toBeNull();
   });
 

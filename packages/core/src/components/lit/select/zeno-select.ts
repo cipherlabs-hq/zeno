@@ -723,7 +723,7 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
                   aria-label="Clear selection"
                   @click=${this.handleClear}
                 >
-                  <zeno-icon name="x" size="16"></zeno-icon>
+                  <zeno-icon name="close" size="16"></zeno-icon>
                 </button>
               `
             : nothing

@@ -41,7 +41,7 @@ const SWIPE_VELOCITY = 0.11;
 const ICONS: Partial<Record<ToastKind, string>> = {
   success: 'check-circle',
   error: 'x-circle',
-  warning: 'alert-triangle',
+  warning: 'warning',
   info: 'info',
 };
 
@@ -719,7 +719,7 @@ export class ZenoToaster extends ZenoElement {
                     aria-label=${this.closeLabel}
                     @click=${() => this.dismissToast(record.id)}
                   >
-                    <zeno-icon name="x" size="14"></zeno-icon>
+                    <zeno-icon name="close" size="14"></zeno-icon>
                   </button>`
                 : nothing
             }

@@ -7,7 +7,10 @@ import type { IconName } from './generated/registry.js';
  *
  * `Sparkles` splits by meaning: `assist` where Stamp (the RSVP agent, drafts,
  * suggestions) does the work, `first-class` where it marks a paid upgrade.
- * Lucide icons not listed here (Star, Play, Monitor, Palette, FileText…) stay
+ * `file`, `file-text`, `video` and `music` were drawn for Zeno's own file
+ * upload and replace no lucide import in the Addressed UI.
+ *
+ * Lucide icons not listed here (Star, Play, Monitor, Palette…) stay
  * lucide until the set grows.
  */
 export const LUCIDE_TO_ZENO: Record<
@@ -92,5 +95,10 @@ export const LUCIDE_TO_ZENO: Record<
   RefreshCcw: { icon: 'refresh', files: 3 },
   PenLine: { icon: 'edit', files: 3 },
   Bot: { icon: 'assist', files: 3 },
+  Moon: { icon: 'moon', files: 3 },
+  Menu: { icon: 'menu', files: 2 },
   Inbox: { icon: 'mailbox', files: 1 },
+  Image: { icon: 'image', files: 1 },
+  ChevronUp: { icon: 'chevron-up', files: 1 },
+  Sun: { icon: 'sun', files: 1 },
 };

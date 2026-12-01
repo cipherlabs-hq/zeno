@@ -248,6 +248,9 @@ importers:
 
   packages/core:
     dependencies:
+      '@usezeno/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@usezeno/tokens':
         specifier: workspace:*
         version: link:../tokens

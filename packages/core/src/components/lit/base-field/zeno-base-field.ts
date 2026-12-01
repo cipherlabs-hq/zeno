@@ -228,11 +228,11 @@ export class ZenoBaseField extends ZenoElement {
   private getMessageIcon(type: 'error' | 'success' | 'warning'): string {
     switch (type) {
       case 'error':
-        return 'alert-circle';
+        return 'alert';
       case 'success':
         return 'check-circle';
       case 'warning':
-        return 'alert-triangle';
+        return 'warning';
       default:
         return 'info';
     }

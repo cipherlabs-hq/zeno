@@ -5,8 +5,8 @@
  *   <EnvelopeIcon size={16} />
  *
  * Each named component bundles only its own drawing. `<Icon name>` is for names
- * that arrive as data and bundles the whole set. For the `<zeno-postal-icon>` element
- * as a React component, import `ZenoPostalIcon` from `@usezeno/icons/react-element`.
+ * that arrive as data and bundles the whole set. For the `<zeno-icon>` element
+ * as a React component, import `ZenoIcon` from `@usezeno/icons/react-element`.
  */
 import * as React from 'react';
 import { icons, type IconName } from './generated/registry.js';

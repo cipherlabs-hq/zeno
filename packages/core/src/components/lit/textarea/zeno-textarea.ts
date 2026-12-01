@@ -458,7 +458,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
                   aria-label="Clear textarea"
                   @click=${this.handleClear}
                 >
-                  <zeno-icon name="x" size="16"></zeno-icon>
+                  <zeno-icon name="close" size="16"></zeno-icon>
                 </button>
               `
             : nothing

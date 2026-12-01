@@ -401,7 +401,7 @@ export class ZenoAvatar extends ZenoElement {
     // Default icon
     return html`
       <span class="avatar__icon" part="icon">
-        <zeno-icon name="user" size=${this.getIconSize()}></zeno-icon>
+        <zeno-icon name="person" size=${this.getIconSize()}></zeno-icon>
       </span>
     `;
   }

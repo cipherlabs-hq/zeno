@@ -375,7 +375,7 @@ export class ZenoAlert extends ZenoElement {
       case 'success':
         return 'check-circle';
       case 'warning':
-        return 'alert-triangle';
+        return 'warning';
       case 'error':
         return 'x-circle';
       case 'info':
@@ -465,7 +465,7 @@ export class ZenoAlert extends ZenoElement {
                   @click=${this.handleClose}
                 >
                   <zeno-icon
-                    name="x"
+                    name="close"
                     size=${this.compact ? '16' : '20'}
                   ></zeno-icon>
                 </button>

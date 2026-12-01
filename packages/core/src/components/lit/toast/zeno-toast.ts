@@ -476,7 +476,7 @@ export class ZenoToast extends ZenoElement {
       case 'success':
         return 'check-circle';
       case 'warning':
-        return 'alert-triangle';
+        return 'warning';
       case 'error':
         return 'x-circle';
       case 'info':
@@ -550,7 +550,7 @@ export class ZenoToast extends ZenoElement {
                   aria-label="Close toast"
                   @click=${this.handleClose}
                 >
-                  <zeno-icon name="x" size="16"></zeno-icon>
+                  <zeno-icon name="close" size="16"></zeno-icon>
                 </button>
               `
             : nothing
