@@ -38,9 +38,12 @@ moves all eight. The Storybook, the site and the examples are never published.
    they set the new version in each package, write each package's
    `CHANGELOG.md`, add one dated entry to the root `CHANGELOG.md`, and delete
    the changesets.
-3. GitHub does not start workflows on a pull request that GitHub Actions
-   opened. Run the `CI` workflow by hand on the "Version packages" branch
-   (Actions, CI, Run workflow) before merging it.
+3. The `version` job opens that pull request with a token from the release
+   GitHub App (see "The release app" below), so `CI` starts on it like on any
+   other pull request. Without the app, the job falls back to `GITHUB_TOKEN`
+   and warns. GitHub does not start workflows on a pull request that
+   `GITHUB_TOKEN` opened, so then run the `CI` workflow by hand on the
+   "Version packages" branch (Actions, CI, Run workflow) before merging it.
 4. Merging that pull request leaves no changesets on `main` and package
    versions that are not on npm. The workflow then:
    - `pack`: installs, builds, runs `generate:check`, `typecheck`, `test` and
@@ -85,6 +88,71 @@ repository and this workflow file.
 A "Version packages" pull request with changes in it, the publish to npm,
 trusted publishing, provenance, the tags and the GitHub Releases. The first
 release is the test of all of them.
+
+## The release app
+
+A GitHub App owned by `cipherlabs-hq` that opens the "Version packages" pull
+request, so that `CI` runs on it without anyone starting it. It is used by the
+`version` job of `release.yml` and nothing else. It cannot publish: npm
+trusts the `publish` job's identity token, not this app.
+
+The job reads two values:
+
+| Name                      | Kind                    | Holds                       |
+| ------------------------- | ----------------------- | --------------------------- |
+| `RELEASE_APP_ID`          | repository **variable** | the app's numeric App ID    |
+| `RELEASE_APP_PRIVATE_KEY` | repository **secret**   | the app's private key (PEM) |
+
+When either is missing the job uses `GITHUB_TOKEN`, prints a warning, and the
+release still works: only the automatic `CI` run is lost (step 3 above).
+
+### Setting it up (owner)
+
+Nobody else creates, downloads, reads or prints the key. Agents do not.
+
+1. Go to github.com/organizations/cipherlabs-hq/settings/apps and choose
+   **New GitHub App**.
+2. **GitHub App name:** `Zeno release` (any free name). **Homepage URL:**
+   `https://github.com/cipherlabs-hq/zeno`.
+3. **Identifying and authorizing users:** leave every box off. No callback
+   URL, no device flow.
+4. **Post installation:** nothing.
+5. **Webhook:** untick **Active**. The app gets no events and has no webhook
+   URL or secret.
+6. **Permissions, Repository permissions:**
+   - **Contents: Read and write** (push the "Version packages" commit to the
+     `changeset-release/main` branch)
+   - **Pull requests: Read and write** (open and update the pull request)
+   - **Metadata: Read-only** is added by GitHub and cannot be removed.
+   - Everything else, including all organization and account permissions,
+     stays **No access**.
+7. **Where can this GitHub App be installed?** **Only on this account.**
+8. **Create GitHub App.** On the page that opens, note the **App ID** (a
+   number, not the Client ID).
+9. **Install App** in the left menu, **Install** next to `cipherlabs-hq`,
+   choose **Only select repositories**, pick `cipherlabs-hq/zeno` and nothing
+   else, **Install**.
+10. Back on the app's **General** page, under **Private keys**, choose
+    **Generate a private key**. The browser downloads a `.pem` file.
+11. In `cipherlabs-hq/zeno`: Settings, Secrets and variables, Actions.
+    - **Variables** tab, **New repository variable**: name `RELEASE_APP_ID`,
+      value the App ID from step 8.
+    - **Secrets** tab, **New repository secret**: name
+      `RELEASE_APP_PRIVATE_KEY`, value the whole contents of the `.pem` file,
+      including the `-----BEGIN` and `-----END` lines.
+12. Delete the downloaded `.pem` file (empty the Trash too). GitHub keeps only
+    the public half, and the secret is the only copy. If it is lost, generate
+    a new key and replace the secret.
+13. The next push to `main` that leaves changesets waiting runs the `version`
+    job. Its log shows "Get a token from the release app" as run, not
+    skipped, and `CI` starts on "Version packages" by itself.
+
+The repository ruleset needs no change: the app pushes only to
+`changeset-release/main` and never to `main`.
+
+To rotate the key: generate a new one (step 10), replace the secret (step
+11), then delete the old key on the app's page. To stop using the app, delete
+the variable or the secret; the job falls back to `GITHUB_TOKEN`.
 
 ## The changelog
 
@@ -270,8 +338,9 @@ are still to do.
 14. **Owner. Merge that pull request.** `Release` now finds a changeset and public packages
     and opens "Version packages": 0.1.0 in every published package, the
     package changelogs, and the entry in the root `CHANGELOG.md`.
-15. **Owner. Run `CI` by hand on the "Version packages" branch,** read the
-    diff, and merge it when CI is green.
+15. **Owner. Check `CI` on the "Version packages" branch,** read the
+    diff, and merge it when CI is green. With the release app set up, `CI`
+    starts by itself. Without it, run `CI` by hand on that branch.
 16. **Owner. Watch the `Release` run.** `pack` builds and tests, `publish`
     publishes. With choice A in step 11 the publish step fails for packages
     npm does not know yet: publish by hand, then set up step 12.
