@@ -38,9 +38,15 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
         --radio-border-color: var(--zeno-color-border-control);
         --radio-checked-border-color: var(--zeno-color-accent-solid);
         --radio-dot-color: var(--zeno-color-accent-solid);
-        --radio-focus-ring: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
-        --radio-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        /* A radio answers at once: duration.xs. */
+        --radio-transition:
+          background-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out),
+          border-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out),
+          color var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          opacity var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          transform var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out);
 
         display: inline-block;
       }
@@ -103,7 +109,7 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
         border-radius: 50%;
         background: var(--radio-dot-color);
         opacity: 0;
-        transform: scale(0);
+        transform: scale(calc(1 - var(--zeno-motion-travel)));
         transition: var(--radio-transition);
       }
 
@@ -115,8 +121,8 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
 
       /* Focus state */
       .radio__input:focus-visible ~ .radio__button {
-        outline: none;
-        box-shadow: var(--radio-focus-ring);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Checked state */
@@ -158,7 +164,7 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
       }
 
       .radio--invalid .radio__input:focus-visible ~ .radio__button {
-        box-shadow: 0 0 0 3px var(--zeno-color-danger-subtle-hover);
+        outline-color: var(--zeno-color-danger-solid);
       }
 
       /* Required indicator */
@@ -191,7 +197,7 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
 
         .radio__input:focus-visible ~ .radio__button {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
         }
 
@@ -201,14 +207,6 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
 
         .radio__dot {
           background: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .radio__button,
-        .radio__dot {
-          transition: none;
         }
       }
 

@@ -63,8 +63,7 @@ export class ZenoIcon extends ZenoElement {
         stroke-width: 2;
         stroke-linecap: round;
         stroke-linejoin: round;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
       }
 
       /* Fill variant */
@@ -89,6 +88,7 @@ export class ZenoIcon extends ZenoElement {
       /* Rotating animation */
       :host([rotate]) .icon {
         animation: rotate var(--zeno-motion-duration-xl) linear infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       @keyframes rotate {
@@ -102,7 +102,9 @@ export class ZenoIcon extends ZenoElement {
 
       /* Pulse animation */
       :host([pulse]) .icon {
-        animation: pulse var(--zeno-motion-duration-md) ease-in-out infinite;
+        animation: pulse var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       @keyframes pulse {
@@ -133,14 +135,6 @@ export class ZenoIcon extends ZenoElement {
       ::slotted(svg) {
         width: 100%;
         height: 100%;
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        :host([rotate]) .icon,
-        :host([pulse]) .icon {
-          animation: none;
-        }
       }
 
       /* High contrast mode */

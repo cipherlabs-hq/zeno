@@ -1,0 +1,28 @@
+{
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Height of a control at each size name. Buttons, text fields, selects, date pickers, comboboxes, chips and pagination read these, so a theme or register retunes density here and every control follows.",
+      "xs": {
+        "$value": "1.75rem",
+        "$description": "28px. Extra-small buttons."
+      },
+      "sm": {
+        "$value": "2rem",
+        "$description": "32px. Small buttons and fields."
+      },
+      "md": {
+        "$value": "2.5rem",
+        "$description": "40px. The default button and field."
+      },
+      "lg": {
+        "$value": "2.75rem",
+        "$description": "44px. Large buttons."
+      },
+      "xl": {
+        "$value": "3rem",
+        "$description": "48px. Extra-large buttons, and large fields."
+      }
+    }
+  }
+}

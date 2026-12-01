@@ -6,6 +6,7 @@
  */
 
 import { LitElement, type CSSResultGroup, css } from 'lit';
+import { prefersReducedMotion } from '../../../lib/motion.js';
 
 export class ZenoElement extends LitElement {
   /**
@@ -14,6 +15,36 @@ export class ZenoElement extends LitElement {
    */
   static baseStyles = css`
     :host {
+      /*
+       * Shared transitions, built only from the motion tokens.
+       *
+       * --_motion-control: colour, background, border and shadow settle over
+       * duration.sm; a press (transform) answers in duration.xs. The outline
+       * is never in the list: a focus ring appears at once.
+       *
+       * --_motion-hover-in: the durations to set on :hover with that list, so
+       * a hover highlight appears at once and fades out over duration.sm
+       * when the pointer leaves (Linear's asymmetric highlight). The press
+       * keeps duration.xs.
+       */
+      --_motion-control:
+        color var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+        background-color var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-out),
+        border-color var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-out),
+        box-shadow var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+        opacity var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+        transform var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out);
+      --_motion-hover-in:
+        var(--zeno-motion-duration-instant),
+        var(--zeno-motion-duration-instant),
+        var(--zeno-motion-duration-instant),
+        var(--zeno-motion-duration-instant),
+        var(--zeno-motion-duration-instant), var(--zeno-motion-duration-xs);
+      /* A press: scale .98, or no movement at all under reduced motion. */
+      --_motion-press: scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
+
       /* Component defaults */
       box-sizing: border-box;
       display: block;
@@ -47,16 +78,14 @@ export class ZenoElement extends LitElement {
       outline-offset: var(--zeno-focus-ring-offset);
     }
 
-    /* Reduced motion support */
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
+    /*
+     * Reduced motion is carried by the tokens, not by a rule here: under
+     * prefers-reduced-motion or data-motion="reduce", every duration over
+     * 120ms becomes 120ms, --zeno-motion-travel becomes 0 (so moves and
+     * zooms become fades) and --zeno-motion-loop pauses loops. Elements
+     * write their motion against those tokens, and a test in
+     * test/motion-usage.spec.mjs fails when one does not.
+     */
 
     /* Forced colours (Windows high contrast): keep the focus ring visible */
     @media (forced-colors: active) {
@@ -85,10 +114,12 @@ export class ZenoElement extends LitElement {
   testId?: string;
 
   /**
-   * Check if reduced motion is preferred
+   * True when this element should animate as a short crossfade only: the
+   * system asks for reduced motion, or an ancestor sets data-motion="reduce".
+   * An ancestor's data-motion="full" overrides the system.
    */
   protected get prefersReducedMotion(): boolean {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return prefersReducedMotion(this);
   }
 
   /**

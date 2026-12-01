@@ -221,11 +221,58 @@ system asks for reduced motion, the markers jump without moving.
 
 ### Durations
 
+One scale for every animation. The more often something moves, the shorter
+its step: a hover highlight appears at once (`instant`) and fades out over
+`sm`, a press answers in `xs`, a popover opens over `md` and a dialog over
+`lg`. `xl` and `2xl` are for moments seen once per visit. An exit is about
+0.7 times its entrance: a dialog opens over `lg` and closes over `md`.
+
 <MotionTokens group="motion.duration" />
+
+`--zeno-motion-stagger-sm` (30ms) and `--zeno-motion-stagger-md` (60ms) space
+out siblings that enter together, at most six of them.
 
 ### Easings
 
+`out` is the default, for hover, press, colour and small moves. `out-strong`
+is for entrances, `in` for exits that leave the screen, `in-out` for things
+that move on screen, `sheet` for sheets and drawers, and `celebrate` is the
+only curve that overshoots. It is for celebrations, never for navigation or
+data. The older names (`ease`, `ease-out`, `standard`, `spring` and so on)
+still work and point at these.
+
 <MotionTokens group="motion.easing" />
+
+### Reduced motion
+
+Reduced motion follows the system setting. `data-motion` overrides it, the
+same way `data-theme` overrides the theme: `data-motion="reduce"` forces it
+on an element and everything inside, and `data-motion="full"` turns it off.
+An app with its own "Reduce motion" setting sets the attribute on `<html>`.
+
+Under reduced motion every duration longer than 120ms becomes 120ms, stagger
+becomes 0, `--zeno-motion-travel` becomes 0 and `--zeno-motion-loop` becomes
+`paused`. Every Zeno element writes its distances as a multiple of
+`--zeno-motion-travel` and pauses its loops with `--zeno-motion-loop`, so a
+slide or a zoom becomes a short fade, and colour, focus and checkmarks still
+change. Your own styles can do the same:
+
+```css
+.panel {
+  transform: translateY(calc(8px * var(--zeno-motion-travel)));
+  transition: transform var(--zeno-motion-duration-md)
+    var(--zeno-motion-easing-out-strong);
+}
+
+.shimmer {
+  animation: shimmer 1.5s linear infinite;
+  animation-play-state: var(--zeno-motion-loop);
+}
+```
+
+In script, `prefersReducedMotion(element)` from `@usezeno/core` gives the
+same answer for that element, and `motionDuration(element, 'md')` returns a
+step in milliseconds.
 
 ## Sizes
 

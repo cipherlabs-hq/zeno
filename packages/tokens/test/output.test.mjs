@@ -70,7 +70,7 @@ test('the module exports match the stylesheet', async () => {
   assert.match(light.color.accent.solid, /^#[0-9a-f]{6}$/);
   assert.match(dark.color.accent.solid, /^#[0-9a-f]{6}$/);
   assert.notEqual(light.color.background.page, dark.color.background.page);
-  assert.equal(tokens.motion.duration.md, '200ms');
+  assert.equal(tokens.motion.duration.md, '240ms');
 
   const declared = new Set(names(css));
   const leaves = [];
@@ -85,4 +85,25 @@ test('the module exports match the stylesheet', async () => {
     leaves.filter(name => !declared.has(name)),
     []
   );
+});
+
+test('reduced motion caps durations, stops travel and pauses loops', () => {
+  const mediaReduced = block(css, '@media (prefers-reduced-motion: reduce)');
+  const systemReduced = block(mediaReduced, ":root:not([data-motion='full'])");
+  const forcedReduced = block(css, "\n[data-motion='reduce']");
+  const forcedFull = block(css, "\n[data-motion='full']");
+  assert.equal(
+    forcedReduced.replace(/\s+/g, ' ').trim(),
+    systemReduced.replace(/\s+/g, ' ').trim()
+  );
+  assert.match(forcedReduced, /--zeno-motion-travel: 0;/);
+  assert.match(forcedReduced, /--zeno-motion-loop: paused;/);
+  assert.match(
+    forcedReduced,
+    /--zeno-motion-duration-lg: var\(--zeno-motion-reduced-duration\);/
+  );
+  // 100ms is already short enough to stay.
+  assert.doesNotMatch(forcedReduced, /--zeno-motion-duration-xs:/);
+  assert.deepEqual(names(forcedFull), names(forcedReduced));
+  assert.match(forcedFull, /--zeno-motion-travel: 1;/);
 });

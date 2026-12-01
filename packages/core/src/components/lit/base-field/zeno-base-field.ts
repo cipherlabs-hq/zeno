@@ -168,13 +168,6 @@ export class ZenoBaseField extends ZenoElement {
         }
       }
 
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-        }
-      }
-
       /* Print styles */
       @media print {
         .field__message--error,

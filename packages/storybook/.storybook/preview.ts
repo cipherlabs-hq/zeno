@@ -4,6 +4,7 @@ import './preview.css';
 import '@usezeno/core/web-components';
 
 type ThemeChoice = 'system' | 'light' | 'dark';
+type MotionChoice = 'system' | 'reduce' | 'full';
 
 const preview: Preview = {
   parameters: {
@@ -28,8 +29,22 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    motion: {
+      description:
+        'Motion: follow the system setting, or force reduced or full motion',
+      toolbar: {
+        title: 'Motion',
+        icon: 'transfer',
+        items: [
+          { value: 'system', title: 'System' },
+          { value: 'reduce', title: 'Reduce' },
+          { value: 'full', title: 'Full' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'light', motion: 'system' },
   decorators: [
     (story, context) => {
       const theme = (context.globals.theme ?? 'light') as ThemeChoice;
@@ -37,6 +52,12 @@ const preview: Preview = {
         document.documentElement.removeAttribute('data-theme');
       } else {
         document.documentElement.setAttribute('data-theme', theme);
+      }
+      const motion = (context.globals.motion ?? 'system') as MotionChoice;
+      if (motion === 'system') {
+        document.documentElement.removeAttribute('data-motion');
+      } else {
+        document.documentElement.setAttribute('data-motion', motion);
       }
       return story();
     },

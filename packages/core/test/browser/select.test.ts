@@ -49,7 +49,13 @@ describe('zeno-select in a form', () => {
     await settle(main);
     expect(trigger(select).getAttribute('aria-expanded')).toBe('true');
     expect(dropdown(select).matches(':popover-open')).toBe(true);
-    // Placed under the trigger and as wide as it.
+    // Placed under the trigger and as wide as it, once it has finished
+    // growing in.
+    await Promise.all(
+      dropdown(select)
+        .getAnimations()
+        .map(animation => animation.finished)
+    );
     const anchor = trigger(select).getBoundingClientRect();
     const box = dropdown(select).getBoundingClientRect();
     expect(Math.round(box.left)).toBe(Math.round(anchor.left));

@@ -40,8 +40,7 @@ export class ZenoAccordion extends ZenoElement {
         --accordion-font-size-sm: var(--zeno-font-size-sm);
         --accordion-font-size-md: var(--zeno-font-size-md);
         --accordion-font-size-lg: var(--zeno-font-size-lg);
-        --accordion-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        --accordion-transition: var(--_motion-control);
 
         display: block;
       }
@@ -103,6 +102,10 @@ export class ZenoAccordion extends ZenoElement {
         transition: var(--accordion-transition);
       }
 
+      .accordion__header:active:not(:disabled) {
+        background: var(--zeno-color-background-active);
+      }
+
       .accordion--sm .accordion__header {
         padding: var(--accordion-header-padding-sm);
       }
@@ -118,10 +121,11 @@ export class ZenoAccordion extends ZenoElement {
       .accordion__header:hover:not(:disabled) {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-accent-text);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .accordion__header:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
         outline-offset: -2px;
         z-index: 1;
       }
@@ -160,21 +164,36 @@ export class ZenoAccordion extends ZenoElement {
         justify-content: center;
         flex-shrink: 0;
         color: var(--zeno-color-text-secondary);
-        transition: transform var(--accordion-transition);
+        transition: transform var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-in-out);
       }
 
       .accordion__item--expanded .accordion__expand-icon {
         transform: rotate(180deg);
       }
 
-      /* Content wrapper */
+      /*
+       * Content wrapper. The row grows from 0fr to 1fr, so the panel opens to
+       * its own height without animating height. A closed panel is also
+       * hidden, so its links and fields leave the tab order.
+       */
       .accordion__content-wrapper {
-        overflow: hidden;
-        transition: height var(--accordion-transition);
+        display: grid;
+        grid-template-rows: 1fr;
+        transition:
+          grid-template-rows var(--zeno-motion-duration-md)
+            var(--zeno-motion-easing-out-strong),
+          visibility var(--zeno-motion-duration-md) allow-discrete;
       }
 
       .accordion__content-wrapper--collapsed {
-        height: 0;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+      }
+
+      .accordion__panel {
+        min-height: 0;
+        overflow: hidden;
       }
 
       /* Content */
@@ -217,6 +236,7 @@ export class ZenoAccordion extends ZenoElement {
 
       .accordion--filled .accordion__header:hover:not(:disabled) {
         background: var(--zeno-color-background-muted);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Flush variant */
@@ -251,15 +271,6 @@ export class ZenoAccordion extends ZenoElement {
         }
       }
 
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .accordion__header,
-        .accordion__expand-icon,
-        .accordion__content-wrapper {
-          transition: none;
-        }
-      }
-
       /* Print styles */
       @media print {
         .accordion__item {
@@ -268,7 +279,8 @@ export class ZenoAccordion extends ZenoElement {
         }
 
         .accordion__content-wrapper {
-          height: auto !important;
+          grid-template-rows: 1fr !important;
+          visibility: visible !important;
         }
 
         .accordion__expand-icon {
@@ -496,11 +508,11 @@ export class ZenoAccordion extends ZenoElement {
                   part="content-wrapper"
                   role="region"
                   aria-labelledby=${headerId}
-                  @transitionend=${this.handleTransitionEnd}
-                  style=${`height: ${isExpanded ? 'auto' : '0'}`}
                 >
-                  <div class="accordion__content" part="content">
-                    ${item.content}
+                  <div class="accordion__panel">
+                    <div class="accordion__content" part="content">
+                      ${item.content}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -509,19 +521,6 @@ export class ZenoAccordion extends ZenoElement {
         )}
       </div>
     `;
-  }
-
-  /**
-   * Handle transition end for cleanup
-   */
-  private handleTransitionEnd(event: TransitionEvent): void {
-    const wrapper = event.target as HTMLElement;
-    if (
-      wrapper.classList.contains('accordion__content-wrapper') &&
-      !wrapper.classList.contains('accordion__content-wrapper--collapsed')
-    ) {
-      wrapper.style.height = 'auto';
-    }
   }
 }
 

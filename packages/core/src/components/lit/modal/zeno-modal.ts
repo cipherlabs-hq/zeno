@@ -41,13 +41,14 @@ export class ZenoModal extends ZenoDialogElement {
         max-height: calc(100dvh - 2 * var(--modal-margin));
         margin: auto;
         border-radius: var(--zeno-radius-lg);
-        transform: translateY(var(--zeno-spacing-2));
+        /* Closed: a touch smaller. Under reduced motion, only the fade. */
+        transform: scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
       }
 
       @starting-style {
         dialog[open] {
           opacity: 0;
-          transform: translateY(var(--zeno-spacing-2));
+          transform: scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
         }
       }
 

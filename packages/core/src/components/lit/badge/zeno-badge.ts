@@ -68,8 +68,7 @@ export class ZenoBadge extends ZenoElement {
         line-height: 1;
         white-space: nowrap;
         text-align: center;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         user-select: none;
       }
 
@@ -231,7 +230,9 @@ export class ZenoBadge extends ZenoElement {
         bottom: 0;
         border-radius: inherit;
         background-color: inherit;
-        animation: pulse-ring var(--zeno-motion-duration-xl) ease-out infinite;
+        animation: pulse-ring var(--zeno-motion-duration-xl)
+          var(--zeno-motion-easing-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       /* High contrast mode */
@@ -248,13 +249,6 @@ export class ZenoBadge extends ZenoElement {
         .badge--outline {
           background-color: ButtonFace;
           color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .badge--pulse::after {
-          animation: none;
         }
       }
     `,
