@@ -69,27 +69,28 @@ describe('checkbox, radio and switch on the control-height scale', () => {
   });
 
   it('are denser in the app register', async () => {
+    // The app register's 28px controls (Linear's density): half the height.
     const main = await mount(`<div data-register="app">${MARKUP}</div>`);
     expect(sizes(main.firstElementChild!)).toEqual({
       checkbox: [
+        [12, 12],
         [14, 14],
-        [16, 16],
-        [20, 20],
+        [18, 18],
       ],
       radio: [
+        [12, 12],
         [14, 14],
-        [16, 16],
-        [20, 20],
+        [18, 18],
       ],
       switch: [
+        [28, 16],
         [32, 18],
-        [36, 20],
-        [44, 24],
+        [40, 22],
       ],
       thumb: [
+        [12, 12],
         [14, 14],
-        [16, 16],
-        [20, 20],
+        [18, 18],
       ],
     });
   });
