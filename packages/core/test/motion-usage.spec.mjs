@@ -7,7 +7,8 @@
 // - no transition on a layout property (width, height, position, margin,
 //   padding): fills scale with transform, panels expand with grid rows;
 // - curves come from --zeno-motion-easing-*, never a literal cubic-bezier()
-//   or an `ease` keyword;
+//   or an `ease` keyword, and by their current names, not the older aliases
+//   the tokens keep for apps (ease-out, standard, spring...);
 // - every loop pauses with --zeno-motion-loop under reduced motion;
 // - no element switches motion off itself with a prefers-reduced-motion
 //   rule: the tokens already turn moves into short fades, and also follow
@@ -23,15 +24,11 @@ const components = join(
   '../src/components/lit'
 );
 
-// Rebuilt in the pull request that adds the new components. Take each one
-// off this list when it moves to the tokens.
-const NOT_YET = new Set(['toast', 'tooltip', 'skeleton']);
-
 function sources(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) {
-      return NOT_YET.has(entry.name) ? [] : sources(path);
+      return sources(path);
     }
     return entry.name.endsWith('.ts') ? [path] : [];
   });
@@ -80,6 +77,15 @@ describe('motion in @usezeno/core', () => {
         /cubic-bezier\(|(^|[\s,])ease(-in|-out|-in-out)?([\s,]|$)/.test(value)
       )
       .map(({ name, value }) => `${name}: ${value}`);
+    expect(found).toEqual([]);
+  });
+
+  it('uses the current easing names, not the older aliases', () => {
+    const older =
+      /--zeno-motion-easing-(ease-in-out|ease-in|ease-out|ease|standard|spring|bounce)(?![\w-])/;
+    const found = files
+      .filter(({ text }) => older.test(text))
+      .map(({ name, text }) => `${name}: ${text.match(older)[0]}`);
     expect(found).toEqual([]);
   });
 
