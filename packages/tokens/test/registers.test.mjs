@@ -61,7 +61,10 @@ test('on a coarse pointer every app control is at least 44px', () => {
 });
 
 test('the editorial register takes the paper colour and draws no texture', () => {
-  const editorial = block(css, EDITORIAL);
+  const editorial = block(
+    block(css, '@layer base'),
+    ":where([data-register='editorial'])"
+  );
   assert.equal(
     value(editorial, 'background-color'),
     'var(--zeno-color-background-paper)'
@@ -76,6 +79,22 @@ test('every property the registers read is declared by the tokens', () => {
   );
   const used = [...css.matchAll(/var\((--zeno-[a-z0-9-]+)\)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(used.filter(name => !declared.has(name)))], []);
+});
+
+test('only variables are unlayered; every rule that styles an element is in the base layer', () => {
+  const layer = block(css, '@layer base');
+  const outside = css.replace(layer, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  // Outside the layer, declarations are --zeno-* variables and nothing else,
+  // so a utility class (max-w-*, font-*) always wins over the registers.
+  const declarations = [
+    ...outside.matchAll(/(?:^|[\s;{])(-{0,2}[a-z][a-z0-9-]*)\s*:\s*[^;{}]+;/g),
+  ].map(match => match[1]);
+  assert.deepEqual(
+    declarations.filter(name => !name.startsWith('--zeno-')),
+    []
+  );
+  assert.match(layer, /max-width: var\(--zeno-size-measure-prose\)/);
+  assert.match(layer, /font-family: var\(--zeno-font-family-display\)/);
 });
 
 test('the display slot is the sans until a register asks for the serif', () => {

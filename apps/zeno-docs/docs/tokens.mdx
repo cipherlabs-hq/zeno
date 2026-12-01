@@ -201,8 +201,13 @@ import '@usezeno/tokens/registers.css';
 | `data-register="app"`       | the tool: dense views     | Sans only (the display slot points at it), a smaller type scale (14px body), slightly tighter tracking, tabular numerals, 32px controls (28px compact), at least 44px on touch |
 | `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; the paper colour as the background                               |
 
-The register's rules for headings and paragraphs carry no specificity, so a
-class of your own always wins.
+The registers' rules that style elements (the register's font and size,
+headings, the 65ch measure, the paper colour) are in the `base` cascade
+layer. Any unlayered rule of yours and any utility class beat them, however
+you import the file. With Tailwind v4 they join its `base` layer, before
+`components` and `utilities`, so `max-w-none` on a paragraph or `font-sans` on
+a heading wins. The `--zeno-*` variables a register sets are not layered, so a
+register on `<html>` overrides the token defaults there.
 
 The app register sets the control heights on the `--zeno-control-height-*`
 scale that every control reads: 32px by default and 28px compact.
