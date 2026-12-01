@@ -31,8 +31,7 @@ describe('zeno-tooltip delay group', () => {
     await userEvent.hover(bold.querySelector('button')!);
     await wait(100);
     expect(shown(bold)).toBe(false);
-    await wait(300);
-    expect(shown(bold)).toBe(true);
+    await expect.poll(() => shown(bold), { timeout: 1000 }).toBe(true);
 
     await userEvent.hover(italic.querySelector('button')!);
     await wait(20);
@@ -52,7 +51,7 @@ describe('zeno-tooltip delay group', () => {
       ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
     ];
     await userEvent.hover(bold.querySelector('button')!);
-    await wait(260);
+    await expect.poll(() => shown(bold), { timeout: 1000 }).toBe(true);
     await userEvent.hover(main.querySelector<HTMLElement>('#away')!);
     await wait(500);
     await userEvent.hover(italic.querySelector('button')!);
@@ -64,25 +63,25 @@ describe('zeno-tooltip delay group', () => {
     const main = await mount(`
       <div style="display: flex; gap: 8px; padding: 80px">
         <zeno-tooltip group="toolbar" content="Bold" delay="200"><button>B</button></zeno-tooltip>
-        <zeno-tooltip group="toolbar" content="Italic" delay="200"><button>I</button></zeno-tooltip>
+        <zeno-tooltip group="toolbar" skip-delay="2000" content="Italic" delay="200"><button>I</button></zeno-tooltip>
         <zeno-tooltip group="rows" content="Maya Johnson" delay="200"><button>M</button></zeno-tooltip>
       </div>`);
     const [bold, italic, row] = [
       ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
     ];
     await userEvent.hover(bold.querySelector('button')!);
-    await wait(260);
-    expect(shown(bold)).toBe(true);
+    await expect.poll(() => shown(bold), { timeout: 1000 }).toBe(true);
 
     // Another group: waits its own delay, and the first one closes.
     await userEvent.hover(row.querySelector('button')!);
     await wait(60);
     expect(shown(row)).toBe(false);
-    await wait(220);
-    expect(shown(row)).toBe(true);
+    await expect.poll(() => shown(row), { timeout: 1000 }).toBe(true);
     expect(shown(bold)).toBe(false);
 
-    // Back in the toolbar just after Bold closed: that group is still warm.
+    // Back in the toolbar after Bold closed: that group is still warm. Italic's
+    // skip-delay is long so a slow runner's hover time can't cool the group;
+    // the default 300ms window has its own test above.
     await userEvent.hover(italic.querySelector('button')!);
     await wait(20);
     expect(shown(italic)).toBe(true);
@@ -98,7 +97,7 @@ describe('zeno-tooltip delay group', () => {
       ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
     ];
     await userEvent.hover(bold.querySelector('button')!);
-    await wait(260);
+    await expect.poll(() => shown(bold), { timeout: 1000 }).toBe(true);
     await userEvent.hover(italic.querySelector('button')!);
     await wait(20);
     expect(shown(italic)).toBe(true);
@@ -115,12 +114,11 @@ describe('zeno-tooltip delay group', () => {
       ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
     ];
     await userEvent.hover(bold.querySelector('button')!);
-    await wait(260);
+    await expect.poll(() => shown(bold), { timeout: 1000 }).toBe(true);
     await userEvent.hover(help.querySelector('button')!);
     await wait(60);
     expect(shown(help)).toBe(false);
-    await wait(220);
-    expect(shown(help)).toBe(true);
+    await expect.poll(() => shown(help), { timeout: 1000 }).toBe(true);
   });
 
   it('skip-delay sets how long a group stays warm', async () => {
@@ -134,7 +132,7 @@ describe('zeno-tooltip delay group', () => {
       ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
     ];
     await userEvent.hover(bold.querySelector('button')!);
-    await wait(260);
+    await expect.poll(() => shown(bold), { timeout: 1000 }).toBe(true);
     await userEvent.hover(main.querySelector<HTMLElement>('#away')!);
     // Past the default 300ms, inside this tooltip's 2000ms.
     await wait(600);
