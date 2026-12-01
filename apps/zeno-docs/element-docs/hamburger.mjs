@@ -20,8 +20,7 @@ export default {
       html: `<zeno-hamburger variant="basic"></zeno-hamburger>
 <zeno-hamburger variant="spin"></zeno-hamburger>
 <zeno-hamburger variant="squeeze"></zeno-hamburger>
-<zeno-hamburger variant="vortex"></zeno-hamburger>
-<zeno-hamburger variant="elastic"></zeno-hamburger>`,
+<zeno-hamburger variant="vortex"></zeno-hamburger>`,
     },
     {
       title: 'Sizes',

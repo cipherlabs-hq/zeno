@@ -4,6 +4,8 @@
 // to the tokens (or reduced motion) reaches all of them:
 //
 // - no `transition: all`, which animates layout and anything added later;
+// - no transition on a layout property (width, height, position, margin,
+//   padding): fills scale with transform, panels expand with grid rows;
 // - curves come from --zeno-motion-easing-*, never a literal cubic-bezier()
 //   or an `ease` keyword;
 // - every loop pauses with --zeno-motion-loop under reduced motion;
@@ -57,6 +59,17 @@ describe('motion in @usezeno/core', () => {
   it('never transitions `all`', () => {
     const found = declarations()
       .filter(({ value }) => /(^|[\s,])all\b/.test(value))
+      .map(({ name, value }) => `${name}: ${value}`);
+    expect(found).toEqual([]);
+  });
+
+  it('never transitions layout: width, height, position, margin or padding', () => {
+    const found = declarations()
+      .filter(({ value }) =>
+        /(^|[\s,])(width|height|max-width|max-height|min-width|min-height|top|left|right|bottom|inset|margin|padding)\b/.test(
+          value
+        )
+      )
       .map(({ name, value }) => `${name}: ${value}`);
     expect(found).toEqual([]);
   });

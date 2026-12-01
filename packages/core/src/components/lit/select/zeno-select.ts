@@ -42,9 +42,9 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --select-height-sm: 32px;
-        --select-height-md: 40px;
-        --select-height-lg: 48px;
+        --select-height-sm: var(--zeno-control-height-sm);
+        --select-height-md: var(--zeno-control-height-md);
+        --select-height-lg: var(--zeno-control-height-xl);
         --select-padding-x: var(--zeno-spacing-3);
         --select-border-width: 1px;
         --select-border-radius: var(--zeno-radius-md);

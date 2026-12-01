@@ -70,20 +70,25 @@ export class ZenoProgressBar extends ZenoElement {
         overflow: hidden;
       }
 
-      /* Progress bar */
+      /*
+       * Progress bar. The fill is full width and scaled with scaleX, so a
+       * change never moves layout (rule: animate transform and opacity only).
+       * The track rounds the ends and clips the fill.
+       */
       .progress__bar {
+        width: 100%;
         height: 100%;
         background: var(--progress-color);
-        border-radius: var(--progress-border-radius);
-        /*
-         * Width, not scaleX: the bar is not something you press, it sits in an
-         * overflow-hidden track (so only the track repaints), and scaleX would
-         * squash the stripes and the rounded end.
-         */
-        transition: width var(--zeno-motion-duration-lg)
+        transform: scaleX(var(--progress, 0));
+        transform-origin: left;
+        transition: transform var(--zeno-motion-duration-lg)
           var(--zeno-motion-easing-out);
         position: relative;
         overflow: hidden;
+      }
+
+      :host(:dir(rtl)) .progress__bar {
+        transform-origin: right;
       }
 
       /* Variant colors */
@@ -109,8 +114,13 @@ export class ZenoProgressBar extends ZenoElement {
 
       /* Striped pattern */
       .progress--striped .progress__bar {
+        /*
+         * The bar is scaled, so the stripe tile is widened by 1 / scale to
+         * come out square on screen. A corner direction ("to top right")
+         * keeps the stripes at 45 degrees in a tile of any shape.
+         */
         background-image: linear-gradient(
-          45deg,
+          to top right,
           var(--progress-stripe) 25%,
           transparent 25%,
           transparent 50%,
@@ -119,7 +129,10 @@ export class ZenoProgressBar extends ZenoElement {
           transparent 75%,
           transparent
         );
-        background-size: var(--progress-stripe-size) var(--progress-stripe-size);
+        background-size: calc(
+            var(--progress-stripe-size) / max(var(--progress, 1), 0.01)
+          )
+          var(--progress-stripe-size);
       }
 
       /* Animated stripes */
@@ -128,7 +141,10 @@ export class ZenoProgressBar extends ZenoElement {
           background-position: 0 0;
         }
         to {
-          background-position: var(--progress-stripe-size) 0;
+          background-position: calc(
+              var(--progress-stripe-size) / max(var(--progress, 1), 0.01)
+            )
+            0;
         }
       }
 
@@ -149,7 +165,10 @@ export class ZenoProgressBar extends ZenoElement {
       }
 
       .progress--indeterminate .progress__bar {
-        width: 30% !important;
+        --progress: 1;
+
+        width: 30%;
+        border-radius: var(--progress-border-radius);
         animation: progress-indeterminate 1.5s var(--zeno-motion-easing-in-out)
           infinite;
         animation-play-state: var(--zeno-motion-loop);
@@ -310,9 +329,9 @@ export class ZenoProgressBar extends ZenoElement {
    * Render regular progress bar
    */
   private renderBar() {
-    const barStyles = {
-      width: this.indeterminate ? '30%' : `${this.percentage}%`,
-    };
+    const barStyles = this.indeterminate
+      ? {}
+      : { '--progress': String(this.percentage / 100) };
 
     return html`
       <div

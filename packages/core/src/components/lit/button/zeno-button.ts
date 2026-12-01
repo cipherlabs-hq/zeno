@@ -31,7 +31,7 @@ export class ZenoButton extends ZenoElement {
     ZenoElement.baseStyles,
     css`
       :host {
-        --button-height: var(--zeno-spacing-10);
+        --button-height: var(--zeno-control-height-md);
         --button-padding-x: var(--zeno-spacing-4);
         --button-font-size: var(--zeno-font-size-md);
         --button-border-radius: var(--zeno-radius-md);
@@ -42,25 +42,25 @@ export class ZenoButton extends ZenoElement {
 
       /* Size variants */
       :host([size='xs']) {
-        --button-height: var(--zeno-spacing-7);
+        --button-height: var(--zeno-control-height-xs);
         --button-padding-x: var(--zeno-spacing-2);
         --button-font-size: var(--zeno-font-size-xs);
       }
 
       :host([size='sm']) {
-        --button-height: var(--zeno-spacing-8);
+        --button-height: var(--zeno-control-height-sm);
         --button-padding-x: var(--zeno-spacing-3);
         --button-font-size: var(--zeno-font-size-sm);
       }
 
       :host([size='lg']) {
-        --button-height: var(--zeno-spacing-11);
+        --button-height: var(--zeno-control-height-lg);
         --button-padding-x: var(--zeno-spacing-5);
         --button-font-size: var(--zeno-font-size-lg);
       }
 
       :host([size='xl']) {
-        --button-height: var(--zeno-spacing-12);
+        --button-height: var(--zeno-control-height-xl);
         --button-padding-x: var(--zeno-spacing-6);
         --button-font-size: var(--zeno-font-size-xl);
       }

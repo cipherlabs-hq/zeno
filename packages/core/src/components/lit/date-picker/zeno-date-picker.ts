@@ -42,9 +42,9 @@ export class ZenoDatePicker extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --picker-input-height-sm: 32px;
-        --picker-input-height-md: 40px;
-        --picker-input-height-lg: 48px;
+        --picker-input-height-sm: var(--zeno-control-height-sm);
+        --picker-input-height-md: var(--zeno-control-height-md);
+        --picker-input-height-lg: var(--zeno-control-height-xl);
         --picker-input-padding: var(--zeno-spacing-3);
         --picker-border-radius: var(--zeno-radius-md);
         --picker-background: var(--zeno-color-background-surface);

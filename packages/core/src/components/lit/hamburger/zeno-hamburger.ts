@@ -248,42 +248,6 @@ export class ZenoHamburger extends ZenoElement {
           rotate(-765deg);
       }
 
-      /* Elastic variant animations */
-      .hamburger--elastic .hamburger__bar--top {
-        transition: transform var(--zeno-motion-duration-lg)
-          var(--zeno-motion-easing-celebrate);
-      }
-
-      .hamburger--elastic .hamburger__bar--middle {
-        transition: opacity var(--zeno-motion-duration-lg)
-          var(--zeno-motion-easing-out);
-      }
-
-      .hamburger--elastic .hamburger__bar--bottom {
-        transition: transform var(--zeno-motion-duration-lg)
-          var(--zeno-motion-easing-celebrate);
-      }
-
-      .hamburger--elastic.hamburger--active .hamburger__bar--top {
-        transform: translateY(
-            calc(var(--hamburger-bar-height) + var(--hamburger-bar-spacing))
-          )
-          rotate(135deg);
-      }
-
-      .hamburger--elastic.hamburger--active .hamburger__bar--middle {
-        opacity: 0;
-      }
-
-      .hamburger--elastic.hamburger--active .hamburger__bar--bottom {
-        transform: translateY(
-            calc(
-              -1 * (var(--hamburger-bar-height) + var(--hamburger-bar-spacing))
-            )
-          )
-          rotate(-135deg);
-      }
-
       /* High contrast mode */
       @media (prefers-contrast: more) {
         .hamburger:hover {

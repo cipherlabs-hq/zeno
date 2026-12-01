@@ -256,11 +256,19 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
         margin-top: var(--zeno-spacing-1);
       }
 
+      /* The fill grows with scaleX, never width (layout stays still). */
       .file-item__progress-bar {
+        width: 100%;
         height: 100%;
         background: var(--zeno-color-accent-solid);
-        transition: width var(--zeno-motion-duration-md)
+        transform: scaleX(var(--progress, 0));
+        transform-origin: left;
+        transition: transform var(--zeno-motion-duration-md)
           var(--zeno-motion-easing-out);
+      }
+
+      :host(:dir(rtl)) .file-item__progress-bar {
+        transform-origin: right;
       }
 
       /* Remove button */
@@ -737,7 +745,7 @@ export class ZenoFileUpload extends FormFieldMixin(ZenoElement) {
                     <div
                       class="file-item__progress-bar"
                       part="file-progress-bar"
-                      style="width: ${file.progress}%"
+                      style="--progress: ${Math.min(100, Math.max(0, file.progress ?? 0)) / 100}"
                     ></div>
                   </div>
                 `

@@ -141,3 +141,93 @@ describe('reduced motion', () => {
     await finished(dialog);
   });
 });
+
+describe('control heights', () => {
+  const height = (element: Element) =>
+    Math.round(element.getBoundingClientRect().height);
+
+  it('keep their sizes: button 28/32/40/44/48, fields 32/40/48', async () => {
+    const main = await mount(`
+      <zeno-button size="xs">A</zeno-button>
+      <zeno-button size="sm">A</zeno-button>
+      <zeno-button>A</zeno-button>
+      <zeno-button size="lg">A</zeno-button>
+      <zeno-button size="xl">A</zeno-button>
+      <zeno-input label="S" size="sm"></zeno-input>
+      <zeno-input label="M"></zeno-input>
+      <zeno-input label="L" size="lg"></zeno-input>
+      <zeno-select label="Pick"></zeno-select>`);
+    const buttons = [...main.querySelectorAll('zeno-button')].map(button =>
+      height(part(button, '.button'))
+    );
+    expect(buttons).toEqual([28, 32, 40, 44, 48]);
+    const inputs = [...main.querySelectorAll('zeno-input')].map(input =>
+      height(part(input, '.input'))
+    );
+    expect(inputs).toEqual([32, 40, 48]);
+    expect(
+      height(part(main.querySelector('zeno-select')!, '.select__trigger'))
+    ).toBe(40);
+  });
+
+  it('follow --zeno-control-height-*, so density is set in one place', async () => {
+    const main = await mount(`
+      <div style="--zeno-control-height-md: 32px; --zeno-control-height-sm: 28px">
+        <zeno-button>A</zeno-button>
+        <zeno-button size="sm">A</zeno-button>
+        <zeno-input label="M"></zeno-input>
+        <zeno-select label="Pick"></zeno-select>
+      </div>`);
+    const [md, sm] = [...main.querySelectorAll('zeno-button')].map(button =>
+      height(part(button, '.button'))
+    );
+    expect([md, sm]).toEqual([32, 28]);
+    expect(height(part(main.querySelector('zeno-input')!, '.input'))).toBe(32);
+    expect(
+      height(part(main.querySelector('zeno-select')!, '.select__trigger'))
+    ).toBe(32);
+  });
+});
+
+describe('progress fills', () => {
+  it('grow with scaleX from the start edge, never with width', async () => {
+    const main = await mount(
+      `<zeno-progress-bar value="25" label="Upload" style="width: 400px"></zeno-progress-bar>`
+    );
+    const progress = main.querySelector('zeno-progress-bar')!;
+    const bar = part(progress, '.progress__bar');
+    await finished(bar);
+    const style = getComputedStyle(bar);
+    expect(scaleOf(style.transform)).toBeCloseTo(0.25, 2);
+    expect(style.transformOrigin.startsWith('0px')).toBe(true);
+    expect(style.transitionProperty).not.toMatch(/width/);
+    // The bar keeps its full layout width; only the drawing is scaled.
+    expect(bar.offsetWidth).toBe(
+      part(progress, '.progress__track').offsetWidth
+    );
+
+    (progress as HTMLElement & { value: number }).value = 60;
+    await settle(main);
+    await finished(bar);
+    expect(scaleOf(getComputedStyle(bar).transform)).toBeCloseTo(0.6, 2);
+  });
+
+  it('starts from the right in a right-to-left page', async () => {
+    const main = await mount(
+      `<div dir="rtl"><zeno-progress-bar value="40" label="Upload"></zeno-progress-bar></div>`
+    );
+    const bar = part(
+      main.querySelector('zeno-progress-bar')!,
+      '.progress__bar'
+    );
+    const origin = getComputedStyle(bar).transformOrigin.split(' ')[0];
+    expect(parseFloat(origin)).toBe(bar.offsetWidth);
+  });
+
+  it('is accessible while striped', async () => {
+    const main = await mount(
+      `<zeno-progress-bar value="40" label="Sending" striped animated></zeno-progress-bar>`
+    );
+    await expectAccessible(main);
+  });
+});

@@ -41,7 +41,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
         --textarea-border-color: var(--zeno-color-border-control);
         --textarea-text-color: var(--zeno-color-text-primary);
         --textarea-placeholder-color: var(--zeno-color-text-tertiary);
-        --textarea-min-height: 80px;
+        --textarea-min-height: calc(2 * var(--zeno-control-height-md));
 
         display: block;
       }
@@ -79,7 +79,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       .textarea--sm {
         font-size: var(--zeno-font-size-sm);
         padding: var(--zeno-spacing-2);
-        --textarea-min-height: 60px;
+        --textarea-min-height: calc(1.5 * var(--zeno-control-height-md));
       }
 
       .textarea--md {
@@ -89,7 +89,7 @@ export class ZenoTextarea extends FormFieldMixin(ZenoElement) {
       .textarea--lg {
         font-size: var(--zeno-font-size-lg);
         padding: var(--zeno-spacing-4);
-        --textarea-min-height: 100px;
+        --textarea-min-height: calc(2.5 * var(--zeno-control-height-md));
       }
 
       /* Variant styles */

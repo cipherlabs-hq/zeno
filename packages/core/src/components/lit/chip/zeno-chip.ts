@@ -22,7 +22,7 @@ export class ZenoChip extends ZenoElement {
     ZenoElement.baseStyles,
     css`
       :host {
-        --chip-height: var(--zeno-spacing-8);
+        --chip-height: var(--zeno-control-height-sm);
         --chip-padding: var(--zeno-spacing-2) var(--zeno-spacing-3);
         --chip-font-size: var(--zeno-font-size-sm);
         --chip-border-radius: var(--zeno-radius-full);
@@ -34,21 +34,25 @@ export class ZenoChip extends ZenoElement {
 
       /* Size variants */
       :host([size='xs']) {
-        --chip-height: var(--zeno-spacing-6);
+        --chip-height: calc(
+          var(--zeno-control-height-xs) - var(--zeno-spacing-1)
+        );
         --chip-padding: var(--zeno-spacing-1) var(--zeno-spacing-2);
         --chip-font-size: var(--zeno-font-size-xs);
         --chip-gap: var(--zeno-spacing-1);
       }
 
       :host([size='sm']) {
-        --chip-height: var(--zeno-spacing-7);
+        --chip-height: var(--zeno-control-height-xs);
         --chip-padding: var(--zeno-spacing-1-5) var(--zeno-spacing-2-5);
         --chip-font-size: var(--zeno-font-size-sm);
         --chip-gap: var(--zeno-spacing-1);
       }
 
       :host([size='lg']) {
-        --chip-height: var(--zeno-spacing-9);
+        --chip-height: calc(
+          var(--zeno-control-height-sm) + var(--zeno-spacing-1)
+        );
         --chip-padding: var(--zeno-spacing-2-5) var(--zeno-spacing-3-5);
         --chip-font-size: var(--zeno-font-size-md);
         --chip-gap: var(--zeno-spacing-2);

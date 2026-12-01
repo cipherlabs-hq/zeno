@@ -37,9 +37,10 @@ export class ZenoInput extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --input-height-sm: 32px;
-        --input-height-md: 40px;
-        --input-height-lg: 48px;
+        --input-height-sm: var(--zeno-control-height-sm);
+        --input-height-md: var(--zeno-control-height-md);
+        /* Large fields are 48px, a step above the large button. */
+        --input-height-lg: var(--zeno-control-height-xl);
         --input-padding-x: var(--zeno-spacing-3);
         --input-border-width: 1px;
         --input-border-radius: var(--zeno-radius-md);

@@ -31,9 +31,9 @@ export class ZenoPagination extends ZenoElement {
     ZenoElement.baseStyles,
     css`
       :host {
-        --pagination-item-size-sm: 32px;
-        --pagination-item-size-md: 40px;
-        --pagination-item-size-lg: 48px;
+        --pagination-item-size-sm: var(--zeno-control-height-sm);
+        --pagination-item-size-md: var(--zeno-control-height-md);
+        --pagination-item-size-lg: var(--zeno-control-height-xl);
         --pagination-item-gap: var(--zeno-spacing-1);
         --pagination-font-size-sm: var(--zeno-font-size-sm);
         --pagination-font-size-md: var(--zeno-font-size-md);
