@@ -220,7 +220,7 @@ export function MotionTokens({
   const rows = inGroup(group);
   const transition = (token: Token): string =>
     group === 'motion.duration'
-      ? `transform ${use(token)} var(--zeno-motion-easing-standard)`
+      ? `transform ${use(token)} var(--zeno-motion-easing-out)`
       : `transform var(--zeno-motion-duration-2xl) ${use(token)}`;
 
   return (
