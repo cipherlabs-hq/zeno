@@ -8,6 +8,8 @@
  * in every current browser.
  */
 
+import { css, unsafeCSS, type CSSResult } from 'lit';
+
 export interface AnchoredPopoverOptions {
   anchor: () => HTMLElement | null | undefined;
   popover: () => HTMLElement | null | undefined;
@@ -20,6 +22,58 @@ export interface AnchoredPopoverOptions {
 }
 
 const GAP = 4;
+
+/**
+ * Open and close motion for an anchored popover, shared by the elements that
+ * use AnchoredPopover. `panel` is the popover's selector and `open` the
+ * selector it matches while it shows. It grows from the side that touches
+ * the anchor (position() sets data-side) over duration.md on the entrance
+ * curve, and leaves over duration.sm on the exit curve. Under reduced motion
+ * --zeno-motion-travel is 0, so it only fades.
+ */
+export function popoverMotionStyles(panel: string, open: string): CSSResult {
+  const p = unsafeCSS(panel);
+  const o = unsafeCSS(open);
+  return css`
+    ${p} {
+      --_popover-from: translateY(calc(-4px * var(--zeno-motion-travel)))
+        scale(calc(1 - 0.04 * var(--zeno-motion-travel)));
+      transform-origin: top center;
+      opacity: 0;
+      transform: var(--_popover-from);
+      transition:
+        opacity var(--zeno-motion-duration-sm) var(--zeno-motion-easing-in),
+        transform var(--zeno-motion-duration-sm) var(--zeno-motion-easing-in),
+        overlay var(--zeno-motion-duration-sm) allow-discrete,
+        display var(--zeno-motion-duration-sm) allow-discrete;
+    }
+
+    ${p}[data-side='top'] {
+      --_popover-from: translateY(calc(4px * var(--zeno-motion-travel)))
+        scale(calc(1 - 0.04 * var(--zeno-motion-travel)));
+      transform-origin: bottom center;
+    }
+
+    ${o} {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-out-strong),
+        transform var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-out-strong),
+        overlay var(--zeno-motion-duration-md) allow-discrete,
+        display var(--zeno-motion-duration-md) allow-discrete;
+    }
+
+    @starting-style {
+      ${o} {
+        opacity: 0;
+        transform: var(--_popover-from);
+      }
+    }
+  `;
+}
 
 /**
  * True when the element is an open popover. A browser without the popover
@@ -87,6 +141,8 @@ export class AnchoredPopover {
     style.left = `${Math.max(0, Math.min(rect.left, window.innerWidth - popover.offsetWidth))}px`;
     style.top = openUp ? 'auto' : `${rect.bottom + GAP}px`;
     style.bottom = openUp ? `${window.innerHeight - rect.top + GAP}px` : 'auto';
+    // The side of the anchor it opens on, so it can grow from that edge.
+    popover.dataset.side = openUp ? 'top' : 'bottom';
     if (this.options.matchWidth) {
       style.width = `${rect.width}px`;
       style.left = `${rect.left}px`;

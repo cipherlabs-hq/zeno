@@ -98,7 +98,13 @@ const changesetWaiting = (await readdir(join(root, '.changeset'))).some(
 );
 
 function checkManifest(source, packed, dir, problems) {
-  if (source.license !== 'MIT') problems.push('license is not MIT');
+  // Zeno's own code is MIT. @usezeno/fonts also ships font files under the
+  // SIL Open Font License, and says so: "(MIT AND OFL-1.1)".
+  const LICENSES = { '@usezeno/fonts': '(MIT AND OFL-1.1)' };
+  const expected = LICENSES[source.name] ?? 'MIT';
+  if (source.license !== expected) {
+    problems.push(`license is not ${expected}`);
+  }
   if (!source.description) problems.push('no description');
   if (!source.homepage) problems.push('no homepage');
   if (source.repository?.url !== REPOSITORY) {

@@ -31,15 +31,14 @@ export class ZenoPagination extends ZenoElement {
     ZenoElement.baseStyles,
     css`
       :host {
-        --pagination-item-size-sm: 32px;
-        --pagination-item-size-md: 40px;
-        --pagination-item-size-lg: 48px;
+        --pagination-item-size-sm: var(--zeno-control-height-sm);
+        --pagination-item-size-md: var(--zeno-control-height-md);
+        --pagination-item-size-lg: var(--zeno-control-height-xl);
         --pagination-item-gap: var(--zeno-spacing-1);
         --pagination-font-size-sm: var(--zeno-font-size-sm);
         --pagination-font-size-md: var(--zeno-font-size-md);
         --pagination-font-size-lg: var(--zeno-font-size-lg);
-        --pagination-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --pagination-transition: var(--_motion-control);
 
         display: block;
       }
@@ -108,11 +107,16 @@ export class ZenoPagination extends ZenoElement {
       .pagination__button:hover:not(:disabled) {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-accent-text);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .pagination__button:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .pagination__button:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Active state */
@@ -191,9 +195,9 @@ export class ZenoPagination extends ZenoElement {
       }
 
       .pagination__jumper-input:focus {
-        outline: none;
         border-color: var(--zeno-color-accent-solid);
-        box-shadow: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* High contrast mode */
@@ -210,14 +214,6 @@ export class ZenoPagination extends ZenoElement {
           border-color: ButtonText;
           outline: 2px solid ButtonText;
           outline-offset: -4px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .pagination__button,
-        .pagination__jumper-input {
-          transition: none;
         }
       }
 

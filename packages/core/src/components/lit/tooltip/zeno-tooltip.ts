@@ -7,6 +7,17 @@ import type { TooltipPlacement } from '../types.js';
 const GAP = 8;
 const EDGE = 4;
 const LEAVE_DELAY = 100;
+/**
+ * After a tooltip closes, the next one within this time opens at once and
+ * without its entrance, so moving along a toolbar reads as one tooltip.
+ */
+const SKIP_DELAY_WINDOW = 300;
+
+/** The tooltips on the page share one delay, like a toolbar's. */
+const group = {
+  open: undefined as ZenoTooltip | undefined,
+  closedAt: -Infinity,
+};
 
 type Side = 'top' | 'bottom' | 'left' | 'right';
 
@@ -64,6 +75,50 @@ export class ZenoTooltip extends ZenoElement {
         font-size: var(--zeno-font-size-sm);
         line-height: var(--zeno-font-line-height-normal);
         overflow-wrap: break-word;
+
+        /* Out: quick. Grows from the side that faces the element. */
+        opacity: 0;
+        transform: scale(calc(1 - 0.04 * var(--zeno-motion-travel)));
+        transition:
+          opacity var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          transform var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          overlay var(--zeno-motion-duration-xs) allow-discrete,
+          display var(--zeno-motion-duration-xs) allow-discrete;
+      }
+
+      .tooltip[data-side='top'] {
+        transform-origin: bottom center;
+      }
+
+      .tooltip[data-side='bottom'] {
+        transform-origin: top center;
+      }
+
+      .tooltip[data-side='left'] {
+        transform-origin: center right;
+      }
+
+      .tooltip[data-side='right'] {
+        transform-origin: center left;
+      }
+
+      .tooltip:popover-open {
+        opacity: 1;
+        transform: none;
+        transition-duration: var(--zeno-motion-duration-sm);
+      }
+
+      @starting-style {
+        .tooltip:popover-open {
+          opacity: 0;
+          transform: scale(calc(1 - 0.04 * var(--zeno-motion-travel)));
+        }
+      }
+
+      /* Moving from one tooltip to the next: no entrance, no exit. */
+      .tooltip[data-instant],
+      .tooltip[data-instant]:popover-open {
+        transition-duration: var(--zeno-motion-duration-instant);
       }
 
       @media (forced-colors: active) {
@@ -80,8 +135,12 @@ export class ZenoTooltip extends ZenoElement {
   /** The preferred side. The tooltip moves to the other side when it would not fit. */
   @property({ reflect: true }) placement: TooltipPlacement = 'top';
 
-  /** How long the pointer rests on the element before the tooltip shows, in ms. */
-  @property({ type: Number }) delay = 200;
+  /**
+   * How long the pointer rests on the element before the tooltip shows, in
+   * ms. Within 300ms of another tooltip closing, or while one is open, the
+   * next shows at once.
+   */
+  @property({ type: Number }) delay = 400;
 
   /** Turns the tooltip off. The wrapped element is not affected. */
   @property({ type: Boolean }) disabled = false;
@@ -109,7 +168,14 @@ export class ZenoTooltip extends ZenoElement {
   show(delay = this.delay): void {
     window.clearTimeout(this.timer);
     if (this.disabled || !this.content || this.isOpen) return;
-    this.timer = window.setTimeout(() => this.reveal(), delay);
+    const warm =
+      (group.open !== undefined && group.open !== this) ||
+      performance.now() - group.closedAt < SKIP_DELAY_WINDOW;
+    if (warm) {
+      this.reveal(true);
+      return;
+    }
+    this.timer = window.setTimeout(() => this.reveal(false), delay);
   }
 
   /** Hides the tooltip, after a moment by default so the pointer can reach it. */
@@ -166,9 +232,12 @@ export class ZenoTooltip extends ZenoElement {
     }
   };
 
-  private reveal(): void {
+  private reveal(instant: boolean): void {
     if (this.isOpen || !this.isConnected || !this.bubble) return;
+    if (group.open && group.open !== this) group.open.conceal(true);
+    group.open = this;
     this.isOpen = true;
+    this.bubble.toggleAttribute('data-instant', instant);
     this.bubble.showPopover?.();
     this.position();
     document.addEventListener('keydown', this.handleKeyDown, true);
@@ -176,9 +245,14 @@ export class ZenoTooltip extends ZenoElement {
     this.emitEvent('show');
   }
 
-  private conceal(): void {
+  private conceal(instant = false): void {
     if (!this.isOpen) return;
     this.isOpen = false;
+    if (group.open === this) {
+      group.open = undefined;
+      group.closedAt = performance.now();
+    }
+    this.bubble?.toggleAttribute('data-instant', instant);
     if (isPopoverOpen(this.bubble)) this.bubble.hidePopover();
     document.removeEventListener('keydown', this.handleKeyDown, true);
     window.removeEventListener('scroll', this.handleScroll, true);
@@ -199,7 +273,11 @@ export class ZenoTooltip extends ZenoElement {
 
   private position(): void {
     const anchor = this.anchor.getBoundingClientRect();
-    const bubble = this.bubble.getBoundingClientRect();
+    // Layout size, not the box on screen, which is scaled while it enters.
+    const bubble = {
+      width: this.bubble.offsetWidth,
+      height: this.bubble.offsetHeight,
+    };
     const [preferred, align = 'center'] = this.placement.split('-') as [
       Side,
       string?,

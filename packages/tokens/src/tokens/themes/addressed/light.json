@@ -1,0 +1,294 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "page": {
+        "$value": "{palette.warm.0}"
+      },
+      "surface": {
+        "$value": "{palette.warm.0}"
+      },
+      "paper": {
+        "$value": "{palette.warm.paper}"
+      },
+      "subtle": {
+        "$value": "{palette.warm.150}"
+      },
+      "muted": {
+        "$value": "{palette.warm.200}"
+      },
+      "hover": {
+        "$value": "rgba(43, 35, 38, 0.05)"
+      },
+      "active": {
+        "$value": "rgba(43, 35, 38, 0.09)"
+      },
+      "selected": {
+        "$value": "{palette.rose.50}"
+      },
+      "disabled": {
+        "$value": "{palette.warm.100}"
+      },
+      "inverse": {
+        "$value": "{palette.warm.ink}"
+      },
+      "scrim": {
+        "$value": "rgba(43, 35, 38, 0.45)"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{palette.warm.ink}"
+      },
+      "secondary": {
+        "$value": "{palette.warm.600}"
+      },
+      "tertiary": {
+        "$value": "{palette.warm.600}"
+      },
+      "placeholder": {
+        "$value": "{palette.warm.600}"
+      },
+      "disabled": {
+        "$value": "{palette.warm.400}"
+      },
+      "inverse": {
+        "$value": "{palette.warm.50}"
+      },
+      "invalid": {
+        "$value": "{palette.brick.700}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{palette.warm.200}"
+      },
+      "default": {
+        "$value": "{palette.warm.250}"
+      },
+      "strong": {
+        "$value": "{palette.warm.300}"
+      },
+      "control": {
+        "$value": "{palette.warm.500}"
+      },
+      "controlHover": {
+        "$value": "{palette.warm.600}"
+      },
+      "disabled": {
+        "$value": "{palette.warm.250}"
+      },
+      "invalid": {
+        "$value": "{palette.brick.600}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{palette.rose.600}"
+      }
+    },
+    "link": {
+      "default": {
+        "$value": "{palette.rose.700}"
+      },
+      "hover": {
+        "$value": "{palette.rose.800}"
+      },
+      "active": {
+        "$value": "{palette.rose.900}"
+      },
+      "visited": {
+        "$value": "{palette.rose.800}"
+      }
+    },
+    "selection": {
+      "background": {
+        "$value": "{palette.rose.100}"
+      },
+      "text": {
+        "$value": "{palette.warm.ink}"
+      }
+    },
+    "accent": {
+      "solid": {
+        "$value": "{palette.rose.600}"
+      },
+      "solidHover": {
+        "$value": "{palette.rose.700}"
+      },
+      "solidActive": {
+        "$value": "{palette.rose.800}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.0}"
+      },
+      "subtle": {
+        "$value": "{palette.rose.50}"
+      },
+      "subtleHover": {
+        "$value": "{palette.rose.100}"
+      },
+      "border": {
+        "$value": "{palette.rose.500}"
+      },
+      "text": {
+        "$value": "{palette.rose.700}"
+      }
+    },
+    "neutral": {
+      "solid": {
+        "$value": "{palette.warm.ink}"
+      },
+      "solidHover": {
+        "$value": "{palette.warm.700}"
+      },
+      "solidActive": {
+        "$value": "{palette.warm.950}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.0}"
+      },
+      "subtle": {
+        "$value": "{palette.warm.100}"
+      },
+      "subtleHover": {
+        "$value": "{palette.warm.200}"
+      },
+      "border": {
+        "$value": "{palette.warm.500}"
+      },
+      "text": {
+        "$value": "{palette.warm.600}"
+      }
+    },
+    "success": {
+      "solid": {
+        "$value": "{palette.sage.600}"
+      },
+      "solidHover": {
+        "$value": "{palette.sage.700}"
+      },
+      "solidActive": {
+        "$value": "{palette.sage.800}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.0}"
+      },
+      "subtle": {
+        "$value": "{palette.sage.50}"
+      },
+      "subtleHover": {
+        "$value": "{palette.sage.100}"
+      },
+      "border": {
+        "$value": "{palette.sage.500}"
+      },
+      "text": {
+        "$value": "{palette.sage.700}"
+      }
+    },
+    "warning": {
+      "solid": {
+        "$value": "{palette.ochre.600}"
+      },
+      "solidHover": {
+        "$value": "{palette.ochre.700}"
+      },
+      "solidActive": {
+        "$value": "{palette.ochre.800}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.0}"
+      },
+      "subtle": {
+        "$value": "{palette.ochre.50}"
+      },
+      "subtleHover": {
+        "$value": "{palette.ochre.100}"
+      },
+      "border": {
+        "$value": "{palette.ochre.500}"
+      },
+      "text": {
+        "$value": "{palette.ochre.700}"
+      }
+    },
+    "danger": {
+      "solid": {
+        "$value": "{palette.brick.600}"
+      },
+      "solidHover": {
+        "$value": "{palette.brick.700}"
+      },
+      "solidActive": {
+        "$value": "{palette.brick.800}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.0}"
+      },
+      "subtle": {
+        "$value": "{palette.brick.50}"
+      },
+      "subtleHover": {
+        "$value": "{palette.brick.100}"
+      },
+      "border": {
+        "$value": "{palette.brick.500}"
+      },
+      "text": {
+        "$value": "{palette.brick.700}"
+      }
+    },
+    "info": {
+      "solid": {
+        "$value": "{palette.slate.600}"
+      },
+      "solidHover": {
+        "$value": "{palette.slate.700}"
+      },
+      "solidActive": {
+        "$value": "{palette.slate.800}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.0}"
+      },
+      "subtle": {
+        "$value": "{palette.slate.50}"
+      },
+      "subtleHover": {
+        "$value": "{palette.slate.100}"
+      },
+      "border": {
+        "$value": "{palette.slate.500}"
+      },
+      "text": {
+        "$value": "{palette.slate.700}"
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Rules over shadows. What does float is lifted by two layers tinted with the ink, never one grey blur.",
+    "xs": {
+      "$value": "0 1px 1px 0 rgba(43, 35, 38, 0.05)"
+    },
+    "sm": {
+      "$value": "0 1px 2px 0 rgba(43, 35, 38, 0.06), 0 1px 1px 0 rgba(43, 35, 38, 0.04)"
+    },
+    "md": {
+      "$value": "0 1px 2px 0 rgba(43, 35, 38, 0.06), 0 4px 12px -4px rgba(43, 35, 38, 0.1)"
+    },
+    "lg": {
+      "$value": "0 1px 2px 0 rgba(43, 35, 38, 0.06), 0 8px 24px -12px rgba(43, 35, 38, 0.18)"
+    },
+    "xl": {
+      "$value": "0 1px 3px 0 rgba(43, 35, 38, 0.08), 0 16px 32px -12px rgba(43, 35, 38, 0.22)"
+    },
+    "2xl": {
+      "$value": "0 2px 4px 0 rgba(43, 35, 38, 0.08), 0 28px 56px -16px rgba(43, 35, 38, 0.28)"
+    },
+    "inset": {
+      "$value": "inset 0 1px 2px 0 rgba(43, 35, 38, 0.06)"
+    }
+  }
+}

@@ -37,6 +37,18 @@ export default {
       script: `document.querySelectorAll('zeno-skeleton')[2].animated = false;`,
     },
     {
+      title: 'Content arrives',
+      description:
+        'Wrap the real content in the skeleton and set `loaded` when it is ready. The content fades in where the placeholder was, so nothing below it moves.',
+      html: `<zeno-skeleton variant="title" style="width: 16rem">
+  <strong>Maya &amp; Jordan · 12 June 2027</strong>
+</zeno-skeleton>
+<zeno-button variant="outline" style="margin-top: 1rem">Load</zeno-button>`,
+      script: `document.querySelector('zeno-button').addEventListener('click', () => {
+  document.querySelector('zeno-skeleton').loaded = true;
+});`,
+    },
+    {
       title: 'Placeholder for a list row',
       html: `<div style="display: flex; gap: 1rem; align-items: center">
   <zeno-skeleton variant="avatar"></zeno-skeleton>
@@ -53,7 +65,7 @@ export default {
   accessibility: [
     'The placeholder is a `<div>` with `role="presentation"` and `aria-hidden="true"`. Assistive technology does not see it, so the element does not announce that content is loading.',
     'The element cannot take focus and has no keyboard behaviour.',
-    'With `prefers-reduced-motion: reduce` the wave and pulse animations are turned off.',
+    'Under reduced motion (the system setting, or `data-motion="reduce"` on an ancestor) the shimmer and pulse stop and the band is hidden.',
     'With `prefers-contrast: more` the placeholder gets a border in system colours.',
   ],
 

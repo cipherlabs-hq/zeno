@@ -67,8 +67,7 @@ export class ZenoTag extends ZenoElement {
         white-space: nowrap;
         text-decoration: none;
         cursor: default;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         position: relative;
         overflow: hidden;
         border: 1px solid transparent;
@@ -80,13 +79,11 @@ export class ZenoTag extends ZenoElement {
       }
 
       a.tag:hover {
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-xs);
+        transition-duration: var(--_motion-hover-in);
       }
 
       a.tag:active {
-        transform: translateY(0);
-        box-shadow: none;
+        transform: var(--_motion-press);
       }
 
       /* Color variants */
@@ -223,8 +220,7 @@ export class ZenoTag extends ZenoElement {
         color: currentColor;
         cursor: pointer;
         border-radius: var(--zeno-radius-xs);
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         flex-shrink: 0;
         opacity: 0.7;
       }
@@ -232,15 +228,21 @@ export class ZenoTag extends ZenoElement {
       .tag__close:hover {
         opacity: 1;
         background-color: color-mix(in srgb, currentColor 12%, transparent);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .tag__close:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .tag__close:focus-visible {
-        outline: 2px solid currentColor;
+        outline: var(--zeno-focus-ring-width) solid currentColor;
         outline-offset: -2px;
       }
 
       .tag--solid .tag__close:hover {
         background-color: color-mix(in srgb, currentColor 12%, transparent);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Dot indicator */
@@ -273,18 +275,6 @@ export class ZenoTag extends ZenoElement {
         .tag:not(.tag--solid) {
           background-color: ButtonFace;
           color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .tag,
-        a.tag {
-          transition: none;
-        }
-
-        a.tag:hover {
-          transform: none;
         }
       }
     `,

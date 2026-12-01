@@ -42,8 +42,7 @@ export class ZenoAvatar extends ZenoElement {
         --avatar-color: var(--zeno-color-text-secondary);
         --avatar-border-width: 2px;
         --avatar-border-color: var(--zeno-color-background-surface);
-        --avatar-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        --avatar-transition: var(--_motion-control);
 
         display: inline-block;
       }
@@ -153,11 +152,11 @@ export class ZenoAvatar extends ZenoElement {
 
       .avatar--clickable:hover {
         opacity: 0.8;
-        transform: scale(1.05);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .avatar--clickable:active {
-        transform: scale(0.95);
+        transform: var(--_motion-press);
       }
 
       /* Image */
@@ -242,7 +241,8 @@ export class ZenoAvatar extends ZenoElement {
 
       /* Loading state */
       .avatar--loading {
-        animation: pulse 2s ease-in-out infinite;
+        animation: pulse 2s var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       @keyframes pulse {
@@ -267,21 +267,6 @@ export class ZenoAvatar extends ZenoElement {
         .avatar__badge {
           border-color: ButtonFace;
           border-width: 3px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .avatar {
-          transition: none;
-        }
-
-        .avatar--clickable:hover {
-          transform: none;
-        }
-
-        .avatar--loading {
-          animation: none;
         }
       }
 

@@ -42,7 +42,7 @@ export class ZenoDisclosure extends ZenoElement {
         cursor: pointer;
         list-style: none;
         transition: background-color var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
       }
 
       .disclosure__summary::-webkit-details-marker {
@@ -51,6 +51,7 @@ export class ZenoDisclosure extends ZenoElement {
 
       .disclosure__summary:hover {
         background: var(--zeno-color-background-hover);
+        transition-duration: var(--zeno-motion-duration-instant);
       }
 
       .disclosure__summary:focus-visible {
@@ -60,8 +61,8 @@ export class ZenoDisclosure extends ZenoElement {
       .disclosure__chevron {
         display: inline-flex;
         flex-shrink: 0;
-        transition: transform var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: transform var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-in-out);
       }
 
       details[open] .disclosure__chevron {

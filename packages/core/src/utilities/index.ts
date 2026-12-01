@@ -14,3 +14,4 @@ export * from '../lib/icon-utils.js';
 export * from '../lib/paper-utils.js';
 export * from '../lib/motion-presets.js';
 export * from '../lib/motion-config.js';
+export * from '../lib/motion.js';

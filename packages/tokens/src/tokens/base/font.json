@@ -2,7 +2,7 @@
   "font": {
     "family": {
       "$type": "fontFamily",
-      "$description": "IBM Plex is named first and is not bundled. Load it yourself or the system stack is used.",
+      "$description": "IBM Plex is named first. Import @usezeno/fonts/css to self-host it from your own bundle; without it the system stack is used.",
       "sans": {
         "$value": [
           "IBM Plex Sans",
@@ -25,6 +25,20 @@
           "Liberation Mono",
           "monospace"
         ]
+      },
+      "serif": {
+        "$value": [
+          "IBM Plex Serif",
+          "Georgia",
+          "Cambria",
+          "Times New Roman",
+          "serif"
+        ],
+        "$description": "The serif a brand reads in. @usezeno/fonts/ibm-plex-serif.css loads Plex Serif; a brand theme may name another."
+      },
+      "display": {
+        "$value": "{font.family.serif}",
+        "$description": "The display slot: large headings on editorial pages. data-register=\"app\" points it at the sans, data-register=\"editorial\" at the serif. Never used for body text, labels or tables."
       }
     },
     "size": {
@@ -109,7 +123,23 @@
       },
       "wider": {
         "$value": "0.05em"
+      },
+      "display": {
+        "$value": "-0.022em",
+        "$description": "Sans display sizes tighten as they grow. A serif display uses normal."
+      },
+      "body": {
+        "$value": "0",
+        "$description": "Reading and UI text. data-register=\"app\" tightens it slightly."
+      },
+      "caps": {
+        "$value": "0.08em",
+        "$description": "Uppercase eyebrows and labels."
       }
+    },
+    "numeric": {
+      "$value": "normal",
+      "$description": "font-variant-numeric for running text. data-register=\"app\" sets tabular-nums so numbers line up in tables, counts and prices."
     }
   }
 }

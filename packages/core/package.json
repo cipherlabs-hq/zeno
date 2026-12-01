@@ -58,7 +58,9 @@
   },
   "dependencies": {
     "@usezeno/tokens": "workspace:*",
-    "lit": "^3.3.3"
+    "lit": "^3.3.3",
+    "motion": "^14.14.0",
+    "number-flow": "^0.6.2"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "^0.11.0",

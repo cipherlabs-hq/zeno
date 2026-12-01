@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 const tags = [
   'accordion',
   'alert',
+  'animated-number',
   'avatar',
   'badge',
   'base-field',
@@ -13,6 +14,8 @@ const tags = [
   'checkbox',
   'chip',
   'code-snippet',
+  'combobox',
+  'command-menu',
   'container',
   'data-table',
   'date-picker',
@@ -37,6 +40,7 @@ const tags = [
   'radio',
   'radio-group',
   'select',
+  'sheet',
   'skeleton',
   'slider',
   'spinner',
@@ -48,6 +52,7 @@ const tags = [
   'textarea',
   'theme-toggle',
   'toast',
+  'toaster',
   'toggletip',
   'tooltip',
 ].map(name => `zeno-${name}`);
