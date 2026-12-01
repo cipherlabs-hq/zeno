@@ -98,6 +98,18 @@
       },
       "invalid": {
         "$value": "{palette.red.600}"
+      },
+      "hairline": {
+        "$value": "rgba(16, 18, 21, 0.08)",
+        "$description": "A 1px divider at low opacity: rows, lists and flat surfaces. Decorative, never the only boundary of a control."
+      },
+      "divider": {
+        "$value": "{color.border.subtle}",
+        "$description": "Lines between rows of a table or list. data-register=\"app\" makes them hairlines."
+      },
+      "surface": {
+        "$value": "rgba(0, 0, 0, 0)",
+        "$description": "The 1px outline of a card at its default elevation. None by default; data-register=\"app\" draws a hairline instead of a shadow."
       }
     },
     "focus": {
@@ -310,6 +322,10 @@
     },
     "inset": {
       "$value": "inset 0 1px 2px 0 rgba(16, 18, 21, 0.08)"
+    },
+    "surface": {
+      "$value": "{shadow.xs}",
+      "$description": "The shadow of a card at its default elevation. data-register=\"app\" sets it to none: flat surfaces with hairlines."
     }
   }
 }

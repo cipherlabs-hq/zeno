@@ -241,6 +241,11 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
         background: transparent;
         color: inherit;
         font: inherit;
+        /* A field: never under the register's floor (iOS zooms below 16px). */
+        font-size: max(
+          var(--select-font-size),
+          var(--zeno-font-size-field-min)
+        );
       }
 
       .select__clear {

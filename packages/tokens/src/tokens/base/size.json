@@ -81,6 +81,19 @@
       "prose": {
         "$value": "65ch"
       }
+    },
+    "row": {
+      "$type": "dimension",
+      "$description": "Row heights for app shells: navigation rows, table rows and table headers. Read them in app markup; data-register=\"app\" sets the dense values.",
+      "nav": {
+        "$value": "36px"
+      },
+      "table": {
+        "$value": "48px"
+      },
+      "tableHeader": {
+        "$value": "40px"
+      }
     }
   }
 }

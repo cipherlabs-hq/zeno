@@ -41,7 +41,7 @@ export class ZenoDataTable extends ZenoElement {
     css`
       :host {
         --table-background: var(--zeno-color-background-surface);
-        --table-border-color: var(--zeno-color-border-subtle);
+        --table-border-color: var(--zeno-color-border-divider);
         --table-header-background: var(--zeno-color-background-subtle);
         --table-header-color: var(--zeno-color-text-primary);
         --table-row-hover: var(--zeno-color-background-hover);

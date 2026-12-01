@@ -75,6 +75,30 @@
       },
       "6xl": {
         "$value": "3.75rem"
+      },
+      "body": {
+        "$value": "1rem",
+        "$description": "Role: running text. 16px by default, 13px in data-register=\"app\", 17px in \"editorial\"."
+      },
+      "detail": {
+        "$value": "0.75rem",
+        "$description": "Details: labels, timestamps, badges, table headers and helper text. 12px; data-register=\"app\" keeps it at 12px with a 16px line."
+      },
+      "heading": {
+        "$value": "1.25rem",
+        "$description": "Role: the one heading size of a view. 16px in data-register=\"app\"."
+      },
+      "lead": {
+        "$value": "1.25rem",
+        "$description": "Role: the lead paragraph under a page title. Editorial only; the app register points it at the body."
+      },
+      "display": {
+        "$value": "3rem",
+        "$description": "Role: the page title on editorial pages, in the display slot. The app register points it at the heading."
+      },
+      "fieldMin": {
+        "$value": "0px",
+        "$description": "The smallest font size a text field may use. 0px: no floor. data-register=\"app\" raises it to 16px on a coarse pointer, because iOS Safari zooms into a field under 16px."
       }
     },
     "weight": {
@@ -108,6 +132,10 @@
       },
       "relaxed": {
         "$value": 1.625
+      },
+      "detail": {
+        "$value": 1.3333,
+        "$description": "Line height for details: 16px at 12px."
       }
     },
     "letterSpacing": {
