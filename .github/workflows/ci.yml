@@ -5,8 +5,9 @@ on:
     branches:
       - main
   pull_request:
-  # The "Version packages" pull request is opened by GitHub Actions, and GitHub
-  # does not start workflows for those. Run this by hand on that branch.
+  # The release app opens "Version packages", so `pull_request` covers it. If
+  # the app is not set up, GITHUB_TOKEN opens it and GitHub starts no workflow
+  # for it: run this by hand on that branch.
   workflow_dispatch:
 
 permissions:

@@ -50,16 +50,24 @@ test('the app register is dense: 28px controls, 24px compact', () => {
 
 test("the app register reads at Linear's density in IBM Plex Sans", () => {
   const app = block(css, APP);
+  // The element styles live in the base layer (variables stay unlayered).
+  const appElement = block(
+    block(css, '@layer base'),
+    ":where([data-register='app'])"
+  );
   // Body: 13px on a 19.5px line (1.5), at -0.01em.
   assert.equal(value(app, '--zeno-font-size-md'), '0.8125rem');
-  assert.equal(value(app, 'font-size'), 'var(--zeno-font-size-md)');
+  assert.equal(value(appElement, 'font-size'), 'var(--zeno-font-size-md)');
   assert.equal(
-    value(app, 'line-height'),
+    value(appElement, 'line-height'),
     'var(--zeno-font-line-height-normal)'
   );
   assert.match(tokens, /--zeno-font-line-height-normal: 1\.5;/);
   assert.equal(value(app, '--zeno-font-letter-spacing-body'), '-0.01em');
-  assert.equal(value(app, 'font-family'), 'var(--zeno-font-family-sans)');
+  assert.equal(
+    value(appElement, 'font-family'),
+    'var(--zeno-font-family-sans)'
+  );
   // Details: 12px on a 16px line.
   assert.equal(value(app, '--zeno-font-size-detail'), '0.75rem');
   assert.equal(value(app, '--zeno-font-line-height-detail'), '1rem');
@@ -102,7 +110,10 @@ test('on a coarse pointer every app control is at least 44px', () => {
 });
 
 test('the editorial register takes the paper colour and draws no texture', () => {
-  const editorial = block(css, EDITORIAL);
+  const editorial = block(
+    block(css, '@layer base'),
+    ":where([data-register='editorial'])"
+  );
   assert.equal(
     value(editorial, 'background-color'),
     'var(--zeno-color-background-paper)'
@@ -155,4 +166,39 @@ test('each register has a short type scale of roles', () => {
     assert.ok(value(editorial, `--zeno-font-size-${role}`), role);
     assert.match(tokens, new RegExp(`--zeno-font-size-${role}: `), role);
   }
+});
+
+test('only variables are unlayered; every rule that styles an element is in the base layer', () => {
+  const layer = block(css, '@layer base');
+  const outside = css.replace(layer, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  // Outside the layer, declarations are --zeno-* variables and nothing else,
+  // so a utility class (max-w-*, font-*) always wins over the registers.
+  const declarations = [
+    ...outside.matchAll(/(?:^|[\s;{])(-{0,2}[a-z][a-z0-9-]*)\s*:\s*[^;{}]+;/g),
+  ].map(match => match[1]);
+  assert.deepEqual(
+    declarations.filter(name => !name.startsWith('--zeno-')),
+    []
+  );
+  assert.match(layer, /max-width: var\(--zeno-size-measure-prose\)/);
+  assert.match(layer, /font-family: var\(--zeno-font-family-display\)/);
+});
+
+test('the display slot is the sans until a register asks for the serif', () => {
+  // At :root it is register-neutral, so a variable resolved at :root
+  // (a Tailwind theme variable, say) never lands on the serif by accident.
+  assert.equal(
+    value(tokens, '--zeno-font-family-display'),
+    'var(--zeno-font-family-sans)'
+  );
+  // The editorial register sets the serif on its own element, so it
+  // inherits only inside it; the app register keeps the sans.
+  assert.equal(
+    value(block(css, EDITORIAL), '--zeno-font-family-display'),
+    'var(--zeno-font-family-serif)'
+  );
+  assert.equal(
+    value(block(css, APP), '--zeno-font-family-display'),
+    'var(--zeno-font-family-sans)'
+  );
 });

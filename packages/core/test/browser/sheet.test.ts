@@ -257,12 +257,153 @@ describe('zeno-sheet', () => {
       expect(dialog(sheet).classList.contains('sheet--bottom')).toBe(true);
     });
 
+    describe('when the window crosses 40rem while open', () => {
+      const events = (sheet: ZenoSheet) => {
+        const seen: string[] = [];
+        for (const type of ['open', 'close', 'request-close']) {
+          sheet.addEventListener(type, () => seen.push(type));
+        }
+        return seen;
+      };
+
+      it('becomes a modal bottom sheet, keeping focus inside', async () => {
+        const { main, sheet } = await peekSetup();
+        main.querySelector<HTMLButtonElement>('#maya')!.focus();
+        sheet.show();
+        await settle(main);
+        await transitions(sheet);
+        const close =
+          sheet.shadowRoot!.querySelector<HTMLElement>('.dialog__close')!;
+        close.focus();
+        const seen = events(sheet);
+
+        await page.viewport(390, 800);
+        await settle(main);
+        await wait(50);
+
+        expect(sheet.open).toBe(true);
+        expect(dialog(sheet).open).toBe(true);
+        expect(dialog(sheet).matches(':modal')).toBe(true);
+        expect(dialog(sheet).classList.contains('sheet--bottom')).toBe(true);
+        expect(dialog(sheet).classList.contains('sheet--peek')).toBe(false);
+        expect(sheet.shadowRoot!.activeElement).toBe(close);
+        expect(seen).toEqual([]);
+      });
+
+      it('takes focus in when the page had it', async () => {
+        const { main, sheet } = await peekSetup();
+        sheet.show();
+        await settle(main);
+        const jordan = main.querySelector<HTMLButtonElement>('#jordan')!;
+        jordan.focus();
+
+        await page.viewport(390, 800);
+        await settle(main);
+        await wait(50);
+
+        expect(dialog(sheet).matches(':modal')).toBe(true);
+        expect(document.activeElement).not.toBe(jordan);
+        expect(sheet.shadowRoot!.activeElement).not.toBeNull();
+      });
+
+      it('becomes a peek panel again, keeping focus and the page usable', async () => {
+        await page.viewport(390, 800);
+        const { main, sheet } = await peekSetup();
+        const maya = main.querySelector<HTMLButtonElement>('#maya')!;
+        maya.focus();
+        sheet.show();
+        await settle(main);
+        await transitions(sheet);
+        expect(dialog(sheet).matches(':modal')).toBe(true);
+        const close =
+          sheet.shadowRoot!.querySelector<HTMLElement>('.dialog__close')!;
+        close.focus();
+        const seen = events(sheet);
+
+        await page.viewport(1280, 800);
+        await settle(main);
+        await wait(50);
+
+        expect(sheet.open).toBe(true);
+        expect(dialog(sheet).open).toBe(true);
+        expect(dialog(sheet).matches(':modal')).toBe(false);
+        expect(dialog(sheet).classList.contains('sheet--peek')).toBe(true);
+        expect(sheet.shadowRoot!.activeElement).toBe(close);
+        expect(seen).toEqual([]);
+        // No transform left over from the bottom sheet.
+        expect(Math.round(dialog(sheet).getBoundingClientRect().right)).toBe(
+          window.innerWidth
+        );
+
+        // The page takes clicks, and Escape from it still closes.
+        const jordan = main.querySelector<HTMLButtonElement>('#jordan')!;
+        let clicked = 0;
+        jordan.addEventListener('click', () => clicked++);
+        await userEvent.click(jordan);
+        expect(clicked).toBe(1);
+        await userEvent.keyboard('{Escape}');
+        await settle(main);
+        expect(sheet.open).toBe(false);
+        expect(seen).toEqual(['request-close', 'close']);
+      });
+
+      it('does not play the entrance again', async () => {
+        const { main, sheet } = await peekSetup();
+        sheet.show();
+        await settle(main);
+        await transitions(sheet);
+
+        await page.viewport(390, 800);
+        await settle(main);
+        const running = dialog(sheet)
+          .getAnimations()
+          .filter(animation => animation instanceof CSSTransition);
+        expect(running).toEqual([]);
+      });
+
+      it('closes normally and returns focus after switching', async () => {
+        const { main, sheet } = await peekSetup();
+        const maya = main.querySelector<HTMLButtonElement>('#maya')!;
+        maya.focus();
+        sheet.show();
+        await settle(main);
+        await page.viewport(390, 800);
+        await settle(main);
+        await wait(50);
+
+        await userEvent.keyboard('{Escape}');
+        await settle(main);
+        expect(sheet.open).toBe(false);
+        expect(dialog(sheet).open).toBe(false);
+        expect(document.activeElement).toBe(maya);
+      });
+    });
+
     it('is accessible', async () => {
       const { main, sheet } = await peekSetup();
       sheet.show();
       await settle(main);
       await expectAccessible(main);
     });
+  });
+
+  it('switches between panel and bottom sheet while open, staying modal', async () => {
+    const { main, sheet } = await setup();
+    const seen: string[] = [];
+    sheet.addEventListener('close', () => seen.push('close'));
+    sheet.show();
+    await settle(main);
+    await transitions(sheet);
+    await page.viewport(390, 800);
+    await settle(main);
+    expect(dialog(sheet).classList.contains('sheet--bottom')).toBe(true);
+    expect(dialog(sheet).matches(':modal')).toBe(true);
+    await page.viewport(1280, 800);
+    await settle(main);
+    expect(dialog(sheet).classList.contains('sheet--end')).toBe(true);
+    expect(dialog(sheet).matches(':modal')).toBe(true);
+    expect(sheet.open).toBe(true);
+    expect(seen).toEqual([]);
   });
 
   it('closes with Escape', async () => {

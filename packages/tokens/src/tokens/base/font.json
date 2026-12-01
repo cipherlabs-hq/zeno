@@ -37,8 +37,8 @@
         "$description": "The serif a brand reads in. @usezeno/fonts/ibm-plex-serif.css loads Plex Serif; a brand theme may name another."
       },
       "display": {
-        "$value": "{font.family.serif}",
-        "$description": "The display slot: large headings on editorial pages. data-register=\"app\" points it at the sans, data-register=\"editorial\" at the serif. Never used for body text, labels or tables."
+        "$value": "{font.family.sans}",
+        "$description": "The display slot: large headings. The sans by default and in data-register=\"app\"; data-register=\"editorial\" sets it to the serif on its own element, so it reaches only what is inside that register. Never used for body text, labels or tables."
       }
     },
     "size": {

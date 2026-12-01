@@ -45,6 +45,21 @@ export default {
 </div>`,
     },
     {
+      title: 'Delay groups',
+      description:
+        'By default every tooltip on the page is in one delay group. `group` names a group of your own: tooltips with the same `group` share a delay, and a warm group does not warm another, so moving from the toolbar to a list waits again. `group="none"` always waits its `delay`. `skip-delay` is how long the group stays warm after a tooltip closes, 300ms by default. Only one tooltip shows at a time, whatever its group.',
+      html: `<div style="display: flex; gap: 4px">
+  <zeno-tooltip group="format" content="Bold"><button type="button">B</button></zeno-tooltip>
+  <zeno-tooltip group="format" content="Italic"><button type="button">I</button></zeno-tooltip>
+  <zeno-tooltip group="format" content="Underline"><button type="button">U</button></zeno-tooltip>
+</div>
+<div style="display: flex; gap: 4px; margin-top: 1rem">
+  <zeno-tooltip group="guests" content="Maya Johnson · party of 2"><button type="button">MJ</button></zeno-tooltip>
+  <zeno-tooltip group="guests" content="Jordan Ellis · pending"><button type="button">JE</button></zeno-tooltip>
+  <zeno-tooltip group="none" content="Help opens in a new tab"><button type="button">?</button></zeno-tooltip>
+</div>`,
+    },
+    {
       title: 'Disabled',
       description:
         'A disabled tooltip does not show. The wrapped element still works.',
