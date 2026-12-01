@@ -38,6 +38,10 @@
       "types": "./dist/css/registers.css.d.ts",
       "default": "./dist/css/registers.css"
     },
+    "./tailwind.css": {
+      "types": "./dist/css/tailwind.css.d.ts",
+      "default": "./dist/css/tailwind.css"
+    },
     "./themes/addressed.css": {
       "types": "./dist/themes/addressed.css.d.ts",
       "default": "./dist/themes/addressed.css"
@@ -55,7 +59,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "node build.mjs && node build-themes.mjs",
+    "build": "node build.mjs && node build-themes.mjs && node build-tailwind.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {

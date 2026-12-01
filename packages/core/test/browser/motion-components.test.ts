@@ -59,6 +59,89 @@ describe('zeno-tooltip delay group', () => {
     await wait(50);
     expect(shown(italic)).toBe(false);
   });
+
+  it('keeps named groups apart: a warm group does not warm another', async () => {
+    const main = await mount(`
+      <div style="display: flex; gap: 8px; padding: 80px">
+        <zeno-tooltip group="toolbar" content="Bold" delay="200"><button>B</button></zeno-tooltip>
+        <zeno-tooltip group="toolbar" content="Italic" delay="200"><button>I</button></zeno-tooltip>
+        <zeno-tooltip group="rows" content="Maya Johnson" delay="200"><button>M</button></zeno-tooltip>
+      </div>`);
+    const [bold, italic, row] = [
+      ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
+    ];
+    await userEvent.hover(bold.querySelector('button')!);
+    await wait(260);
+    expect(shown(bold)).toBe(true);
+
+    // Another group: waits its own delay, and the first one closes.
+    await userEvent.hover(row.querySelector('button')!);
+    await wait(60);
+    expect(shown(row)).toBe(false);
+    await wait(220);
+    expect(shown(row)).toBe(true);
+    expect(shown(bold)).toBe(false);
+
+    // Back in the toolbar just after Bold closed: that group is still warm.
+    await userEvent.hover(italic.querySelector('button')!);
+    await wait(20);
+    expect(shown(italic)).toBe(true);
+  });
+
+  it('shares a delay inside a named group', async () => {
+    const main = await mount(`
+      <div style="display: flex; gap: 8px; padding: 80px">
+        <zeno-tooltip group="toolbar" content="Bold" delay="200"><button>B</button></zeno-tooltip>
+        <zeno-tooltip group="toolbar" content="Italic" delay="200"><button>I</button></zeno-tooltip>
+      </div>`);
+    const [bold, italic] = [
+      ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
+    ];
+    await userEvent.hover(bold.querySelector('button')!);
+    await wait(260);
+    await userEvent.hover(italic.querySelector('button')!);
+    await wait(20);
+    expect(shown(italic)).toBe(true);
+    expect(bubble(italic).hasAttribute('data-instant')).toBe(true);
+  });
+
+  it('group="none" always waits its delay', async () => {
+    const main = await mount(`
+      <div style="display: flex; gap: 8px; padding: 80px">
+        <zeno-tooltip content="Bold" delay="200"><button>B</button></zeno-tooltip>
+        <zeno-tooltip group="none" content="Help" delay="200"><button>?</button></zeno-tooltip>
+      </div>`);
+    const [bold, help] = [
+      ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
+    ];
+    await userEvent.hover(bold.querySelector('button')!);
+    await wait(260);
+    await userEvent.hover(help.querySelector('button')!);
+    await wait(60);
+    expect(shown(help)).toBe(false);
+    await wait(220);
+    expect(shown(help)).toBe(true);
+  });
+
+  it('skip-delay sets how long a group stays warm', async () => {
+    const main = await mount(`
+      <div style="display: flex; gap: 8px; padding: 80px">
+        <zeno-tooltip group="slow" content="Bold" delay="200"><button>B</button></zeno-tooltip>
+        <button id="away">Away</button>
+        <zeno-tooltip group="slow" skip-delay="2000" content="Italic" delay="200"><button>I</button></zeno-tooltip>
+      </div>`);
+    const [bold, italic] = [
+      ...main.querySelectorAll<ZenoTooltip>('zeno-tooltip'),
+    ];
+    await userEvent.hover(bold.querySelector('button')!);
+    await wait(260);
+    await userEvent.hover(main.querySelector<HTMLElement>('#away')!);
+    // Past the default 300ms, inside this tooltip's 2000ms.
+    await wait(600);
+    await userEvent.hover(italic.querySelector('button')!);
+    await wait(20);
+    expect(shown(italic)).toBe(true);
+  });
 });
 
 describe('zeno-skeleton', () => {

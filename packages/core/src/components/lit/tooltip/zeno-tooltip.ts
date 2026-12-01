@@ -8,16 +8,36 @@ const GAP = 8;
 const EDGE = 4;
 const LEAVE_DELAY = 100;
 /**
- * After a tooltip closes, the next one within this time opens at once and
- * without its entrance, so moving along a toolbar reads as one tooltip.
+ * After a tooltip closes, the next one in its group within this time opens
+ * at once and without its entrance, so moving along a toolbar reads as one
+ * tooltip.
  */
 const SKIP_DELAY_WINDOW = 300;
 
-/** The tooltips on the page share one delay, like a toolbar's. */
-const group = {
-  open: undefined as ZenoTooltip | undefined,
-  closedAt: -Infinity,
-};
+/** A delay group: the tooltip open in it, and when the last one closed. */
+interface DelayGroup {
+  open: ZenoTooltip | undefined;
+  closedAt: number;
+}
+
+/**
+ * Delay groups by name. Tooltips with no `group` share the page-wide one,
+ * named ''. `group="none"` belongs to no group.
+ */
+const groups = new Map<string, DelayGroup>();
+
+function groupFor(name: string): DelayGroup | undefined {
+  if (name === 'none') return undefined;
+  let group = groups.get(name);
+  if (!group) {
+    group = { open: undefined, closedAt: -Infinity };
+    groups.set(name, group);
+  }
+  return group;
+}
+
+/** The one tooltip open on the page, whatever its group. */
+const page = { open: undefined as ZenoTooltip | undefined };
 
 type Side = 'top' | 'bottom' | 'left' | 'right';
 
@@ -137,10 +157,25 @@ export class ZenoTooltip extends ZenoElement {
 
   /**
    * How long the pointer rests on the element before the tooltip shows, in
-   * ms. Within 300ms of another tooltip closing, or while one is open, the
-   * next shows at once.
+   * ms. Within `skip-delay` ms of another tooltip in the same group closing,
+   * or while one is open, it shows at once.
    */
   @property({ type: Number }) delay = 400;
+
+  /**
+   * The delay group. Tooltips with the same `group` share one delay: once one
+   * has shown, the next shows at once, like a toolbar's. Tooltips with no
+   * `group` share the page-wide group. `none` puts the tooltip in no group,
+   * so it always waits its `delay` and never makes another skip it.
+   */
+  @property({ reflect: true }) group = '';
+
+  /**
+   * How long after a tooltip in the group closes the next one still shows at
+   * once, in ms. Read from the tooltip that is about to show.
+   */
+  @property({ type: Number, attribute: 'skip-delay' })
+  skipDelay = SKIP_DELAY_WINDOW;
 
   /** Turns the tooltip off. The wrapped element is not affected. */
   @property({ type: Boolean }) disabled = false;
@@ -168,9 +203,11 @@ export class ZenoTooltip extends ZenoElement {
   show(delay = this.delay): void {
     window.clearTimeout(this.timer);
     if (this.disabled || !this.content || this.isOpen) return;
+    const group = groupFor(this.group);
     const warm =
-      (group.open !== undefined && group.open !== this) ||
-      performance.now() - group.closedAt < SKIP_DELAY_WINDOW;
+      group !== undefined &&
+      ((group.open !== undefined && group.open !== this) ||
+        performance.now() - group.closedAt < this.skipDelay);
     if (warm) {
       this.reveal(true);
       return;
@@ -234,8 +271,11 @@ export class ZenoTooltip extends ZenoElement {
 
   private reveal(instant: boolean): void {
     if (this.isOpen || !this.isConnected || !this.bubble) return;
-    if (group.open && group.open !== this) group.open.conceal(true);
-    group.open = this;
+    // One tooltip on the page at a time. Within a group the swap is instant.
+    if (page.open && page.open !== this) page.open.conceal(instant);
+    page.open = this;
+    const group = groupFor(this.group);
+    if (group) group.open = this;
     this.isOpen = true;
     this.bubble.toggleAttribute('data-instant', instant);
     this.bubble.showPopover?.();
@@ -248,9 +288,12 @@ export class ZenoTooltip extends ZenoElement {
   private conceal(instant = false): void {
     if (!this.isOpen) return;
     this.isOpen = false;
-    if (group.open === this) {
-      group.open = undefined;
-      group.closedAt = performance.now();
+    if (page.open === this) page.open = undefined;
+    for (const group of groups.values()) {
+      if (group.open === this) {
+        group.open = undefined;
+        group.closedAt = performance.now();
+      }
     }
     this.bubble?.toggleAttribute('data-instant', instant);
     if (isPopoverOpen(this.bubble)) this.bubble.hidePopover();

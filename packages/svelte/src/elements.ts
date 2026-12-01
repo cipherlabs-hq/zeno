@@ -1232,7 +1232,10 @@ export interface ZenoElements {
    * page stays usable and focus is not trapped, so a list beside it can drive
    * what it shows (Linear's issue peek). Focus moves into the panel only when
    * it opens, and Escape closes it from anywhere. Below 40rem a peek sheet is
-   * still a modal bottom sheet.
+   * still a modal bottom sheet. An open sheet follows the window: crossing
+   * 40rem turns the panel into a bottom sheet, or back, without closing it.
+   * Focus inside it stays on the same element; a peek panel that becomes a
+   * modal bottom sheet takes focus in if the page had it.
    *
    * A release carries its speed: a flick moves one snap point or closes, and
    * the sheet settles with a spring. Under reduced motion it moves at once.
@@ -1603,8 +1606,15 @@ export interface ZenoElements {
    */
   'zeno-tooltip': ElementProps<
     ZenoTooltip,
-    'content' | 'delay' | 'disabled' | 'placement' | 'testId',
+    | 'content'
+    | 'delay'
+    | 'disabled'
+    | 'group'
+    | 'placement'
+    | 'skipDelay'
+    | 'testId',
     {
+      'skip-delay'?: ZenoTooltip['skipDelay'];
       /**
        * The tooltip appeared.
        */
