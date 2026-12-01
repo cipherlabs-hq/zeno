@@ -33,6 +33,7 @@ const value = (body, name) =>
   new RegExp(`${name}:\\s*([^;]+);`).exec(body)?.[1].trim();
 
 const APP = ":is(:root, *)[data-register='app']";
+const EDITORIAL = ":is(:root, *)[data-register='editorial']";
 
 test('the app register is dense: 32px controls, 28px compact', () => {
   // The scale the elements read must exist in the base tokens.
