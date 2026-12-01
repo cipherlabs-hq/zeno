@@ -2,7 +2,7 @@
   "control": {
     "height": {
       "$type": "dimension",
-      "$description": "Height of a control at each size name. Buttons, text fields, selects, date pickers, comboboxes, chips and pagination read these, so a theme or register retunes density here and every control follows.",
+      "$description": "Height of a control at each size name. Buttons, text fields, selects, date pickers, comboboxes, chips and pagination read these, and checkboxes, radios and switches draw at half of them, so a theme or register retunes density here and every control follows.",
       "xs": {
         "$value": "1.75rem",
         "$description": "28px. Extra-small buttons."

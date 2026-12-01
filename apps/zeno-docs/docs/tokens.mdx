@@ -206,8 +206,13 @@ class of your own always wins.
 
 The app register sets the control heights on the `--zeno-control-height-*`
 scale that every control reads: 32px by default and 28px compact.
+Checkboxes, radios and switches draw at half the control height, so they
+shrink with it: a 16px checkbox or radio and a 36x20px switch, against 20px
+and 44x24px by default.
 On a coarse pointer (a touch screen) every control is at least 44px
-(`--zeno-size-target-touch`), so density never costs a tap target.
+(`--zeno-size-target-touch`), and a checkbox, radio or switch takes presses
+over at least 44px around it without moving the layout, so density never
+costs a tap target.
 
 The editorial register sets only the paper colour. The grain is one element,
 `zeno-paper-grain`: put it at the page root for paper, or over a photo or a

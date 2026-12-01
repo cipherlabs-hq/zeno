@@ -238,8 +238,10 @@ const REGISTERS = `/**
  * data-register="app": the dense instrument. IBM Plex Sans only (the display
  * slot points at the sans), a smaller type scale, slightly tighter tracking,
  * tabular numerals so counts, prices and dates line up, and dense controls:
- * 32px by default and 28px compact. On a coarse pointer (touch) every control
- * is at least 44px tall, so density never costs a tap target.
+ * 32px by default and 28px compact, with 16px checkboxes and radios and a
+ * 36x20px switch. On a coarse pointer (touch) every control is at least 44px
+ * tall, and checkboxes, radios and switches take presses over 44px, so
+ * density never costs a tap target.
  *
  * data-register="editorial": guest-facing and marketing pages. Headings use
  * the display slot (the brand's serif) at normal tracking, running text keeps

@@ -29,9 +29,13 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
     formFieldStyles,
     css`
       :host {
-        --radio-size-sm: 16px;
-        --radio-size-md: 20px;
-        --radio-size-lg: 24px;
+        /*
+         * Half the control height, like the field it sits beside: 16, 20 and
+         * 24px by default, 14, 16 and 20px in the app register.
+         */
+        --radio-size-sm: calc(var(--zeno-control-height-sm) / 2);
+        --radio-size-md: calc(var(--zeno-control-height-md) / 2);
+        --radio-size-lg: calc(var(--zeno-control-height-xl) / 2);
         --radio-dot-scale: 0.5;
         --radio-border-width: 2px;
         --radio-background: var(--zeno-color-background-surface);
@@ -60,6 +64,23 @@ export class ZenoRadio extends FormFieldMixin(ZenoElement) {
         cursor: pointer;
         user-select: none;
         line-height: 1;
+      }
+
+      /*
+       * Touch: the control and its label take presses over at least 44px
+       * each way, centred on them, without changing the layout. The target
+       * overlaps close neighbours rather than pushing them apart.
+       */
+      @media (pointer: coarse) {
+        .radio::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: max(100%, var(--zeno-size-target-touch));
+          height: max(100%, var(--zeno-size-target-touch));
+          transform: translate(-50%, -50%);
+        }
       }
 
       .radio--disabled {
