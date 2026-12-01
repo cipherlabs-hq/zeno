@@ -274,6 +274,25 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@types/node@24.19.2)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jsdom@31.0.0(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@24.19.2)(esbuild@0.28.2)(jiti@1.21.7)(sass-embedded@1.108.1)(sass@1.108.1)(terser@5.51.2)(yaml@2.9.0))
 
+  packages/icons:
+    dependencies:
+      '@lit/react':
+        specifier: ^1.0.8
+        version: 1.0.8(@types/react@19.3.0)
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+
   packages/react:
     dependencies:
       '@lit/react':
@@ -295,6 +314,9 @@ importers:
       '@usezeno/core':
         specifier: workspace:*
         version: link:../core
+      '@usezeno/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@usezeno/tokens':
         specifier: workspace:*
         version: link:../tokens
