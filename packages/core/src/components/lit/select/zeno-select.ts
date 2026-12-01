@@ -11,6 +11,7 @@ import { ZenoElement } from '../base/zeno-element.js';
 import '../icon/zeno-icon.js';
 import '../spinner/zeno-spinner.js';
 import { FormFieldMixin, formFieldStyles } from '../mixins/form-field.js';
+import { scoreItem } from '../../../lib/command-search.js';
 import type { InputVariant, InputSize, SelectOption } from '../types.js';
 
 /**
@@ -621,12 +622,21 @@ export class ZenoSelect extends FormFieldMixin(ZenoElement) {
       return this.options;
     }
 
-    const search = this.searchValue.toLowerCase();
-    return this.options.filter(
-      option =>
-        option.label.toLowerCase().includes(search) ||
-        option.value.toLowerCase().includes(search)
-    );
+    // The same ranking as zeno-command-menu and zeno-combobox: matches at
+    // the start first, then at a word start, then anywhere, then letters in
+    // order. The value counts as a keyword.
+    return this.options
+      .map(option => ({
+        option,
+        score: scoreItem(this.searchValue, {
+          value: option.value,
+          label: option.label,
+          keywords: [option.value],
+        }),
+      }))
+      .filter(entry => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(entry => entry.option);
   }
 
   override render() {

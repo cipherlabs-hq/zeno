@@ -176,6 +176,32 @@ describe('zeno-select in a form', () => {
     expect(select.value).toBe('banana');
   });
 
+  it('ranks search results like the command menu', async () => {
+    const { main, select } = await mountSelect(
+      `<zeno-select label="Country" searchable></zeno-select>`
+    );
+    select.options = [
+      { value: 'cr', label: 'Costa Rica' },
+      { value: 'ee', label: 'Estonia' },
+      { value: 'us', label: 'United States' },
+      { value: 'fr', label: 'France' },
+    ];
+    await settle(main);
+    await userEvent.click(trigger(select));
+    await settle(main);
+    const search =
+      select.shadowRoot!.querySelector<HTMLInputElement>('.select__search')!;
+    // A word start ranks above a match inside a word; equal matches keep
+    // the list order, and France, with no "st" in order, drops out.
+    await userEvent.type(search, 'st');
+    await settle(main);
+    expect(options(select).map(o => o.textContent!.trim())).toEqual([
+      'United States',
+      'Costa Rica',
+      'Estonia',
+    ]);
+  });
+
   it('clears with the clear button', async () => {
     const { main, select, form } = await mountSelect(
       `<form><zeno-select name="fruit" label="Fruit" value="apple" clearable></zeno-select></form>`

@@ -5,6 +5,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type {
   AccordionItem,
   BreadcrumbItem,
+  CommandItem,
   DataTableRow,
   DialogCloseSource,
   FormValue,
@@ -18,6 +19,7 @@ import type {
   UploadedFile,
   ZenoAccordion,
   ZenoAlert,
+  ZenoAnimatedNumber,
   ZenoAvatar,
   ZenoBadge,
   ZenoBaseField,
@@ -27,6 +29,8 @@ import type {
   ZenoCheckbox,
   ZenoChip,
   ZenoCodeSnippet,
+  ZenoCombobox,
+  ZenoCommandMenu,
   ZenoContainer,
   ZenoDataTable,
   ZenoDatePicker,
@@ -48,6 +52,7 @@ import type {
   ZenoRadio,
   ZenoRadioGroup,
   ZenoSelect,
+  ZenoSheet,
   ZenoSkeleton,
   ZenoSlider,
   ZenoSpinner,
@@ -58,6 +63,7 @@ import type {
   ZenoTextarea,
   ZenoThemeToggle,
   ZenoToast,
+  ZenoToaster,
   ZenoToggletip,
   ZenoTooltip,
 } from '@usezeno/core/web-components';
@@ -143,6 +149,32 @@ export interface ZenoElements {
        * The close button was pressed.
        */
       onclose?: (event: CustomEvent) => void;
+    }
+  >;
+  /**
+   * A number whose digits roll to the new value when it changes: a count, a
+   * total, an RSVP tally. Formatting comes from `Intl.NumberFormat`, so
+   * currency, percent, compact notation and every locale work.
+   *
+   * It shows the first value as it is, and animates only when the value
+   * changes after that. Under reduced motion it changes at once. The digits are
+   * tabular, so the width does not jump. Built on number-flow
+   * (https://number-flow.barvian.me), MIT License.
+   */
+  'zeno-animated-number': ElementProps<
+    ZenoAnimatedNumber,
+    | 'format'
+    | 'locales'
+    | 'noAnimation'
+    | 'numberPrefix'
+    | 'numberSuffix'
+    | 'testId'
+    | 'trend'
+    | 'value',
+    {
+      'no-animation'?: ZenoAnimatedNumber['noAnimation'];
+      'number-prefix'?: ZenoAnimatedNumber['numberPrefix'];
+      'number-suffix'?: ZenoAnimatedNumber['numberSuffix'];
     }
   >;
   /**
@@ -397,6 +429,96 @@ export interface ZenoElements {
        * The clipboard refused the text.
        */
       'oncopy-failed'?: (event: CustomEvent<{ error: unknown }>) => void;
+    }
+  >;
+  /**
+   * A text field that filters a list of options as you type, and takes its
+   * value from the option you choose. Use it in place of `zeno-select` when
+   * the list is long enough that people would rather type than scroll.
+   *
+   * It shares its search with `zeno-command-menu`: fuzzy matching on the
+   * label and keywords, groups, and the same keys. Inside a form it submits the
+   * chosen option's `value`.
+   */
+  'zeno-combobox': ElementProps<
+    ZenoCombobox,
+    | 'defaultValue'
+    | 'dirty'
+    | 'disabled'
+    | 'emptyText'
+    | 'error'
+    | 'hideRequiredIndicator'
+    | 'label'
+    | 'name'
+    | 'options'
+    | 'placeholder'
+    | 'readonly'
+    | 'required'
+    | 'testId'
+    | 'touched'
+    | 'value',
+    {
+      'empty-text'?: ZenoCombobox['emptyText'];
+      'hide-required-indicator'?: ZenoCombobox['hideRequiredIndicator'];
+      /**
+       * An option was chosen, or the field was cleared.
+       */
+      onchange?: (
+        event: CustomEvent<{ value: string; item: CommandItem | undefined }>
+      ) => void;
+      /**
+       * Same as change; sent first, as a native control does.
+       */
+      oninput?: (
+        event: CustomEvent<{ value: string; item: CommandItem | undefined }>
+      ) => void;
+      /**
+       * The text in the field changed.
+       */
+      onsearch?: (event: CustomEvent<{ query: string }>) => void;
+    }
+  >;
+  /**
+   * A command menu: a search field over a list of commands, opened with ⌘K
+   * (Ctrl+K elsewhere). Typing filters the list with fuzzy matching, the arrow
+   * keys move through it and Enter runs the highlighted command. Built on a
+   * native modal `<dialog>`.
+   *
+   * Commands are data (`items`), so a framework passes an array. Each item can
+   * have a group, keywords, a description, an icon and a shortcut to show.
+   */
+  'zeno-command-menu': ElementProps<
+    ZenoCommandMenu,
+    | 'emptyText'
+    | 'hotkey'
+    | 'items'
+    | 'keepOpen'
+    | 'label'
+    | 'noFooter'
+    | 'open'
+    | 'placeholder'
+    | 'query'
+    | 'testId',
+    {
+      'empty-text'?: ZenoCommandMenu['emptyText'];
+      'keep-open'?: ZenoCommandMenu['keepOpen'];
+      'no-footer'?: ZenoCommandMenu['noFooter'];
+      /**
+       * A command was chosen. The menu closes unless `keep-open` is set or the event is cancelled.
+       */
+      onselect?: (event: CustomEvent<{ item: CommandItem }>) => void;
+      /**
+       * The search text changed.
+       */
+      onsearch?: (event: CustomEvent<{ query: string }>) => void;
+      /**
+       * The menu opened.
+       */
+      onopen?: (event: CustomEvent) => void;
+      /**
+       * The menu closed.
+       */
+      onclose?: (event: CustomEvent) => void;
     }
   >;
   /**
@@ -1041,7 +1163,64 @@ export interface ZenoElements {
     }
   >;
   /**
-   * A grey placeholder in the shape of content that is still loading.
+   * A panel for detail or a short task that keeps the page behind it in view.
+   * On a narrow screen it is a bottom sheet that can be dragged: down to close,
+   * or between `snap-points`. On a wide screen it is a panel on the end side.
+   * Built on a native modal `<dialog>`, like `zeno-drawer`.
+   *
+   * With `peek`, the wide-screen panel is not modal: there is no scrim, the
+   * page stays usable and focus is not trapped, so a list beside it can drive
+   * what it shows (Linear's issue peek). Focus moves into the panel only when
+   * it opens, and Escape closes it from anywhere. Below 40rem a peek sheet is
+   * still a modal bottom sheet.
+   *
+   * A release carries its speed: a flick moves one snap point or closes, and
+   * the sheet settles with a spring. Under reduced motion it moves at once.
+   */
+  'zeno-sheet': ElementProps<
+    ZenoSheet,
+    | 'activeSnap'
+    | 'closeLabel'
+    | 'heading'
+    | 'noBackdropClose'
+    | 'noCloseButton'
+    | 'noEscapeClose'
+    | 'open'
+    | 'peek'
+    | 'placement'
+    | 'returnValue'
+    | 'snapPoints'
+    | 'testId',
+    {
+      'active-snap'?: ZenoSheet['activeSnap'];
+      'close-label'?: ZenoSheet['closeLabel'];
+      'no-backdrop-close'?: ZenoSheet['noBackdropClose'];
+      'no-close-button'?: ZenoSheet['noCloseButton'];
+      'no-escape-close'?: ZenoSheet['noEscapeClose'];
+      'snap-points'?: ZenoSheet['snapPoints'];
+      /**
+       * The sheet opened.
+       */
+      onopen?: (event: CustomEvent) => void;
+      /**
+       * The sheet closed.
+       */
+      onclose?: (event: CustomEvent<{ returnValue: string }>) => void;
+      /**
+       * The close button, the backdrop, Escape or a drag asked to close. Cancel it to keep the sheet open.
+       */
+      'onrequest-close'?: (
+        event: CustomEvent<{ source: DialogCloseSource | 'drag' }>
+      ) => void;
+      /**
+       * A drag settled on another snap point.
+       */
+      'onsnap-change'?: (event: CustomEvent<{ index: number }>) => void;
+    }
+  >;
+  /**
+   * A grey placeholder in the shape of content that is still loading. A soft
+   * shimmer crosses it, and stops under reduced motion.
    */
   'zeno-skeleton': ElementProps<
     ZenoSkeleton,
@@ -1049,6 +1228,7 @@ export interface ZenoElements {
     | 'animation'
     | 'height'
     | 'lines'
+    | 'loaded'
     | 'shape'
     | 'testId'
     | 'variant'
@@ -1279,9 +1459,6 @@ export interface ZenoElements {
       ontoggle?: (event: CustomEvent<{ theme: ThemePreference }>) => void;
     }
   >;
-  /**
-   * A short message that appears over the page and goes away by itself.
-   */
   'zeno-toast': ElementProps<
     ZenoToast,
     | 'closable'
@@ -1296,18 +1473,32 @@ export interface ZenoElements {
     | 'variant',
     {
       'show-progress'?: ZenoToast['showProgress'];
-      /**
-       * The toast appeared.
-       */
-      onshow?: (event: CustomEvent) => void;
-      /**
-       * The toast finished hiding.
-       */
-      onhide?: (event: CustomEvent) => void;
-      /**
-       * The close button was pressed.
-       */
-      onclose?: (event: CustomEvent) => void;
+    }
+  >;
+  /**
+   * Where toasts appear. Put one on the page, near the end of `<body>`, and
+   * call `toast()` from anywhere. When `toast()` is called with no toaster on
+   * the page, one is added.
+   *
+   * New toasts stack in front of older ones, which peek out behind. Pointing
+   * at the stack or moving focus into it opens it out so every toast can be
+   * read and used, and pauses the timers. A toast can be swiped away, closed
+   * with its button, or closed with Escape when it has focus. Alt+T moves
+   * focus to the toasts.
+   */
+  'zeno-toaster': ElementProps<
+    ZenoToaster,
+    | 'closeLabel'
+    | 'duration'
+    | 'expand'
+    | 'hotkey'
+    | 'label'
+    | 'position'
+    | 'testId'
+    | 'visibleToasts',
+    {
+      'close-label'?: ZenoToaster['closeLabel'];
+      'visible-toasts'?: ZenoToaster['visibleToasts'];
     }
   >;
   /**
