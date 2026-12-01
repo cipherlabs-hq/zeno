@@ -36,7 +36,7 @@ const styles = html`
     }
     .motion-demo__row {
       display: grid;
-      grid-template-columns: 7rem 1fr;
+      grid-template-columns: 17rem 18rem;
       align-items: center;
       gap: var(--zeno-spacing-3);
     }
@@ -47,6 +47,7 @@ const styles = html`
     }
     .motion-demo__use {
       display: block;
+      font-size: var(--zeno-font-size-xs);
       color: var(--zeno-color-text-secondary);
       font-family: var(--zeno-font-family-sans);
     }
