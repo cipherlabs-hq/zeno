@@ -5,6 +5,7 @@
   "fixed": [
     [
       "@usezeno/tokens",
+      "@usezeno/fonts",
       "@usezeno/core",
       "@usezeno/react",
       "@usezeno/vue",

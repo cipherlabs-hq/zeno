@@ -34,6 +34,15 @@
       "types": "./dist/css/tokens.css.d.ts",
       "default": "./dist/css/tokens.css"
     },
+    "./registers.css": {
+      "types": "./dist/css/registers.css.d.ts",
+      "default": "./dist/css/registers.css"
+    },
+    "./themes/addressed.css": {
+      "types": "./dist/themes/addressed.css.d.ts",
+      "default": "./dist/themes/addressed.css"
+    },
+    "./themes/addressed.json": "./dist/themes/addressed.json",
     "./tokens.json": "./dist/tokens.json",
     "./package.json": "./package.json"
   },
@@ -46,7 +55,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && node build-themes.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@usezeno/core": "workspace:*",
+    "@usezeno/fonts": "workspace:*",
     "@usezeno/icons": "workspace:*",
     "@usezeno/tokens": "workspace:*",
     "lit": "^3.3.3"

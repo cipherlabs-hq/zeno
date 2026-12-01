@@ -5,7 +5,7 @@ export default {
     {
       title: 'Variants',
       description:
-        'A toast renders nothing until `show()` is called. It then closes by itself after `duration` milliseconds, 5000 by default. The toast is fixed to the browser window, so it appears at the edge of the window and not inside this example.',
+        'Deprecated: use `zeno-toaster` and `toast()` for new work. A toast renders nothing until `show()` is called. It then closes by itself after `duration` milliseconds, 5000 by default. The toast is fixed to the browser window, so it appears at the edge of the window and not inside this example.',
       html: `<zeno-button variant="outline">Default</zeno-button>
 <zeno-button variant="outline">Info</zeno-button>
 <zeno-button variant="outline">Success</zeno-button>
@@ -108,6 +108,8 @@ toast.addEventListener('close', () => {
   ],
 
   gaps: [
+    // zeno-toast.ts: @deprecated, and a console warning outside production.
+    'Deprecated, and removed in 1.0. Use `zeno-toaster` and `toast()`, which stack, pause on hover and focus, swipe away and take undo and promise states. Outside a production build the element warns once in the console.',
     // zeno-toast.ts:480-481: role="alert" and aria-live="polite" on the
     // same element.
     'The toast has `role="alert"`, which is assertive, and `aria-live="polite"` on the same element. The two do not agree, and no attribute chooses one.',

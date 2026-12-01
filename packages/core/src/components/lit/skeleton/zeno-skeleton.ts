@@ -6,7 +6,10 @@ import { ZenoElement } from '../base/zeno-element.js';
 import type { SkeletonVariant } from '../types.js';
 
 /**
- * A grey placeholder in the shape of content that is still loading.
+ * A grey placeholder in the shape of content that is still loading. A soft
+ * shimmer crosses it, and stops under reduced motion.
+ *
+ * @slot - The real content, shown with a short fade once `loaded` is set.
  *
  * @csspart base
  * @csspart line
@@ -20,7 +23,8 @@ export class ZenoSkeleton extends ZenoElement {
         --skeleton-background: var(--zeno-color-background-subtle);
         --skeleton-highlight: var(--zeno-color-background-muted);
         --skeleton-border-radius: var(--zeno-radius-md);
-        --skeleton-animation-duration: 1.5s;
+        /* A loop, so it sits outside the duration scale. */
+        --skeleton-animation-duration: 1.6s;
 
         display: block;
       }
@@ -89,7 +93,11 @@ export class ZenoSkeleton extends ZenoElement {
         /* Default border radius */
       }
 
-      /* Wave animation */
+      /*
+       * Shimmer: a soft band crosses the shape. It moves with transform only,
+       * so it stays on the compositor. Under reduced motion the loop pauses
+       * and the band is hidden, which leaves a still placeholder.
+       */
       @keyframes skeleton-wave {
         0% {
           transform: translateX(-100%);
@@ -99,39 +107,50 @@ export class ZenoSkeleton extends ZenoElement {
         }
       }
 
-      .skeleton--animated::after {
+      .skeleton--animated::after,
+      .skeleton--animated .skeleton__line::after {
         content: '';
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        inset: 0;
         background: linear-gradient(
           90deg,
-          transparent,
-          var(--skeleton-highlight),
-          transparent
+          transparent 0%,
+          var(--skeleton-highlight) 50%,
+          transparent 100%
         );
-        animation: skeleton-wave var(--skeleton-animation-duration) ease-in-out
-          infinite;
+        opacity: var(--zeno-motion-travel);
+        animation: skeleton-wave var(--skeleton-animation-duration)
+          var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
-      /* Pulse animation */
       @keyframes skeleton-pulse {
-        0% {
-          opacity: 1;
-        }
         50% {
           opacity: 0.6;
         }
-        100% {
-          opacity: 1;
+      }
+
+      .skeleton--pulse,
+      .skeleton--pulse .skeleton__line {
+        animation: skeleton-pulse var(--skeleton-animation-duration)
+          var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
+      }
+
+      /* Content that replaces the placeholder fades in. */
+      .skeleton__content {
+        display: contents;
+      }
+
+      @keyframes skeleton-reveal {
+        from {
+          opacity: 0;
         }
       }
 
-      .skeleton--pulse {
-        animation: skeleton-pulse var(--skeleton-animation-duration) ease-in-out
-          infinite;
+      :host([loaded]) {
+        animation: skeleton-reveal var(--zeno-motion-duration-sm)
+          var(--zeno-motion-easing-out);
       }
 
       /* Multiple lines for paragraph variant */
@@ -147,23 +166,6 @@ export class ZenoSkeleton extends ZenoElement {
         border-radius: var(--skeleton-border-radius);
         position: relative;
         overflow: hidden;
-      }
-
-      .skeleton--animated .skeleton__line::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--skeleton-highlight),
-          transparent
-        );
-        animation: skeleton-wave var(--skeleton-animation-duration) ease-in-out
-          infinite;
       }
 
       .skeleton__line:last-child {
@@ -188,18 +190,6 @@ export class ZenoSkeleton extends ZenoElement {
         }
       }
 
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .skeleton--animated::after,
-        .skeleton--animated .skeleton__line::after {
-          animation: none;
-        }
-
-        .skeleton--pulse {
-          animation: none;
-        }
-      }
-
       /* Print styles */
       @media print {
         .skeleton {
@@ -219,6 +209,12 @@ export class ZenoSkeleton extends ZenoElement {
   @property({ reflect: true }) shape: 'rectangle' | 'circle' = 'rectangle';
   @property({ type: Boolean, reflect: true }) animated = true;
   @property({ reflect: true }) animation: 'wave' | 'pulse' = 'wave';
+  /**
+   * The content has arrived: the element shows its default slot, with a
+   * short fade, in place of the placeholder. Wrap the real content in the
+   * skeleton and set this when it is ready, so the space never jumps.
+   */
+  @property({ type: Boolean, reflect: true }) loaded = false;
   @property() width?: string;
   @property() height?: string;
   @property({ type: Number }) lines?: number;
@@ -228,9 +224,14 @@ export class ZenoSkeleton extends ZenoElement {
    */
   private renderParagraphLines() {
     const lineCount = this.lines || 3;
+    const classes = {
+      'skeleton--paragraph-multiple': true,
+      'skeleton--animated': this.animated && this.animation === 'wave',
+      'skeleton--pulse': this.animated && this.animation === 'pulse',
+    };
 
     return html`
-      <div class="skeleton--paragraph-multiple">
+      <div class=${classMap(classes)} role="presentation" aria-hidden="true">
         ${Array.from(
           { length: lineCount },
           (_, _i) => html` <div class="skeleton__line" part="line"></div> `
@@ -243,6 +244,9 @@ export class ZenoSkeleton extends ZenoElement {
    * Render the component
    */
   override render() {
+    if (this.loaded) {
+      return html`<slot class="skeleton__content"></slot>`;
+    }
     // For paragraph with multiple lines
     if (this.variant === 'paragraph' && this.lines && this.lines > 1) {
       return this.renderParagraphLines();

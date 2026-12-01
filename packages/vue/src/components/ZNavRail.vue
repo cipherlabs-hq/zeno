@@ -196,7 +196,7 @@ const emit = defineEmits<ZNavRailEmits>();
 
 // Use motion for label animations
 const { onBeforeEnter, onEnter, onLeave } = useMotion({
-  duration: 300,
+  duration: 320,
   easing: 'ease-out',
 });
 

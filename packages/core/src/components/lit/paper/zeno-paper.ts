@@ -30,8 +30,7 @@ export class ZenoPaper extends ZenoElement {
         background: var(--paper-background);
         border-radius: var(--paper-border-radius);
         padding: var(--paper-padding);
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
       }
 
       /* Elevation variants */
@@ -71,29 +70,33 @@ export class ZenoPaper extends ZenoElement {
       }
 
       .paper--clickable:hover {
-        transform: translateY(-2px);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .paper--clickable.paper--elevation-0:hover,
       .paper--clickable.paper--elevation-1:hover {
         box-shadow: var(--zeno-shadow-sm);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .paper--clickable.paper--elevation-2:hover {
         box-shadow: var(--zeno-shadow-md);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .paper--clickable.paper--elevation-3:hover,
       .paper--clickable.paper--elevation-4:hover {
         box-shadow: var(--zeno-shadow-lg);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .paper--clickable.paper--elevation-5:hover {
         box-shadow: var(--zeno-shadow-xl);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .paper--clickable:active {
-        transform: translateY(0);
+        transform: var(--_motion-press);
       }
 
       /* Padding variants */
@@ -179,17 +182,6 @@ export class ZenoPaper extends ZenoElement {
 
         .paper--outlined {
           border-width: 2px;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .paper {
-          transition: none;
-        }
-
-        .paper--clickable:hover {
-          transform: none;
         }
       }
 

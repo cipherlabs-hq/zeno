@@ -38,9 +38,15 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
         --checkbox-border-color: var(--zeno-color-border-control);
         --checkbox-checked-background: var(--zeno-color-accent-solid);
         --checkbox-checked-border-color: var(--zeno-color-accent-solid);
-        --checkbox-focus-ring: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
-        --checkbox-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        /* A checkbox answers at once: duration.xs. */
+        --checkbox-transition:
+          background-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out),
+          border-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out),
+          color var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          opacity var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          transform var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out);
 
         display: inline-block;
       }
@@ -104,8 +110,8 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
 
       /* Focus state */
       .checkbox__input:focus-visible ~ .checkbox__box {
-        outline: none;
-        box-shadow: var(--checkbox-focus-ring);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Checked state */
@@ -124,7 +130,7 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
         height: 100%;
         color: var(--zeno-color-accent-on-solid);
         opacity: 0;
-        transform: scale(0.8);
+        transform: scale(calc(1 - 0.2 * var(--zeno-motion-travel)));
         transition: var(--checkbox-transition);
       }
 
@@ -161,7 +167,7 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
       }
 
       .checkbox--invalid .checkbox__input:focus-visible ~ .checkbox__box {
-        box-shadow: 0 0 0 3px var(--zeno-color-danger-subtle-hover);
+        outline-color: var(--zeno-color-danger-solid);
       }
 
       /* Required indicator */
@@ -194,7 +200,7 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
 
         .checkbox__input:focus-visible ~ .checkbox__box {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
         }
 
@@ -202,14 +208,6 @@ export class ZenoCheckbox extends FormFieldMixin(ZenoElement) {
         .checkbox__input:indeterminate ~ .checkbox__box {
           background: ButtonText;
           border-color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .checkbox__box,
-        .checkbox__icon {
-          transition: none;
         }
       }
 

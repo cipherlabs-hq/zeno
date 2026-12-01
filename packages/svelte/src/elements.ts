@@ -5,6 +5,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type {
   AccordionItem,
   BreadcrumbItem,
+  CommandItem,
   DataTableRow,
   DialogCloseSource,
   FormValue,
@@ -18,15 +19,19 @@ import type {
   UploadedFile,
   ZenoAccordion,
   ZenoAlert,
+  ZenoAnimatedNumber,
   ZenoAvatar,
   ZenoBadge,
   ZenoBaseField,
   ZenoBreadcrumb,
   ZenoButton,
+  ZenoCancelLines,
   ZenoCard,
   ZenoCheckbox,
   ZenoChip,
   ZenoCodeSnippet,
+  ZenoCombobox,
+  ZenoCommandMenu,
   ZenoContainer,
   ZenoDataTable,
   ZenoDatePicker,
@@ -44,13 +49,18 @@ import type {
   ZenoNavRail,
   ZenoPagination,
   ZenoPaper,
+  ZenoPaperGrain,
+  ZenoPostcard,
+  ZenoPostmark,
   ZenoProgressBar,
   ZenoRadio,
   ZenoRadioGroup,
   ZenoSelect,
+  ZenoSheet,
   ZenoSkeleton,
   ZenoSlider,
   ZenoSpinner,
+  ZenoStampFrame,
   ZenoStepper,
   ZenoSwitch,
   ZenoTabs,
@@ -58,6 +68,7 @@ import type {
   ZenoTextarea,
   ZenoThemeToggle,
   ZenoToast,
+  ZenoToaster,
   ZenoToggletip,
   ZenoTooltip,
 } from '@usezeno/core/web-components';
@@ -143,6 +154,32 @@ export interface ZenoElements {
        * The close button was pressed.
        */
       onclose?: (event: CustomEvent) => void;
+    }
+  >;
+  /**
+   * A number whose digits roll to the new value when it changes: a count, a
+   * total, an RSVP tally. Formatting comes from `Intl.NumberFormat`, so
+   * currency, percent, compact notation and every locale work.
+   *
+   * It shows the first value as it is, and animates only when the value
+   * changes after that. Under reduced motion it changes at once. The digits are
+   * tabular, so the width does not jump. Built on number-flow
+   * (https://number-flow.barvian.me), MIT License.
+   */
+  'zeno-animated-number': ElementProps<
+    ZenoAnimatedNumber,
+    | 'format'
+    | 'locales'
+    | 'noAnimation'
+    | 'numberPrefix'
+    | 'numberSuffix'
+    | 'testId'
+    | 'trend'
+    | 'value',
+    {
+      'no-animation'?: ZenoAnimatedNumber['noAnimation'];
+      'number-prefix'?: ZenoAnimatedNumber['numberPrefix'];
+      'number-suffix'?: ZenoAnimatedNumber['numberSuffix'];
     }
   >;
   /**
@@ -275,6 +312,16 @@ export interface ZenoElements {
     }
   >;
   /**
+   * Wavy postal cancel lines: a few parallel waves, for a section divider or
+   * next to a postmark. Always decoration, so always hidden from assistive
+   * technology.
+   */
+  'zeno-cancel-lines': ElementProps<
+    ZenoCancelLines,
+    'amplitude' | 'gap' | 'lines' | 'testId' | 'wavelength' | 'waves',
+    Record<never, never>
+  >;
+  /**
    * A bordered surface for one subject, with optional cover, header and footer.
    */
   'zeno-card': ElementProps<
@@ -397,6 +444,96 @@ export interface ZenoElements {
        * The clipboard refused the text.
        */
       'oncopy-failed'?: (event: CustomEvent<{ error: unknown }>) => void;
+    }
+  >;
+  /**
+   * A text field that filters a list of options as you type, and takes its
+   * value from the option you choose. Use it in place of `zeno-select` when
+   * the list is long enough that people would rather type than scroll.
+   *
+   * It shares its search with `zeno-command-menu`: fuzzy matching on the
+   * label and keywords, groups, and the same keys. Inside a form it submits the
+   * chosen option's `value`.
+   */
+  'zeno-combobox': ElementProps<
+    ZenoCombobox,
+    | 'defaultValue'
+    | 'dirty'
+    | 'disabled'
+    | 'emptyText'
+    | 'error'
+    | 'hideRequiredIndicator'
+    | 'label'
+    | 'name'
+    | 'options'
+    | 'placeholder'
+    | 'readonly'
+    | 'required'
+    | 'testId'
+    | 'touched'
+    | 'value',
+    {
+      'empty-text'?: ZenoCombobox['emptyText'];
+      'hide-required-indicator'?: ZenoCombobox['hideRequiredIndicator'];
+      /**
+       * An option was chosen, or the field was cleared.
+       */
+      onchange?: (
+        event: CustomEvent<{ value: string; item: CommandItem | undefined }>
+      ) => void;
+      /**
+       * Same as change; sent first, as a native control does.
+       */
+      oninput?: (
+        event: CustomEvent<{ value: string; item: CommandItem | undefined }>
+      ) => void;
+      /**
+       * The text in the field changed.
+       */
+      onsearch?: (event: CustomEvent<{ query: string }>) => void;
+    }
+  >;
+  /**
+   * A command menu: a search field over a list of commands, opened with ⌘K
+   * (Ctrl+K elsewhere). Typing filters the list with fuzzy matching, the arrow
+   * keys move through it and Enter runs the highlighted command. Built on a
+   * native modal `<dialog>`.
+   *
+   * Commands are data (`items`), so a framework passes an array. Each item can
+   * have a group, keywords, a description, an icon and a shortcut to show.
+   */
+  'zeno-command-menu': ElementProps<
+    ZenoCommandMenu,
+    | 'emptyText'
+    | 'hotkey'
+    | 'items'
+    | 'keepOpen'
+    | 'label'
+    | 'noFooter'
+    | 'open'
+    | 'placeholder'
+    | 'query'
+    | 'testId',
+    {
+      'empty-text'?: ZenoCommandMenu['emptyText'];
+      'keep-open'?: ZenoCommandMenu['keepOpen'];
+      'no-footer'?: ZenoCommandMenu['noFooter'];
+      /**
+       * A command was chosen. The menu closes unless `keep-open` is set or the event is cancelled.
+       */
+      onselect?: (event: CustomEvent<{ item: CommandItem }>) => void;
+      /**
+       * The search text changed.
+       */
+      onsearch?: (event: CustomEvent<{ query: string }>) => void;
+      /**
+       * The menu opened.
+       */
+      onopen?: (event: CustomEvent) => void;
+      /**
+       * The menu closed.
+       */
+      onclose?: (event: CustomEvent) => void;
     }
   >;
   /**
@@ -892,6 +1029,51 @@ export interface ZenoElements {
     Record<never, never>
   >;
   /**
+   * A faint paper grain laid over its parent: fractal noise in the ink colour.
+   * Put it inside an element that is positioned (`position: relative`), as
+   * the last child. It is static, hidden from assistive technology and lets
+   * pointer events through to what is under it.
+   */
+  'zeno-paper-grain': ElementProps<
+    ZenoPaperGrain,
+    'strength' | 'testId',
+    Record<never, never>
+  >;
+  /**
+   * A card laid out like the back of a postcard: a small label across the
+   * top, the message on the left, and on the right a stamp corner with a
+   * postmark over it, above ruled address lines. On a narrow card the two
+   * sides stack.
+   *
+   * Put a `zeno-stamp-frame` (or any artwork) in the `stamp` slot and a
+   * `zeno-postmark` in the `postmark` slot. Each element in the `address`
+   * slot sits on a ruled line. With nothing in it, the card draws
+   * `address-lines` empty lines.
+   */
+  'zeno-postcard': ElementProps<
+    ZenoPostcard,
+    'addressLines' | 'headerText' | 'testId',
+    {
+      'address-lines'?: ZenoPostcard['addressLines'];
+      'header-text'?: ZenoPostcard['headerText'];
+    }
+  >;
+  /**
+   * A circular postmark: two rings, text along the top and bottom arcs and a
+   * short value in the middle, with optional wavy cancel lines trailing to the
+   * right. Drawn in one ink colour.
+   *
+   * It is decoration by default and hidden from assistive technology. Give it
+   * a `label` to expose it as an image with that name.
+   */
+  'zeno-postmark': ElementProps<
+    ZenoPostmark,
+    'bottom' | 'cancelLines' | 'center' | 'label' | 'testId' | 'top',
+    {
+      'cancel-lines'?: ZenoPostmark['cancelLines'];
+    }
+  >;
+  /**
    * Shows how much of a task is done.
    */
   'zeno-progress-bar': ElementProps<
@@ -1041,7 +1223,64 @@ export interface ZenoElements {
     }
   >;
   /**
-   * A grey placeholder in the shape of content that is still loading.
+   * A panel for detail or a short task that keeps the page behind it in view.
+   * On a narrow screen it is a bottom sheet that can be dragged: down to close,
+   * or between `snap-points`. On a wide screen it is a panel on the end side.
+   * Built on a native modal `<dialog>`, like `zeno-drawer`.
+   *
+   * With `peek`, the wide-screen panel is not modal: there is no scrim, the
+   * page stays usable and focus is not trapped, so a list beside it can drive
+   * what it shows (Linear's issue peek). Focus moves into the panel only when
+   * it opens, and Escape closes it from anywhere. Below 40rem a peek sheet is
+   * still a modal bottom sheet.
+   *
+   * A release carries its speed: a flick moves one snap point or closes, and
+   * the sheet settles with a spring. Under reduced motion it moves at once.
+   */
+  'zeno-sheet': ElementProps<
+    ZenoSheet,
+    | 'activeSnap'
+    | 'closeLabel'
+    | 'heading'
+    | 'noBackdropClose'
+    | 'noCloseButton'
+    | 'noEscapeClose'
+    | 'open'
+    | 'peek'
+    | 'placement'
+    | 'returnValue'
+    | 'snapPoints'
+    | 'testId',
+    {
+      'active-snap'?: ZenoSheet['activeSnap'];
+      'close-label'?: ZenoSheet['closeLabel'];
+      'no-backdrop-close'?: ZenoSheet['noBackdropClose'];
+      'no-close-button'?: ZenoSheet['noCloseButton'];
+      'no-escape-close'?: ZenoSheet['noEscapeClose'];
+      'snap-points'?: ZenoSheet['snapPoints'];
+      /**
+       * The sheet opened.
+       */
+      onopen?: (event: CustomEvent) => void;
+      /**
+       * The sheet closed.
+       */
+      onclose?: (event: CustomEvent<{ returnValue: string }>) => void;
+      /**
+       * The close button, the backdrop, Escape or a drag asked to close. Cancel it to keep the sheet open.
+       */
+      'onrequest-close'?: (
+        event: CustomEvent<{ source: DialogCloseSource | 'drag' }>
+      ) => void;
+      /**
+       * A drag settled on another snap point.
+       */
+      'onsnap-change'?: (event: CustomEvent<{ index: number }>) => void;
+    }
+  >;
+  /**
+   * A grey placeholder in the shape of content that is still loading. A soft
+   * shimmer crosses it, and stops under reduced motion.
    */
   'zeno-skeleton': ElementProps<
     ZenoSkeleton,
@@ -1049,6 +1288,7 @@ export interface ZenoElements {
     | 'animation'
     | 'height'
     | 'lines'
+    | 'loaded'
     | 'shape'
     | 'testId'
     | 'variant'
@@ -1102,6 +1342,24 @@ export interface ZenoElements {
     ZenoSpinner,
     'label' | 'size' | 'testId' | 'variant',
     Record<never, never>
+  >;
+  /**
+   * A perforated postage-stamp frame around a picture or anything else.
+   *
+   * The frame keeps the aspect ratio of `width` and `height` and scales to the
+   * width it is given, so the perforations stay round at every size. With an
+   * `inset` the content sits on stamp paper inside a hairline perforated edge,
+   * with room for a `footer` strip below it. With `inset="0"` the content
+   * itself is cut to the perforated shape, edge to edge.
+   *
+   * The frame is decoration. Give a picture inside it its own alt text.
+   */
+  'zeno-stamp-frame': ElementProps<
+    ZenoStampFrame,
+    'footerHeight' | 'height' | 'inset' | 'radius' | 'testId' | 'width',
+    {
+      'footer-height'?: ZenoStampFrame['footerHeight'];
+    }
   >;
   /**
    * The steps of a process and how far along it is.
@@ -1279,9 +1537,6 @@ export interface ZenoElements {
       ontoggle?: (event: CustomEvent<{ theme: ThemePreference }>) => void;
     }
   >;
-  /**
-   * A short message that appears over the page and goes away by itself.
-   */
   'zeno-toast': ElementProps<
     ZenoToast,
     | 'closable'
@@ -1296,18 +1551,32 @@ export interface ZenoElements {
     | 'variant',
     {
       'show-progress'?: ZenoToast['showProgress'];
-      /**
-       * The toast appeared.
-       */
-      onshow?: (event: CustomEvent) => void;
-      /**
-       * The toast finished hiding.
-       */
-      onhide?: (event: CustomEvent) => void;
-      /**
-       * The close button was pressed.
-       */
-      onclose?: (event: CustomEvent) => void;
+    }
+  >;
+  /**
+   * Where toasts appear. Put one on the page, near the end of `<body>`, and
+   * call `toast()` from anywhere. When `toast()` is called with no toaster on
+   * the page, one is added.
+   *
+   * New toasts stack in front of older ones, which peek out behind. Pointing
+   * at the stack or moving focus into it opens it out so every toast can be
+   * read and used, and pauses the timers. A toast can be swiped away, closed
+   * with its button, or closed with Escape when it has focus. Alt+T moves
+   * focus to the toasts.
+   */
+  'zeno-toaster': ElementProps<
+    ZenoToaster,
+    | 'closeLabel'
+    | 'duration'
+    | 'expand'
+    | 'hotkey'
+    | 'label'
+    | 'position'
+    | 'testId'
+    | 'visibleToasts',
+    {
+      'close-label'?: ZenoToaster['closeLabel'];
+      'visible-toasts'?: ZenoToaster['visibleToasts'];
     }
   >;
   /**

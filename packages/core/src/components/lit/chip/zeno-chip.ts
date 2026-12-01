@@ -22,7 +22,7 @@ export class ZenoChip extends ZenoElement {
     ZenoElement.baseStyles,
     css`
       :host {
-        --chip-height: var(--zeno-spacing-8);
+        --chip-height: var(--zeno-control-height-sm);
         --chip-padding: var(--zeno-spacing-2) var(--zeno-spacing-3);
         --chip-font-size: var(--zeno-font-size-sm);
         --chip-border-radius: var(--zeno-radius-full);
@@ -34,21 +34,25 @@ export class ZenoChip extends ZenoElement {
 
       /* Size variants */
       :host([size='xs']) {
-        --chip-height: var(--zeno-spacing-6);
+        --chip-height: calc(
+          var(--zeno-control-height-xs) - var(--zeno-spacing-1)
+        );
         --chip-padding: var(--zeno-spacing-1) var(--zeno-spacing-2);
         --chip-font-size: var(--zeno-font-size-xs);
         --chip-gap: var(--zeno-spacing-1);
       }
 
       :host([size='sm']) {
-        --chip-height: var(--zeno-spacing-7);
+        --chip-height: var(--zeno-control-height-xs);
         --chip-padding: var(--zeno-spacing-1-5) var(--zeno-spacing-2-5);
         --chip-font-size: var(--zeno-font-size-sm);
         --chip-gap: var(--zeno-spacing-1);
       }
 
       :host([size='lg']) {
-        --chip-height: var(--zeno-spacing-9);
+        --chip-height: calc(
+          var(--zeno-control-height-sm) + var(--zeno-spacing-1)
+        );
         --chip-padding: var(--zeno-spacing-2-5) var(--zeno-spacing-3-5);
         --chip-font-size: var(--zeno-font-size-md);
         --chip-gap: var(--zeno-spacing-2);
@@ -67,8 +71,7 @@ export class ZenoChip extends ZenoElement {
         line-height: 1;
         white-space: nowrap;
         cursor: default;
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         position: relative;
         overflow: hidden;
       }
@@ -79,13 +82,11 @@ export class ZenoChip extends ZenoElement {
       }
 
       .chip--clickable:hover {
-        transform: translateY(-1px);
-        box-shadow: var(--zeno-shadow-xs);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .chip--clickable:active {
-        transform: translateY(0);
-        box-shadow: none;
+        transform: var(--_motion-press);
       }
 
       /* Variants */
@@ -229,22 +230,27 @@ export class ZenoChip extends ZenoElement {
         color: currentColor;
         cursor: pointer;
         border-radius: var(--zeno-radius-sm);
-        transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        transition: var(--_motion-control);
         flex-shrink: 0;
       }
 
       .chip__remove:hover {
         background-color: color-mix(in srgb, currentColor 12%, transparent);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .chip__remove:active:not(:disabled) {
+        transform: var(--_motion-press);
       }
 
       .chip__remove:focus-visible {
-        outline: 2px solid currentColor;
+        outline: var(--zeno-focus-ring-width) solid currentColor;
         outline-offset: -2px;
       }
 
       .chip--filled .chip__remove:hover {
         background-color: color-mix(in srgb, currentColor 12%, transparent);
+        transition-duration: var(--_motion-hover-in);
       }
 
       /* Label */
@@ -270,17 +276,6 @@ export class ZenoChip extends ZenoElement {
         .chip--subtle {
           background-color: ButtonFace;
           color: ButtonText;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .chip {
-          transition: none;
-        }
-
-        .chip--clickable:hover {
-          transform: none;
         }
       }
     `,

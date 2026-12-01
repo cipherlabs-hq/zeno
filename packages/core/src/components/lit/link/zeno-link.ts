@@ -33,13 +33,14 @@ export class ZenoLink extends ZenoElement {
         text-underline-offset: 0.2em;
         border-radius: var(--zeno-radius-xs);
         transition: color var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+          var(--zeno-motion-easing-out);
       }
 
       .link:hover,
       ::slotted(a:hover) {
         color: var(--zeno-color-accent-solid-hover);
         text-decoration-thickness: 2px;
+        transition-duration: var(--zeno-motion-duration-instant);
       }
 
       .link:focus-visible,

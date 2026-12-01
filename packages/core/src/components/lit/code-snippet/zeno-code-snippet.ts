@@ -91,15 +91,18 @@ export class ZenoCodeSnippet extends ZenoElement {
         font: inherit;
         font-size: var(--zeno-font-size-sm);
         cursor: pointer;
+        transition: var(--_motion-control);
       }
 
       .snippet__copy:hover {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-text-primary);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .snippet__copy:active {
         background: var(--zeno-color-background-active);
+        transform: var(--_motion-press);
       }
 
       .snippet__copy--done {

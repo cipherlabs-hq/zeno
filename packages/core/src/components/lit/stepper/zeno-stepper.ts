@@ -39,8 +39,7 @@ export class ZenoStepper extends ZenoElement {
         --stepper-color-active: var(--zeno-color-accent-text);
         --stepper-color-inactive: var(--zeno-color-border-control);
         --stepper-color-error: var(--zeno-color-danger-text);
-        --stepper-transition: all var(--zeno-motion-duration-md)
-          var(--zeno-motion-easing-ease-out);
+        --stepper-transition: var(--_motion-control);
 
         display: block;
       }
@@ -136,11 +135,12 @@ export class ZenoStepper extends ZenoElement {
       .stepper__step:hover:not(.stepper__step--disabled) {
         border-color: var(--zeno-color-accent-solid);
         color: var(--zeno-color-accent-text);
+        transition-duration: var(--_motion-hover-in);
       }
 
       .stepper__step:focus-visible {
-        outline: 2px solid var(--zeno-color-accent-solid);
-        outline-offset: 2px;
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Step states */
@@ -281,16 +281,8 @@ export class ZenoStepper extends ZenoElement {
 
         .stepper__step--active {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .stepper__step,
-        .stepper__line {
-          transition: none;
         }
       }
 

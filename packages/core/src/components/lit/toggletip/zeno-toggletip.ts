@@ -3,7 +3,10 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { ZenoElement } from '../base/zeno-element.js';
 // Elements this one renders, so that importing it alone is enough.
 import '../icon/zeno-icon.js';
-import { AnchoredPopover } from '../base/anchored-popover.js';
+import {
+  AnchoredPopover,
+  popoverMotionStyles,
+} from '../base/anchored-popover.js';
 
 /**
  * A small button that opens a note on click, tap, Enter or Space. Unlike a
@@ -40,10 +43,19 @@ export class ZenoToggletip extends ZenoElement {
         cursor: pointer;
       }
 
+      .toggletip__button {
+        transition: var(--_motion-control);
+      }
+
       .toggletip__button:hover,
       .toggletip__button[aria-expanded='true'] {
         background: var(--zeno-color-background-hover);
         color: var(--zeno-color-text-primary);
+        transition-duration: var(--_motion-hover-in);
+      }
+
+      .toggletip__button:active {
+        transform: var(--_motion-press);
       }
 
       .toggletip__button zeno-icon {
@@ -72,7 +84,7 @@ export class ZenoToggletip extends ZenoElement {
         z-index: var(--zeno-z-index-popover);
       }
 
-      .toggletip__content:not(:popover-open) {
+      .toggletip__content:not([data-open]) {
         display: none;
       }
 
@@ -98,6 +110,10 @@ export class ZenoToggletip extends ZenoElement {
         }
       }
     `,
+    popoverMotionStyles(
+      '.toggletip__content',
+      '.toggletip__content[data-open]'
+    ),
   ];
 
   /** The name of the button, such as “Why there is no score”. */
@@ -177,6 +193,7 @@ export class ZenoToggletip extends ZenoElement {
         class="toggletip__content"
         part="content"
         popover="manual"
+        ?data-open=${this.open}
       >
         <slot></slot>
       </div>

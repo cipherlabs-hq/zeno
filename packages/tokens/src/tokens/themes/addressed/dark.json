@@ -1,0 +1,294 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "page": {
+        "$value": "{palette.warm.950}"
+      },
+      "surface": {
+        "$value": "{palette.warm.900}"
+      },
+      "paper": {
+        "$value": "{palette.warm.925}"
+      },
+      "subtle": {
+        "$value": "{palette.warm.850}"
+      },
+      "muted": {
+        "$value": "{palette.warm.800}"
+      },
+      "hover": {
+        "$value": "rgba(245, 240, 241, 0.06)"
+      },
+      "active": {
+        "$value": "rgba(245, 240, 241, 0.1)"
+      },
+      "selected": {
+        "$value": "#3a2328"
+      },
+      "disabled": {
+        "$value": "{palette.warm.850}"
+      },
+      "inverse": {
+        "$value": "#f5f0f1"
+      },
+      "scrim": {
+        "$value": "rgba(10, 7, 8, 0.65)"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "#f5f0f1"
+      },
+      "secondary": {
+        "$value": "#d6cdd0"
+      },
+      "tertiary": {
+        "$value": "#b3a7aa"
+      },
+      "placeholder": {
+        "$value": "#b3a7aa"
+      },
+      "disabled": {
+        "$value": "#6f6468"
+      },
+      "inverse": {
+        "$value": "{palette.warm.ink}"
+      },
+      "invalid": {
+        "$value": "{palette.brick.300}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{palette.warm.850}"
+      },
+      "default": {
+        "$value": "#3d3437"
+      },
+      "strong": {
+        "$value": "#4d4346"
+      },
+      "control": {
+        "$value": "#7a6e72"
+      },
+      "controlHover": {
+        "$value": "#95898d"
+      },
+      "disabled": {
+        "$value": "#3d3437"
+      },
+      "invalid": {
+        "$value": "{palette.brick.400}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{palette.rose.500}"
+      }
+    },
+    "link": {
+      "default": {
+        "$value": "{palette.rose.300}"
+      },
+      "hover": {
+        "$value": "{palette.rose.200}"
+      },
+      "active": {
+        "$value": "{palette.rose.100}"
+      },
+      "visited": {
+        "$value": "{palette.rose.200}"
+      }
+    },
+    "selection": {
+      "background": {
+        "$value": "{palette.rose.900}"
+      },
+      "text": {
+        "$value": "#f5f0f1"
+      }
+    },
+    "accent": {
+      "solid": {
+        "$value": "{palette.rose.500}"
+      },
+      "solidHover": {
+        "$value": "{palette.rose.400}"
+      },
+      "solidActive": {
+        "$value": "{palette.rose.300}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.950}"
+      },
+      "subtle": {
+        "$value": "#2e1a1e"
+      },
+      "subtleHover": {
+        "$value": "#3d2228"
+      },
+      "border": {
+        "$value": "{palette.rose.400}"
+      },
+      "text": {
+        "$value": "{palette.rose.300}"
+      }
+    },
+    "neutral": {
+      "solid": {
+        "$value": "#e6dedf"
+      },
+      "solidHover": {
+        "$value": "#f5f0f1"
+      },
+      "solidActive": {
+        "$value": "{palette.warm.0}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.950}"
+      },
+      "subtle": {
+        "$value": "{palette.warm.850}"
+      },
+      "subtleHover": {
+        "$value": "{palette.warm.800}"
+      },
+      "border": {
+        "$value": "#7a6e72"
+      },
+      "text": {
+        "$value": "#d6cdd0"
+      }
+    },
+    "success": {
+      "solid": {
+        "$value": "{palette.sage.400}"
+      },
+      "solidHover": {
+        "$value": "{palette.sage.300}"
+      },
+      "solidActive": {
+        "$value": "{palette.sage.200}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.950}"
+      },
+      "subtle": {
+        "$value": "{palette.sage.950}"
+      },
+      "subtleHover": {
+        "$value": "{palette.sage.900}"
+      },
+      "border": {
+        "$value": "{palette.sage.500}"
+      },
+      "text": {
+        "$value": "{palette.sage.300}"
+      }
+    },
+    "warning": {
+      "solid": {
+        "$value": "{palette.ochre.400}"
+      },
+      "solidHover": {
+        "$value": "{palette.ochre.300}"
+      },
+      "solidActive": {
+        "$value": "{palette.ochre.200}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.950}"
+      },
+      "subtle": {
+        "$value": "{palette.ochre.950}"
+      },
+      "subtleHover": {
+        "$value": "{palette.ochre.900}"
+      },
+      "border": {
+        "$value": "{palette.ochre.500}"
+      },
+      "text": {
+        "$value": "{palette.ochre.300}"
+      }
+    },
+    "danger": {
+      "solid": {
+        "$value": "{palette.brick.400}"
+      },
+      "solidHover": {
+        "$value": "{palette.brick.300}"
+      },
+      "solidActive": {
+        "$value": "{palette.brick.200}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.950}"
+      },
+      "subtle": {
+        "$value": "{palette.brick.950}"
+      },
+      "subtleHover": {
+        "$value": "{palette.brick.900}"
+      },
+      "border": {
+        "$value": "{palette.brick.500}"
+      },
+      "text": {
+        "$value": "{palette.brick.300}"
+      }
+    },
+    "info": {
+      "solid": {
+        "$value": "{palette.slate.400}"
+      },
+      "solidHover": {
+        "$value": "{palette.slate.300}"
+      },
+      "solidActive": {
+        "$value": "{palette.slate.200}"
+      },
+      "onSolid": {
+        "$value": "{palette.warm.950}"
+      },
+      "subtle": {
+        "$value": "{palette.slate.950}"
+      },
+      "subtleHover": {
+        "$value": "{palette.slate.900}"
+      },
+      "border": {
+        "$value": "{palette.slate.500}"
+      },
+      "text": {
+        "$value": "{palette.slate.300}"
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "On dark surfaces depth comes from a faint light hairline, then a deep shadow.",
+    "xs": {
+      "$value": "0 1px 1px 0 rgba(0, 0, 0, 0.4)"
+    },
+    "sm": {
+      "$value": "inset 0 0 0 1px rgba(245, 240, 241, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.45)"
+    },
+    "md": {
+      "$value": "inset 0 0 0 1px rgba(245, 240, 241, 0.06), 0 4px 12px -4px rgba(0, 0, 0, 0.5)"
+    },
+    "lg": {
+      "$value": "inset 0 0 0 1px rgba(245, 240, 241, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.6)"
+    },
+    "xl": {
+      "$value": "inset 0 0 0 1px rgba(245, 240, 241, 0.08), 0 16px 32px -12px rgba(0, 0, 0, 0.65)"
+    },
+    "2xl": {
+      "$value": "inset 0 0 0 1px rgba(245, 240, 241, 0.08), 0 28px 56px -16px rgba(0, 0, 0, 0.7)"
+    },
+    "inset": {
+      "$value": "inset 0 1px 2px 0 rgba(0, 0, 0, 0.4)"
+    }
+  }
+}

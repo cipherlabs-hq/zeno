@@ -85,6 +85,7 @@ export class ZenoSpinner extends ZenoElement {
         border-color: transparent;
         border-top-color: var(--spinner-color);
         animation: spin var(--zeno-motion-duration-xl) linear infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       /* Dots variant */
@@ -100,7 +101,9 @@ export class ZenoSpinner extends ZenoElement {
         height: calc(var(--spinner-size) * 0.2);
         border-radius: 50%;
         background-color: var(--spinner-color);
-        animation: pulse var(--zeno-motion-duration-xl) ease-in-out infinite;
+        animation: pulse var(--zeno-motion-duration-xl)
+          var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       .spinner--dots .spinner__dot:nth-child(2) {
@@ -115,7 +118,9 @@ export class ZenoSpinner extends ZenoElement {
       .spinner--ring .spinner__fill {
         border-color: var(--spinner-color);
         border-right-color: transparent;
-        animation: spin var(--zeno-motion-duration-md) ease-in-out infinite;
+        animation: spin var(--zeno-motion-duration-md)
+          var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       /* Bars variant */
@@ -130,7 +135,9 @@ export class ZenoSpinner extends ZenoElement {
         width: calc(var(--spinner-size) * 0.15);
         height: calc(var(--spinner-size) * 0.5);
         background-color: var(--spinner-color);
-        animation: stretch var(--zeno-motion-duration-xl) ease-in-out infinite;
+        animation: stretch var(--zeno-motion-duration-xl)
+          var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
       }
 
       .spinner--bars .spinner__bar:nth-child(2) {
@@ -144,8 +151,15 @@ export class ZenoSpinner extends ZenoElement {
       /* Pulse variant */
       .spinner--pulse .spinner__fill {
         background-color: var(--spinner-color);
-        animation: pulse-scale var(--zeno-motion-duration-xl) ease-in-out
-          infinite;
+        animation: pulse-scale var(--zeno-motion-duration-xl)
+          var(--zeno-motion-easing-in-out) infinite;
+        animation-play-state: var(--zeno-motion-loop);
+        /* Paused under reduced motion, this loop would stop on its empty first
+           frame. Start it half way through then, so the dot stays visible. */
+        animation-delay: calc(
+          var(--zeno-motion-duration-xl) * -0.5 *
+            (1 - var(--zeno-motion-travel))
+        );
       }
 
       /* Label */
@@ -199,27 +213,6 @@ export class ZenoSpinner extends ZenoElement {
         50% {
           transform: scale(1);
           opacity: 0.5;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .spinner__fill,
-        .spinner__dot,
-        .spinner__bar {
-          animation: none !important;
-        }
-
-        .spinner--circle .spinner__fill::after {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: calc(var(--spinner-size) * 0.3);
-          height: calc(var(--spinner-size) * 0.3);
-          background-color: var(--spinner-color);
-          border-radius: 50%;
-          transform: translate(-50%, -50%);
         }
       }
 

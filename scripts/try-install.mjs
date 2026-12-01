@@ -48,6 +48,7 @@ const flag = name => args.includes(name);
 
 const PACKAGES = [
   'tokens',
+  'fonts',
   'core',
   'react',
   'vue',

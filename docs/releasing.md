@@ -10,11 +10,12 @@ tried and what has not.
 
 ## What gets released
 
-Seven packages, always together and always with the same version number:
+Eight packages, always together and always with the same version number:
 
 | Package                | Depends on                              |
 | ---------------------- | --------------------------------------- |
 | `@usezeno/tokens`      | nothing                                 |
+| `@usezeno/fonts`       | nothing                                 |
 | `@usezeno/core`        | `@usezeno/tokens`                       |
 | `@usezeno/react`       | `@usezeno/core`                         |
 | `@usezeno/svelte`      | `@usezeno/core`                         |
@@ -23,7 +24,7 @@ Seven packages, always together and always with the same version number:
 | `@usezeno/styles`      | nothing, and nothing depends on it      |
 
 They are a Changesets "fixed" group (`.changeset/config.json`), so one bump
-moves all seven. The Storybook, the site and the examples are never published.
+moves all eight. The Storybook, the site and the examples are never published.
 
 ## How a release works
 
@@ -68,7 +69,7 @@ repository and this workflow file.
   fails if a tarball carries tests, stories, secrets or `node_modules`, if an
   export points at a missing file, or if a source map names a source that is
   not in the tarball.
-- `node scripts/try-install.mjs --tarballs <dir>`: installs the seven
+- `node scripts/try-install.mjs --tarballs <dir>`: installs the eight
   tarballs into a new project outside the repository, type-checks a React
   file against the shipped types, and loads a bundled page in Chromium.
 
@@ -170,7 +171,10 @@ are still to do.
 1. **Done. What the history shows.** The public history starts at one commit
    authored with the company email address. The earlier history was not
    pushed.
-2. **Done. Which packages are published.** All seven. Nothing depends on
+2. **Done. Which packages are published.** All seven, and from 2026-11-30
+   an eighth, `@usezeno/fonts`, which holds the font files so that
+   `@usezeno/tokens` stays small. It needs its own placeholder (step 11) and
+   trusted publisher (step 12) before the first release. Nothing depends on
    `@usezeno/styles`, so it could have stayed private. `@usezeno/vue` depends
    on `@usezeno/composables`, so those two go together. `pnpm release:check`
    fails if a public package depends on a private one.
@@ -214,7 +218,7 @@ are still to do.
     your account can publish to it with two-factor authentication on.
 11. **Owner. Decide how the first version gets onto npm.** npm sets up a
     trusted publisher in the settings of a package that already exists. The
-    seven packages do not exist yet. The choices:
+    eight packages do not exist yet. The choices:
     - **A. Publish 0.1.0 by hand, then switch.** After step 14, download the
       tarballs the `pack` job made, or build them with
       `pnpm release:check --keep <dir>`, and run `npm publish <tarball>` for
@@ -279,7 +283,7 @@ are still to do.
 
     It installs the packages from npm into a new project outside the
     repository and runs the same checks as before the release. Also look at
-    each package page on npmjs.com for the provenance badge, at the seven
+    each package page on npmjs.com for the provenance badge, at the eight
     tags, and at the GitHub Releases.
 
 18. **Agent. Check the site** says 0.1.0 and no longer says that nothing is

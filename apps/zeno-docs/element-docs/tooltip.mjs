@@ -30,13 +30,19 @@ export default {
     {
       title: 'Delay',
       description:
-        '`delay` is the time in milliseconds before the tooltip shows for the pointer. The default is 200. Keyboard focus shows it at once.',
+        '`delay` is the time in milliseconds before the tooltip shows for the pointer. The default is 400. Keyboard focus shows it at once. Tooltips share one delay: once one has shown, the next shows at once, with no entrance, until 300ms after the last one closes. Move along the toolbar to see it.',
       html: `<zeno-tooltip content="Shown at once" delay="0">
   <button type="button">No delay</button>
 </zeno-tooltip>
 <zeno-tooltip content="Shown after one second" delay="1000">
   <button type="button">Long delay</button>
-</zeno-tooltip>`,
+</zeno-tooltip>
+<div style="display: flex; gap: 4px; margin-top: 1rem">
+  <zeno-tooltip content="Bold"><button type="button">B</button></zeno-tooltip>
+  <zeno-tooltip content="Italic"><button type="button">I</button></zeno-tooltip>
+  <zeno-tooltip content="Underline"><button type="button">U</button></zeno-tooltip>
+  <zeno-tooltip content="Link"><button type="button">Link</button></zeno-tooltip>
+</div>`,
     },
     {
       title: 'Disabled',
@@ -67,6 +73,7 @@ export default {
     'The tooltip shows for keyboard focus only when the wrapped element matches `:focus-visible`. A mouse click does not leave a tooltip open.',
     'The pointer can move from the element onto the bubble, and the bubble stays open. Escape, scrolling, and moving the pointer or focus away close it.',
     'In forced colours mode the bubble gets a border.',
+    'The bubble grows from the side that faces the element. Under reduced motion it only fades.',
   ],
 
   gaps: [

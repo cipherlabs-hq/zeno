@@ -42,9 +42,15 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
         --switch-background-off: var(--zeno-color-border-control);
         --switch-background-on: var(--zeno-color-accent-solid);
         --switch-thumb-color: var(--zeno-color-accent-on-solid);
-        --switch-focus-ring: 0 0 0 3px var(--zeno-color-accent-subtle-hover);
-        --switch-transition: all var(--zeno-motion-duration-sm)
-          var(--zeno-motion-easing-ease-out);
+        /* The track colour answers at once (duration.xs); the thumb slides. */
+        --switch-transition:
+          background-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out),
+          border-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out),
+          color var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          opacity var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out),
+          transform var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out);
 
         display: inline-block;
       }
@@ -113,7 +119,11 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
         background: var(--switch-thumb-color);
         border-radius: 50%;
         box-shadow: var(--zeno-shadow-xs);
-        transition: var(--switch-transition);
+        transition:
+          transform var(--zeno-motion-duration-sm)
+            var(--zeno-motion-easing-in-out),
+          background-color var(--zeno-motion-duration-xs)
+            var(--zeno-motion-easing-out);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -125,7 +135,7 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
         height: calc(var(--switch-thumb-size) - 4px);
         color: var(--switch-background-on);
         opacity: 0;
-        transform: scale(0.8);
+        transform: scale(calc(1 - 0.2 * var(--zeno-motion-travel)));
         transition: var(--switch-transition);
       }
 
@@ -136,8 +146,8 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
 
       /* Focus state */
       .switch__input:focus-visible ~ .switch__track {
-        outline: none;
-        box-shadow: var(--switch-focus-ring);
+        outline: var(--zeno-focus-ring-width) solid var(--zeno-color-focus-ring);
+        outline-offset: var(--zeno-focus-ring-offset);
       }
 
       /* Checked state */
@@ -191,7 +201,7 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
       }
 
       .switch--invalid .switch__input:focus-visible ~ .switch__track {
-        box-shadow: 0 0 0 3px var(--zeno-color-danger-subtle-hover);
+        outline-color: var(--zeno-color-danger-solid);
       }
 
       /* Required indicator */
@@ -223,7 +233,7 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
 
         .switch__input:focus-visible ~ .switch__track {
           outline: 2px solid ButtonText;
-          outline-offset: 2px;
+          outline-offset: var(--zeno-focus-ring-offset);
           box-shadow: none;
         }
 
@@ -238,15 +248,6 @@ export class ZenoSwitch extends FormFieldMixin(ZenoElement) {
 
         .switch__input:checked ~ .switch__track .switch__thumb {
           background: ButtonFace;
-        }
-      }
-
-      /* Reduced motion */
-      @media (prefers-reduced-motion: reduce) {
-        .switch__track,
-        .switch__thumb,
-        .switch__icon {
-          transition: none;
         }
       }
 

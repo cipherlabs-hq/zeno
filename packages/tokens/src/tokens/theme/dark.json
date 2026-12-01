@@ -8,6 +8,10 @@
       "surface": {
         "$value": "{palette.gray.900}"
       },
+      "paper": {
+        "$value": "{palette.gray.950}",
+        "$description": "Stationery: the background of editorial and guest-facing pages. A brand theme gives it a warm tint."
+      },
       "subtle": {
         "$value": "{palette.gray.850}"
       },
