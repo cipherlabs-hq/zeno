@@ -1,0 +1,60 @@
+---
+title: Badge and tag
+description: zeno-badge for a count or short status, zeno-tag for a label on a thing.
+slug: /styles/badge
+---
+
+import { Live } from '@site/src/components/element';
+
+# Badge and tag
+
+`class="zeno-badge"` is a count or a short status. `class="zeno-tag"` is a
+label on a thing, and can be a link.
+
+```js
+import '@usezeno/styles/css/badge.css';
+```
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3">
+  <div class="zeno-row">
+    <span class="zeno-badge">12</span>
+    <span class="zeno-badge" data-tone="neutral">12</span>
+    <span class="zeno-badge" data-tone="success">Paid</span>
+    <span class="zeno-badge" data-tone="warning">Due</span>
+    <span class="zeno-badge" data-tone="danger">Failed</span>
+    <span class="zeno-badge" data-tone="info">New</span>
+  </div>
+  <div class="zeno-row">
+    <span class="zeno-badge" data-variant="subtle" data-tone="success">Paid</span>
+    <span class="zeno-badge" data-variant="outline" data-tone="danger">Failed</span>
+    <span class="zeno-badge" data-size="sm">3</span>
+    <span class="zeno-badge" data-size="lg">3</span>
+  </div>
+  <div class="zeno-row">
+    <span class="zeno-tag">Invited</span>
+    <span class="zeno-tag" data-tone="success">Coming</span>
+    <span class="zeno-tag" data-tone="danger">Declined</span>
+    <span class="zeno-tag" data-variant="solid" data-tone="accent">Host</span>
+    <span class="zeno-tag" data-variant="outline" data-tone="info">Plus one</span>
+    <a class="zeno-tag" href="#x">A link</a>
+  </div>
+</div>`}
+/>
+
+| Attribute      | `zeno-badge`                                                          | `zeno-tag`                             |
+| -------------- | --------------------------------------------------------------------- | -------------------------------------- |
+| `data-tone`    | `accent` (default), `neutral`, `success`, `warning`, `danger`, `info` | the same; default `neutral`            |
+| `data-variant` | `solid` (default), `subtle`, `outline`                                | `subtle` (default), `solid`, `outline` |
+| `data-size`    | `sm`, `md`, `lg`                                                      | `sm`, `md`, `lg`                       |
+| `data-dot`     | a dot with no text                                                    |                                        |
+
+## What the classes do not do
+
+- Colour is not a message. "Failed" in red still has to say "Failed".
+- A number on its own means little to a screen reader. Give it words:
+  `<span class="zeno-badge">3 <span class="zeno-visually-hidden">unread</span></span>`.
+- A `data-dot` badge has no text at all. Say what it means in the text
+  beside it.
+- A badge whose number changes is not announced. Put it in a live region
+  (`role="status"`) if people need to hear the change.

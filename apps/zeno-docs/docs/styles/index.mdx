@@ -1,0 +1,156 @@
+---
+title: The stylesheet
+description: How the Zeno stylesheet works, one class per part, data attributes for the look, and states read from the element.
+slug: /styles
+---
+
+import { Live } from '@site/src/components/element';
+
+# The stylesheet
+
+`@usezeno/styles` gives native HTML the Zeno look. It is plain CSS: no
+components and no JavaScript. Behaviour is the browser's own, or a library's.
+The pages in this section show each part as HTML and as a recipe for
+[React Aria](https://react-aria.adobe.com/), which is what Zeno's own
+applications use for everything that needs script.
+
+## Load it
+
+```bash
+npm install @usezeno/tokens @usezeno/styles
+```
+
+```js
+import '@usezeno/tokens/css';
+import '@usezeno/styles/css';
+```
+
+The first line loads the design tokens, which hold every colour and size.
+The second is the whole stylesheet, about 9 kB after gzip. To load one part
+at a time:
+
+```js
+import '@usezeno/styles/css/button.css';
+import '@usezeno/styles/css/input.css';
+```
+
+<Live
+  html={`<button class="zeno-button">Save</button>
+<button class="zeno-button" data-variant="outline" data-tone="neutral">Cancel</button>`}
+/>
+
+## The contract
+
+Five rules cover every part.
+
+**1. One class names the part.** `zeno-button` on a `<button>` or an `<a>`,
+`zeno-input` on an `<input>`, `zeno-card` on any block. A piece inside a part
+has its own class, such as `zeno-card-header`.
+
+**2. Data attributes choose the look.** `data-variant`, `data-size` and
+`data-tone` take a value. Switches such as `data-icon-only` and
+`data-full-width` have none. Leave an attribute out and the part takes its
+default.
+
+**3. States are never classes.** A state is read from what the element
+already says about itself. Each has up to three spellings, and they look the
+same:
+
+| State             | Native HTML      | ARIA                                            | React Aria                      |
+| ----------------- | ---------------- | ----------------------------------------------- | ------------------------------- |
+| Hover             | `:hover`         |                                                 | `data-hovered`                  |
+| Pressed           | `:active`        |                                                 | `data-pressed`                  |
+| Keyboard focus    | `:focus-visible` |                                                 | `data-focus-visible`            |
+| Disabled          | `:disabled`      | `aria-disabled="true"`                          | `data-disabled`                 |
+| Invalid           | `:user-invalid`  | `aria-invalid="true"`                           | `data-invalid`                  |
+| Selected, on      | `:checked`       | `aria-selected`, `aria-pressed`, `aria-current` | `data-selected`                 |
+| Open              | `[open]`         | `aria-expanded="true"`                          | `data-expanded`, `data-open`    |
+| Busy              |                  | `aria-busy="true"`                              | `data-pending`                  |
+| Arriving, leaving |                  |                                                 | `data-entering`, `data-exiting` |
+
+So `<button disabled>` and React Aria's `<Button isDisabled>` look the same
+with the same class, and there is no state class to keep in step.
+
+**4. Custom properties resize a part.** Set one on the part or on any
+ancestor:
+
+<Live
+  html={`<div style="--zeno-button-height: 3.5rem; --zeno-button-radius: 999px">
+  <button class="zeno-button">A taller, rounder button</button>
+</div>`}
+/>
+
+Each part's page lists its properties.
+
+**5. Every rule is in the cascade layer `zeno`.** A rule you write outside
+a layer wins over Zeno's, whatever the two selectors are:
+
+```css
+/* Wins, although .zeno-button[data-variant='outline'] is more specific. */
+.toolbar-button {
+  height: 2rem;
+}
+```
+
+If your page has layers of its own, put `zeno` in your order after any
+reset and before your own rules:
+
+```css
+@layer reset, zeno, app;
+```
+
+Two things follow from the layer. A reset that is **not** in a layer, such
+as `button { background: none }`, also wins over Zeno: put resets in a
+layer. And with Tailwind CSS v4, name the layer between Tailwind's own, so
+that utilities still win:
+
+```css
+@layer theme, base, zeno, components, utilities;
+@import 'tailwindcss';
+```
+
+## Themes and registers
+
+The stylesheet has no colour or size of its own. It reads the tokens when
+the page is drawn, so everything on the [Tokens](/tokens) page applies:
+`data-theme="dark"` on any element darkens the parts inside it, and
+`data-register="app"` makes them denser.
+
+<Live
+  html={`<div class="zeno-row" data-theme="dark" style="padding: 1rem; background: var(--zeno-color-background-page)">
+  <button class="zeno-button">Dark</button>
+  <input class="zeno-input" aria-label="Name" placeholder="A dark field" style="width: 12rem" />
+</div>`}
+/>
+
+## Parts
+
+| Part                                         | Classes                                                                                           |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Button](/styles/button)                     | `zeno-button`                                                                                     |
+| [Link](/styles/link)                         | `zeno-link`                                                                                       |
+| [Input](/styles/input)                       | `zeno-input`, `zeno-input-group`                                                                  |
+| [Textarea](/styles/textarea)                 | `zeno-textarea`                                                                                   |
+| [Select](/styles/select)                     | `zeno-select`, `zeno-select-trigger`, `zeno-select-value`                                         |
+| [Checkbox, radio and switch](/styles/choice) | `zeno-checkbox`, `zeno-radio`, `zeno-switch`, `zeno-choice`                                       |
+| [Field and label](/styles/field)             | `zeno-field`, `zeno-label`, `zeno-field-hint`, `zeno-field-error`, `zeno-fieldset`, `zeno-legend` |
+| [Badge and tag](/styles/badge)               | `zeno-badge`, `zeno-tag`                                                                          |
+| [Card](/styles/card)                         | `zeno-card` and its sections                                                                      |
+| [Table](/styles/table)                       | `zeno-table`, `zeno-table-scroll`                                                                 |
+| [Alert](/styles/alert)                       | `zeno-alert`, `zeno-alert-title`, `zeno-alert-actions`                                            |
+| [Tabs](/styles/tabs)                         | `zeno-tabs`, `zeno-tab-list`, `zeno-tab`, `zeno-tab-panel`                                        |
+| [Disclosure](/styles/disclosure)             | `zeno-disclosure` and its trigger and panel                                                       |
+| [Dialog and sheet](/styles/dialog)           | `zeno-overlay`, `zeno-modal`, `zeno-sheet`, `zeno-dialog` and its sections                        |
+| [Popover, menu and list box](/styles/menu)   | `zeno-popover`, `zeno-menu`, `zeno-menu-item`, `zeno-listbox`, `zeno-option`, `zeno-tooltip`      |
+| [Toast](/styles/toast)                       | `zeno-toast-region`, `zeno-toast`                                                                 |
+| [Spinner and skeleton](/styles/loading)      | `zeno-spinner`, `zeno-skeleton`                                                                   |
+| [Layout](/styles/layout)                     | `zeno-stack`, `zeno-row`, `zeno-grid`, `zeno-divider`, `zeno-visually-hidden`                     |
+
+## What is tested
+
+Every part is drawn on native HTML in headless Chromium, Firefox and WebKit.
+For each, the tests run axe-core in the light and the dark theme, compare a
+screenshot in each theme with a reference, and check that the spellings of
+a state look the same. A second set renders React Aria's own components with
+Zeno's classes. [Accessibility](/accessibility) says what that does and does
+not show.

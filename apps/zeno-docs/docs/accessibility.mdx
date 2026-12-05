@@ -1,6 +1,6 @@
 ---
 title: Accessibility
-description: What Zeno has checked for accessibility, what it has not, and where the known problems are listed.
+description: What Zeno checks for accessibility, which is automated tests only, what it does not check, and what stays with the page that uses it.
 slug: /accessibility
 ---
 
@@ -8,52 +8,79 @@ import { Count } from '@site/src/components/ElementIndex';
 
 # Accessibility
 
-The aim is for every element to meet WCAG 2.2 at level AA. Zeno does not claim
-to meet it yet. This page says what has been checked and what has not.
+This page says what has been checked and what has not. Zeno makes no claim
+of conformance to WCAG, Section 508 or any other standard.
 
-## What has been checked
+## The stylesheet
 
-- **Colour contrast.** The token package tests a list of colour pairs in both
-  themes: 4.5:1 for text, and 3:1 for control boundaries, focus rings and
-  filled shapes. Disabled controls and decorative separators are not in the
-  list. The test runs with every build.
-- **<Count of="ownTests" /> of the <Count of="total" /> elements** have tests
-  that use them in a real browser with the keyboard and the mouse. Those
-  elements are also checked with axe-core in the light and the dark theme.
-  All <Count of="formControls" /> form-associated elements are among them.
-- **Form controls** use the browser's form association. They are labelled by
-  their `label` or by a `<label for>`, report validation the way native
-  controls do, and follow a disabled fieldset.
-- **Modal and drawer** are built on the browser's `<dialog>`. The rest of the
-  page cannot be reached while one is open, and focus returns when it closes.
+### What is checked
 
-## What has not been checked
+Automated checks only, run with every change:
 
-- The other elements have no tests of their own and are not checked with
-  axe-core. The [status table](/elements#status-of-each-element) says which.
-- Nothing has been tested with a screen reader. The notes on each element's
-  page describe what the code does, not what VoiceOver, NVDA or JAWS reads.
-- The tests run in Chromium only.
-- Forced colours (Windows contrast themes), zoom to 400% and text spacing
-  have not been tested.
-- The text Zeno writes itself, such as validation messages and button names,
-  is in English only.
+- **Colour contrast of the tokens.** The token package tests a list of
+  colour pairs in both themes: 4.5:1 for text, and 3:1 for control
+  boundaries, focus rings and filled shapes. Disabled controls and
+  decorative separators are not in the list.
+- **axe-core on every part.** Each part of the stylesheet is drawn on native
+  HTML in headless Chromium, Firefox and WebKit, and checked with
+  [axe-core](https://github.com/dequelabs/axe-core) in the light and the
+  dark theme.
+- **Screenshots.** Each part is compared with a reference picture in both
+  themes and all three browsers, so a change to its look is seen.
+- **States.** Tests check that a state looks the same however the element
+  says it (`:disabled`, `aria-disabled="true"`, React Aria's
+  `data-disabled`, and so on), that the focus ring shows for the keyboard,
+  and that a native form still submits on Enter.
+- **React Aria's components with Zeno's classes.** A button, toggle button,
+  checkbox, radio group, switch, text field, select, menu, tabs,
+  disclosure, modal dialog, sheet and tooltip are rendered, used with the
+  keyboard where that applies, and checked with axe-core.
 
-## Known problems
+### What is not checked
 
-An automated check finds only part of what can be wrong. Each element's page
-ends with "Tests and known gaps", which lists what is known to be missing or
-wrong for that element, found by reading its source. There are
+- Nothing has been tested with a screen reader: not VoiceOver, NVDA, JAWS
+  or TalkBack.
+- There has been no manual audit, by Zeno or by anyone else.
+- An automated check finds only part of what can be wrong. axe-core passing
+  does not mean a page is accessible.
+- Forced colours (Windows contrast themes), zoom to 400%, text spacing and
+  right-to-left pages have not been tested. The stylesheet has rules for
+  forced colours and right-to-left; they are untested.
+- The browsers are Playwright's builds of Chromium, Firefox and WebKit, not
+  Chrome, Firefox and Safari as people install them, and not a phone.
+- React Aria's toast components are not run in the tests.
 
-<Count of="gaps" /> entries across the <Count of="total" /> pages. Some of them
-stop keyboard or screen reader users today. For example:
+### What stays with you
 
-- [Data table](/elements/data-table): sorting does not work with the keyboard.
-- [Slider](/elements/slider): keyboard focus has no visible indicator.
-- [Tooltip](/elements/tooltip): around a Zeno control, the tooltip does not
-  show for keyboard focus.
+The stylesheet draws things. It cannot make markup mean something. On every
+page that uses it, these are still yours:
 
-Read the page of an element before you rely on it.
+- a label for every control, and a name for every icon-only button;
+- the links between a control and its hint and error (`aria-describedby`);
+- `role="alert"` or `role="status"` on a message that appears after the
+  page has loaded;
+- the behaviour of anything that needs script. Zeno's recipes use React
+  Aria for that. Its
+  [own documentation](https://react-aria.adobe.com/) says what it tests;
+  Zeno has not verified it.
+
+Each part's page ends with what its class does not do.
+
+## The elements of 0.2
+
+Zeno 0.2 shipped <Count of="total" /> custom elements, which are removed in
+0.3. While they are still published:
+
+- <Count of="ownTests" /> of the <Count of="total" /> have tests that use them
+  in a real browser, in Chromium only, and are checked with axe-core in the
+  light and the dark theme. The others are only tested to render. The [status
+  table](/elements#status-of-each-element) says which.
+- Nothing has been tested with a screen reader.
+- Each element's page ends with "Tests and known gaps". There are{' '}
+  <Count of="gaps" /> entries across the pages, found by reading the source.
+  Some of them stop keyboard or screen reader users today: for example, sorting
+  a [data table](/elements/data-table) does not work with the keyboard, and the
+  [slider](/elements/slider) shows no keyboard focus.
 
 ## This site
 
@@ -65,4 +92,4 @@ sideways at phone width. It has not had an accessibility audit either.
 
 Open an issue at
 [github.com/cipherlabs-hq/zeno/issues](https://github.com/cipherlabs-hq/zeno/issues)
-and say which element, which browser and which assistive technology.
+and say which part or element, which browser and which assistive technology.

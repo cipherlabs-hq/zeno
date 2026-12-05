@@ -121,7 +121,7 @@ body {
 }
 
 /* Links in text are underlined, so colour is not the only sign. */
-.markdown a:not(.hash-link, .element-index__item) {
+.markdown a:not(.hash-link, .element-index__item, [class*='zeno-']) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -299,6 +299,16 @@ html[data-theme='dark'] .site-lockup--dark {
   color: var(--zeno-color-text-primary);
   overflow-x: auto;
   padding: var(--zeno-spacing-6);
+}
+
+/*
+ * The site's own rules for links, headings, paragraphs and tables are not
+ * in a cascade layer, so they would win over the Zeno stylesheet, which is.
+ * Inside a preview and the home page's form, parts styled by a zeno-* class go back to what the
+ * stylesheet says, as they would on a page without these rules.
+ */
+:is(.example__preview, .home__demo) :is([class*='zeno-'], [class*='zeno-'] *) {
+  all: revert-layer;
 }
 
 /* Set by the Example component on block-level siblings, which would

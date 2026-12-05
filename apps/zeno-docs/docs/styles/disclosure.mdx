@@ -1,0 +1,67 @@
+---
+title: Disclosure
+description: class="zeno-disclosure" on a native details element, or on React Aria's Disclosure.
+slug: /styles/disclosure
+---
+
+import { Live } from '@site/src/components/element';
+
+# Disclosure
+
+A heading that shows and hides what is under it. The browser has one built
+in, `<details>`, which needs no script.
+
+```js
+import '@usezeno/styles/css/disclosure.css';
+```
+
+<Live
+  html={`<div class="zeno-disclosure-group">
+  <details class="zeno-disclosure" open>
+    <summary>Can I bring someone?</summary>
+    <div class="zeno-disclosure-panel">Yes, one guest.</div>
+  </details>
+  <details class="zeno-disclosure">
+    <summary>Where do I park?</summary>
+    <div class="zeno-disclosure-panel">Behind the hall.</div>
+  </details>
+</div>`}
+/>
+
+Give several `<details>` the same `name` attribute and the browser keeps
+only one open at a time.
+
+| Class                     | On                                                                  |
+| ------------------------- | ------------------------------------------------------------------- |
+| `zeno-disclosure`         | `<details>`, or React Aria's `Disclosure`                           |
+| `zeno-disclosure-trigger` | React Aria's `Button slot="trigger"` (a `<summary>` needs no class) |
+| `zeno-disclosure-panel`   | what is shown and hidden                                            |
+| `zeno-disclosure-group`   | a wrapper around several, for the lines between them                |
+
+## With React Aria
+
+```jsx
+import {
+  Button,
+  Disclosure,
+  DisclosureGroup,
+  DisclosurePanel,
+  Heading,
+} from 'react-aria-components';
+
+<DisclosureGroup className="zeno-disclosure-group">
+  <Disclosure className="zeno-disclosure">
+    <Heading>
+      <Button className="zeno-disclosure-trigger" slot="trigger">
+        Where do I park?
+      </Button>
+    </Heading>
+    <DisclosurePanel className="zeno-disclosure-panel">
+      Behind the hall.
+    </DisclosurePanel>
+  </Disclosure>
+</DisclosureGroup>;
+```
+
+Use the native one unless you need what React Aria adds: control from your
+own state, or a real heading level around the trigger.

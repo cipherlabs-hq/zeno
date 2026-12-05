@@ -1,0 +1,118 @@
+---
+title: Input
+description: class="zeno-input" on a native input, including date and time fields, and zeno-input-group for an icon or button inside the field.
+slug: /styles/input
+---
+
+import { Live } from '@site/src/components/element';
+
+# Input
+
+`class="zeno-input"` on an `<input>` or React Aria's `Input`. Because it is
+the browser's own input in your page, labels, autofill, password managers
+and form submission work as they always do.
+
+```js
+import '@usezeno/styles/css/input.css';
+```
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3" style="max-width: 24rem">
+  <input class="zeno-input" aria-label="Name" placeholder="Ada Lovelace" />
+  <input class="zeno-input" aria-label="Filled" data-variant="filled" value="Filled" />
+  <input class="zeno-input" aria-label="Invalid" aria-invalid="true" value="not an email" />
+  <input class="zeno-input" aria-label="Disabled" disabled value="Disabled" />
+</div>`}
+/>
+
+These examples use `aria-label` to stay short. A real field has a visible
+label: see [Field and label](/styles/field).
+
+## Sizes
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3" style="max-width: 24rem">
+  <input class="zeno-input" data-size="sm" aria-label="Small" value="Small" />
+  <input class="zeno-input" aria-label="Medium" value="Medium" />
+  <input class="zeno-input" data-size="lg" aria-label="Large" value="Large" />
+</div>`}
+/>
+
+## Date and time
+
+The native date and time fields take the same class. The browser draws the
+picker, in the page's theme, and supplies the keyboard support and the
+phone's own picker.
+
+<Live
+  html={`<div class="zeno-row">
+  <input class="zeno-input" type="date" aria-label="Date" value="2027-02-14" style="width: 12rem" />
+  <input class="zeno-input" type="time" aria-label="Time" value="16:30" style="width: 9rem" />
+  <input class="zeno-input" type="datetime-local" aria-label="Date and time" value="2027-02-14T16:30" style="width: 15rem" />
+</div>`}
+/>
+
+## An icon or a button inside the field
+
+`class="zeno-input-group"` on a wrapper draws the box. The input inside it
+loses its own, and the group shows the focus ring.
+
+<Live
+  html={`<div class="zeno-input-group" style="max-width: 24rem">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6" /><path d="m20 20-4-4" /></svg>
+  <input class="zeno-input" type="search" aria-label="Search guests" placeholder="Search guests" />
+</div>`}
+/>
+
+## Attributes
+
+| Attribute      | Values               | Default    |
+| -------------- | -------------------- | ---------- |
+| `data-variant` | `outlined`, `filled` | `outlined` |
+| `data-size`    | `sm`, `md`, `lg`     | `md`       |
+
+| State    | Read from                                                                           |
+| -------- | ----------------------------------------------------------------------------------- |
+| Invalid  | `:user-invalid` (after the person has tried), `aria-invalid="true"`, `data-invalid` |
+| Disabled | `:disabled`, `data-disabled`                                                        |
+| Focus    | `:focus`, `data-focused`: a text field shows its ring for any focus                 |
+
+| Custom property          | Changes                                               |
+| ------------------------ | ----------------------------------------------------- |
+| `--zeno-input-height`    | Height                                                |
+| `--zeno-input-padding-x` | Padding at each side                                  |
+| `--zeno-field-radius`    | Corner radius of every field: input, textarea, select |
+
+## With React Aria
+
+```jsx
+import {
+  FieldError,
+  Input,
+  Label,
+  Text,
+  TextField,
+} from 'react-aria-components';
+
+<TextField className="zeno-field" name="email" type="email" isRequired>
+  <Label className="zeno-label">Email</Label>
+  <Input className="zeno-input" />
+  <Text className="zeno-field-hint" slot="description">
+    We only use it to sign you in.
+  </Text>
+  <FieldError className="zeno-field-error" />
+</TextField>;
+```
+
+React Aria links the label, the hint and the error to the input, and sets
+`data-invalid` when validation fails.
+
+## What the class does not do
+
+- It does not label the field. Use a `<label for>`, or React Aria's `Label`.
+- `aria-invalid="true"` shows the red border; it does not tell anyone what
+  is wrong. Put the reason in a `zeno-field-error` and point at it with
+  `aria-describedby`.
+- In the app register on a touch screen, text in a field is at least 16px,
+  so that iOS does not zoom the page. Do not override the font size below
+  that.

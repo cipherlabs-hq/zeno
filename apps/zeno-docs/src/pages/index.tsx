@@ -3,21 +3,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
 import ThemedImage from '@theme/ThemedImage';
-import {
-  type FormEvent,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { brand, links } from '../brand';
 import { elementCounts } from '../components/ElementIndex';
 import { ReleaseStatus } from '../components/ReleaseStatus';
 import tokens from '../generated/tokens.json';
-import { loadZeno } from '../zeno';
-
-const STATEMENT =
-  'Zeno is an open-source design system: web components and design tokens that work in plain HTML, React, Vue and Svelte.';
 
 const PLANS = [
   { value: 'free', label: 'Free' },
@@ -25,22 +15,15 @@ const PLANS = [
   { value: 'company', label: 'Company' },
 ];
 
-/** The sign-up form the example apps build, made of the real elements. */
-function Demo(): ReactNode {
-  const plan = useRef<HTMLElement & { options?: unknown; value?: unknown }>(
-    null
-  );
-  const [sent, setSent] = useState('');
+const STATEMENT =
+  'Zeno is an open-source design system: design tokens, fonts, icons and a stylesheet that gives native HTML the Zeno look.';
 
-  useEffect(() => {
-    void loadZeno().then(() => {
-      // An array cannot be an attribute, so it is set as a property.
-      if (plan.current) {
-        plan.current.options = PLANS;
-        plan.current.value = 'free';
-      }
-    });
-  }, []);
+/**
+ * A sign-up form made of native controls with Zeno classes. The browser does
+ * the validation and the submitting.
+ */
+function Demo(): ReactNode {
+  const [sent, setSent] = useState('');
 
   const submit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
@@ -52,11 +35,37 @@ function Demo(): ReactNode {
 
   return (
     <form className="home__demo" onSubmit={submit}>
-      <zeno-input name="email" type="email" label="Email" required />
-      <zeno-select ref={plan} name="plan" label="Plan" />
-      <zeno-checkbox name="updates" label="Send me product updates" />
+      <div className="zeno-field">
+        <label className="zeno-label" htmlFor="home-email" data-required>
+          Email
+        </label>
+        <input
+          className="zeno-input"
+          id="home-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+        />
+      </div>
+      <div className="zeno-field">
+        <label className="zeno-label" htmlFor="home-plan">
+          Plan
+        </label>
+        <select className="zeno-select" id="home-plan" name="plan">
+          {PLANS.map(plan => (
+            <option key={plan.value} value={plan.value}>
+              {plan.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <label className="zeno-choice">
+        <input className="zeno-checkbox" type="checkbox" name="updates" />
+        Send me product updates
+      </label>
       <div>
-        <zeno-button type="submit">Create account</zeno-button>
+        <button className="zeno-button">Create account</button>
       </div>
       <output aria-live="polite">
         {sent ? `The form would send: ${sent}` : 'Nothing is sent anywhere.'}
@@ -79,7 +88,7 @@ export default function Home(): ReactNode {
             <ReleaseStatus />
             <div className="home__install">
               <CodeBlock language="bash">
-                npm install @usezeno/tokens @usezeno/core
+                npm install @usezeno/tokens @usezeno/styles
               </CodeBlock>
             </div>
             <ul className="home__actions">
@@ -92,8 +101,8 @@ export default function Home(): ReactNode {
                 </Link>
               </li>
               <li>
-                <Link className="home__action" to="/elements">
-                  Elements
+                <Link className="home__action" to="/styles">
+                  The stylesheet
                 </Link>
               </li>
               <li>
@@ -123,17 +132,19 @@ export default function Home(): ReactNode {
         <section className="home__section" aria-labelledby="one-form">
           <div className="home__split">
             <div>
-              <h2 id="one-form">Real form controls</h2>
+              <h2 id="one-form">Native controls, by class</h2>
               <p>
-                This form is made of Zeno elements inside a plain{' '}
-                <code>&lt;form&gt;</code>. They carry a name and a value, take
-                part in validation, and submit the way native controls do. Leave
-                the email empty and press the button to see it.
+                This form is a plain <code>&lt;form&gt;</code> of native
+                controls. Each has one Zeno class, such as{' '}
+                <code>zeno-input</code> or <code>zeno-button</code>, and nothing
+                else: no components and no script. The browser does the
+                validation, the autofill and the submitting. Leave the email
+                empty and press the button to see it.
               </p>
               <p>
-                The same form is built four times in the repository, in plain
-                HTML, React, Vue and Svelte, and one shared set of tests runs
-                against all four. See <Link to="/frameworks">Frameworks</Link>.
+                For what needs script, such as a dialog or a menu, the
+                documentation shows each part with React Aria, styled by the
+                same classes. See <Link to="/styles">The stylesheet</Link>.
               </p>
             </div>
             <Demo />
@@ -144,11 +155,12 @@ export default function Home(): ReactNode {
           <h2 id="what-is-here">What is here</h2>
           <ul className="home__facts">
             <li>
-              <h3>{counts.total} elements</h3>
+              <h3>A stylesheet</h3>
               <p>
-                Each has a page written from its source: live examples,
-                attributes, events, slots, parts, keyboard use and known gaps.{' '}
-                <Link to="/elements">See the elements</Link>.
+                Buttons, form controls, cards, tables, menus and dialogs, by
+                class, on native HTML. About 9 kB after gzip, in one cascade
+                layer, so your own rules win.{' '}
+                <Link to="/styles">See the parts</Link>.
               </p>
             </li>
             <li>
@@ -162,9 +174,11 @@ export default function Home(): ReactNode {
             <li>
               <h3>Where it stands</h3>
               <p>
-                {counts.ownTests} of the {counts.total} elements have their own
-                browser tests and are checked with axe-core. The others are only
-                tested to render. No screen reader testing has been done.{' '}
+                Every part of the stylesheet is checked with axe-core in the
+                light and the dark theme, in three browsers. No screen reader
+                testing has been done, and no conformance to any standard is
+                claimed. The {counts.total} custom elements of 0.2 are being
+                removed in 0.3.{' '}
                 <Link to="/accessibility">
                   Read the accessibility statement
                 </Link>

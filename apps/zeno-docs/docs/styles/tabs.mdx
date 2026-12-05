@@ -1,0 +1,76 @@
+---
+title: Tabs
+description: The classes for React Aria's Tabs, or any markup that follows the ARIA tabs pattern.
+slug: /styles/tabs
+---
+
+import { Live } from '@site/src/components/element';
+
+# Tabs
+
+Tabs need script: the selected tab, and the arrow keys that move between
+them. Zeno styles the markup; React Aria supplies the behaviour.
+
+```js
+import '@usezeno/styles/css/tabs.css';
+```
+
+| Class            | On                                                                   |
+| ---------------- | -------------------------------------------------------------------- |
+| `zeno-tabs`      | `Tabs`; `data-orientation="vertical"` puts the list beside the panel |
+| `zeno-tab-list`  | `TabList`                                                            |
+| `zeno-tab`       | each `Tab`                                                           |
+| `zeno-tab-panel` | each `TabPanel`                                                      |
+
+```jsx
+import { Tab, TabList, TabPanel, Tabs } from 'react-aria-components';
+
+<Tabs className="zeno-tabs">
+  <TabList className="zeno-tab-list" aria-label="Event">
+    <Tab className="zeno-tab" id="guests">
+      Guests
+    </Tab>
+    <Tab className="zeno-tab" id="messages">
+      Messages
+    </Tab>
+    <Tab className="zeno-tab" id="seating" isDisabled>
+      Seating
+    </Tab>
+  </TabList>
+  <TabPanel className="zeno-tab-panel" id="guests">
+    The guests.
+  </TabPanel>
+  <TabPanel className="zeno-tab-panel" id="messages">
+    The messages.
+  </TabPanel>
+  <TabPanel className="zeno-tab-panel" id="seating">
+    The seating.
+  </TabPanel>
+</Tabs>;
+```
+
+## The look
+
+This preview is static markup with the same roles and attributes, to show
+the look. Its tabs do not switch.
+
+<Live
+  html={`<div class="zeno-tabs">
+  <div class="zeno-tab-list" role="tablist" aria-label="Event">
+    <button class="zeno-tab" role="tab" aria-selected="true" aria-controls="tabs-panel" id="tabs-guests">Guests</button>
+    <button class="zeno-tab" role="tab" aria-selected="false" tabindex="-1" id="tabs-messages">Messages</button>
+    <button class="zeno-tab" role="tab" aria-selected="false" tabindex="-1" disabled id="tabs-seating">Seating</button>
+  </div>
+  <div class="zeno-tab-panel" role="tabpanel" id="tabs-panel" aria-labelledby="tabs-guests" tabindex="0">The guests.</div>
+</div>`}
+/>
+
+| State    | Read from                                                                  |
+| -------- | -------------------------------------------------------------------------- |
+| Selected | `aria-selected="true"`, `data-selected`                                    |
+| Disabled | `:disabled`, `aria-disabled="true"`, `data-disabled`                       |
+| Vertical | `data-orientation="vertical"` or `aria-orientation="vertical"` on the list |
+
+If the tabs are really pages, each with its own address, they are
+navigation, not tabs: use links with `aria-current="page"` in a `<nav>`.
+`zeno-tab` on those links gives the same look, and reads `aria-current`.

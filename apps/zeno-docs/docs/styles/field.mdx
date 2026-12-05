@@ -1,0 +1,80 @@
+---
+title: Field and label
+description: zeno-field lays out a label, a control, a hint and an error message. zeno-fieldset groups several controls.
+slug: /styles/field
+---
+
+import { Live } from '@site/src/components/element';
+
+# Field and label
+
+`class="zeno-field"` on a wrapper lays out a `zeno-label`, a control, a
+`zeno-field-hint` and a `zeno-field-error`.
+
+```js
+import '@usezeno/styles/css/field.css';
+```
+
+<Live
+  html={`<form class="zeno-stack" style="max-width: 24rem">
+  <div class="zeno-field">
+    <label class="zeno-label" for="field-email" data-required>Email</label>
+    <input class="zeno-input" id="field-email" type="email" required aria-describedby="field-email-hint" />
+    <p class="zeno-field-hint" id="field-email-hint">We only use it to sign you in.</p>
+  </div>
+  <div class="zeno-field">
+    <label class="zeno-label" for="field-name">Name</label>
+    <input class="zeno-input" id="field-name" aria-invalid="true" aria-describedby="field-name-error" />
+    <p class="zeno-field-error" id="field-name-error">Enter your name.</p>
+  </div>
+  <fieldset class="zeno-fieldset">
+    <legend class="zeno-legend">Meal</legend>
+    <label class="zeno-choice"><input class="zeno-radio" type="radio" name="field-meal" checked /> Chicken</label>
+    <label class="zeno-choice"><input class="zeno-radio" type="radio" name="field-meal" /> Fish</label>
+  </fieldset>
+</form>`}
+/>
+
+The classes lay the pieces out. The links between them are yours to write,
+and they are what a screen reader uses:
+
+- `for` on the label, matching the `id` of the control;
+- `aria-describedby` on the control, naming the hint and the error;
+- `required` on the control. `data-required` on the label only adds the
+  asterisk.
+
+| Class              | On                                           | Attributes                                           |
+| ------------------ | -------------------------------------------- | ---------------------------------------------------- |
+| `zeno-field`       | the wrapper                                  | `data-layout="horizontal"`: label beside the control |
+| `zeno-label`       | `<label>`                                    | `data-required`: an asterisk                         |
+| `zeno-field-hint`  | text under the control                       |                                                      |
+| `zeno-field-error` | the error message; takes no room while empty |                                                      |
+| `zeno-fieldset`    | `<fieldset>`                                 | `data-orientation="horizontal"`: controls in a row   |
+| `zeno-legend`      | `<legend>`                                   | `data-required`                                      |
+
+`--zeno-field-label-width` sets the label column of a horizontal field.
+
+## With React Aria
+
+React Aria's field components write those links for you.
+
+```jsx
+import {
+  FieldError,
+  Input,
+  Label,
+  Text,
+  TextField,
+} from 'react-aria-components';
+
+<TextField className="zeno-field" name="email" type="email" isRequired>
+  <Label className="zeno-label" data-required>
+    Email
+  </Label>
+  <Input className="zeno-input" />
+  <Text className="zeno-field-hint" slot="description">
+    We only use it to sign you in.
+  </Text>
+  <FieldError className="zeno-field-error" />
+</TextField>;
+```

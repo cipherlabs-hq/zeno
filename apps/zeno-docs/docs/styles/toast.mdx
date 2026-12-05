@@ -1,0 +1,97 @@
+---
+title: Toast
+description: The classes for a stack of short messages, for React Aria's toast components or a live region of your own.
+slug: /styles/toast
+---
+
+import { Live } from '@site/src/components/element';
+
+# Toast
+
+A short message that appears over the page and goes away. Queueing,
+timing, pausing and announcing are behaviour: use React Aria's toast
+components, or a live region of your own. Zeno styles the stack and the
+messages.
+
+```js
+import '@usezeno/styles/css/toast.css';
+```
+
+| Class                                        | For                                                                                                                                            |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zeno-toast-region`                          | the fixed stack. `data-placement`: `bottom` (default) or `top`, with `end` (default), `start` or `center`, as in `data-placement="top center"` |
+| `zeno-toast`                                 | one message. `data-tone`: `success`, `warning`, `danger`, `info`                                                                               |
+| `zeno-toast-content`                         | the text, beside an optional icon and close button                                                                                             |
+| `zeno-toast-title`, `zeno-toast-description` | the two lines of text                                                                                                                          |
+
+<Live
+  html={`<div class="zeno-stack" data-gap="2" style="max-width: 24rem">
+  <div class="zeno-toast" data-tone="success">
+    <div class="zeno-toast-content"><span class="zeno-toast-title">Invitation sent</span><span class="zeno-toast-description">To Ada Lovelace</span></div>
+    <button class="zeno-button" data-variant="ghost" data-icon-only data-size="sm" aria-label="Dismiss">×</button>
+  </div>
+  <div class="zeno-toast" data-tone="danger">
+    <div class="zeno-toast-content"><span class="zeno-toast-title">Could not save</span></div>
+  </div>
+</div>`}
+/>
+
+## With React Aria
+
+React Aria's toast components are marked unstable in the version Zeno is
+tested with (1.23), so their names carry a prefix and may change.
+
+```jsx
+import {
+  Button,
+  Text,
+  UNSTABLE_Toast as Toast,
+  UNSTABLE_ToastContent as ToastContent,
+  UNSTABLE_ToastQueue as ToastQueue,
+  UNSTABLE_ToastRegion as ToastRegion,
+} from 'react-aria-components';
+
+export const toasts = new ToastQueue();
+
+<ToastRegion className="zeno-toast-region" queue={toasts}>
+  {({ toast }) => (
+    <Toast className="zeno-toast" data-tone={toast.content.tone} toast={toast}>
+      <ToastContent className="zeno-toast-content">
+        <Text className="zeno-toast-title" slot="title">
+          {toast.content.title}
+        </Text>
+        <Text className="zeno-toast-description" slot="description">
+          {toast.content.description}
+        </Text>
+      </ToastContent>
+      <Button
+        className="zeno-button"
+        data-variant="ghost"
+        data-icon-only
+        data-size="sm"
+        aria-label="Dismiss"
+        slot="close"
+      >
+        ×
+      </Button>
+    </Toast>
+  )}
+</ToastRegion>;
+
+toasts.add({ title: 'Invitation sent', tone: 'success' }, { timeout: 5000 });
+```
+
+Zeno's tests draw the toast classes on static markup. They do not run React
+Aria's toast components.
+
+## Without a library
+
+A region that is in the page from the start, and that you add text to, is
+announced by screen readers:
+
+```html
+<div class="zeno-toast-region" role="status" aria-live="polite"></div>
+```
+
+Do not use a toast for anything a person must read or act on: it goes away,
+and it is easy to miss. Use an [alert](/styles/alert) in the page.

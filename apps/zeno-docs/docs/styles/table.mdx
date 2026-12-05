@@ -1,0 +1,82 @@
+---
+title: Table
+description: class="zeno-table" on a native table.
+slug: /styles/table
+---
+
+import { Live } from '@site/src/components/element';
+
+# Table
+
+`class="zeno-table"` on a `<table>` or React Aria's `Table`. The cells are
+styled through it, so the markup stays a plain table.
+
+```js
+import '@usezeno/styles/css/table.css';
+```
+
+<Live
+  html={`<div class="zeno-table-scroll" tabindex="0" role="region" aria-label="Guests">
+  <table class="zeno-table" data-hover>
+    <caption>Guests</caption>
+    <thead>
+      <tr><th scope="col">Name</th><th scope="col">Reply</th><th scope="col" data-numeric>Party</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Ada Lovelace</th><td>Yes</td><td data-numeric>2</td></tr>
+      <tr aria-selected="true"><th scope="row">Grace Hopper</th><td>No</td><td data-numeric>1</td></tr>
+      <tr><th scope="row">Katherine Johnson</th><td>Waiting</td><td data-numeric>4</td></tr>
+    </tbody>
+  </table>
+</div>`}
+/>
+
+| Attribute                               | On                 | Effect                           |
+| --------------------------------------- | ------------------ | -------------------------------- |
+| `data-striped`                          | the table          | every other row is tinted        |
+| `data-hover`                            | the table          | rows highlight under the pointer |
+| `data-numeric`                          | a `<th>` or `<td>` | right-aligned, tabular figures   |
+| `aria-selected="true"`, `data-selected` | a row              | the selected tint                |
+
+Row heights come from the register: 36px rows in the app register.
+
+A wide table goes in `<div class="zeno-table-scroll">`, which scrolls
+sideways on its own. Give that wrapper `tabindex="0"`, `role="region"` and
+an `aria-label`, so that the keyboard can reach it and scroll.
+
+## With React Aria
+
+For sorting, row selection and keyboard movement between cells, use React
+Aria's `Table`. It renders a real `<table>`, so the one class is enough.
+
+```jsx
+import {
+  Cell,
+  Column,
+  Row,
+  Table,
+  TableBody,
+  TableHeader,
+} from 'react-aria-components';
+
+<Table className="zeno-table" aria-label="Guests" selectionMode="multiple">
+  <TableHeader>
+    <Column isRowHeader allowsSorting>
+      Name
+    </Column>
+    <Column>Reply</Column>
+  </TableHeader>
+  <TableBody>
+    <Row>
+      <Cell>Ada Lovelace</Cell>
+      <Cell>Yes</Cell>
+    </Row>
+  </TableBody>
+</Table>;
+```
+
+## What the class does not do
+
+- It does not sort, select or page. A plain table is for reading.
+- `scope="col"` and `scope="row"` on header cells, and a `<caption>` or an
+  `aria-label`, are yours to write.

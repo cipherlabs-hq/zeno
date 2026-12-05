@@ -33,9 +33,11 @@ const config: Config = {
         },
         blog: false,
         theme: {
-          // The Zeno tokens first, then the mapping onto the site theme.
+          // The Zeno tokens and stylesheet first, then the mapping onto the
+          // site theme.
           customCss: [
             require.resolve('@usezeno/tokens/css'),
+            require.resolve('@usezeno/styles/css'),
             './src/css/custom.css',
           ],
         },
@@ -49,6 +51,7 @@ const config: Config = {
       title: brand.name,
       items: [
         { to: '/get-started', label: 'Get started', position: 'left' },
+        { to: '/styles', label: 'Styles', position: 'left' },
         { to: '/elements', label: 'Elements', position: 'left' },
         { to: '/tokens', label: 'Tokens', position: 'left' },
         { to: '/frameworks', label: 'Frameworks', position: 'left' },
@@ -63,6 +66,7 @@ const config: Config = {
           title: 'Docs',
           items: [
             { label: 'Get started', to: '/get-started' },
+            { label: 'Styles', to: '/styles' },
             { label: 'Elements', to: '/elements' },
             { label: 'Tokens', to: '/tokens' },
             { label: 'Frameworks', to: '/frameworks' },

@@ -1,7 +1,7 @@
 {
   "name": "@usezeno/styles",
   "version": "0.2.0",
-  "description": "Sass variables for the Vue single-file components, generated from @usezeno/tokens",
+  "description": "The Zeno stylesheet: the look of buttons, form controls, cards, tables, menus and dialogs for native HTML, by class, with no components and no JavaScript",
   "license": "MIT",
   "homepage": "https://zeno.thecipherlabs.com",
   "repository": {
@@ -13,8 +13,11 @@
     "url": "https://github.com/cipherlabs-hq/zeno/issues"
   },
   "keywords": [
+    "css",
+    "stylesheet",
     "sass",
-    "design-tokens",
+    "scss",
+    "react-aria",
     "design-system",
     "zeno"
   ],

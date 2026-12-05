@@ -1,0 +1,66 @@
+---
+title: Card
+description: class="zeno-card" on any block, with header, body and footer sections.
+slug: /styles/card
+---
+
+import { Live } from '@site/src/components/element';
+
+# Card
+
+`class="zeno-card"` on a `<div>`, `<article>`, `<section>` or `<a>`.
+
+```js
+import '@usezeno/styles/css/card.css';
+```
+
+<Live
+  html={`<div class="zeno-grid" data-columns="2">
+  <article class="zeno-card">
+    <header class="zeno-card-header">
+      <h3 class="zeno-card-title">Rehearsal dinner</h3>
+      <p class="zeno-card-description">Friday, 6:30 pm</p>
+    </header>
+    <div class="zeno-card-body">42 guests invited, 31 coming.</div>
+    <footer class="zeno-card-footer">
+      <button class="zeno-button" data-size="sm">Open</button>
+    </footer>
+  </article>
+  <div class="zeno-stack">
+    <article class="zeno-card" data-variant="outlined"><div class="zeno-card-body">Outlined</div></article>
+    <article class="zeno-card" data-variant="elevated"><div class="zeno-card-body">Elevated</div></article>
+    <article class="zeno-card" data-variant="subtle"><div class="zeno-card-body">Subtle</div></article>
+    <a class="zeno-card" data-interactive href="#x"><div class="zeno-card-body">A card that is a link</div></a>
+  </div>
+</div>`}
+/>
+
+The default card follows the register: a soft shadow on editorial pages, a
+hairline and no shadow in the app register.
+
+| Class                                                    | For                                 |
+| -------------------------------------------------------- | ----------------------------------- |
+| `zeno-card`                                              | the card                            |
+| `zeno-card-header`, `zeno-card-body`, `zeno-card-footer` | padded sections, in any combination |
+| `zeno-card-title`, `zeno-card-description`               | a heading and the line under it     |
+
+| Attribute          | Values                                                            |
+| ------------------ | ----------------------------------------------------------------- |
+| `data-variant`     | `surface` (default), `outlined`, `elevated`, `subtle`, `plain`    |
+| `data-interactive` | the whole card is one link or button: hover, press and focus ring |
+
+A card with `aria-current`, `aria-selected="true"` or `data-selected` gets
+an accent outline.
+
+| Custom property       | Changes                  |
+| --------------------- | ------------------------ |
+| `--zeno-card-padding` | Padding of every section |
+| `--zeno-card-radius`  | Corner radius            |
+
+## What the class does not do
+
+- The class does not make a card a heading or a landmark. Use an
+  `<article>` or `<section>` with a real heading when the card is one.
+- Make a whole card clickable only when it has one destination: put the
+  class on the `<a>`. A card with several links or buttons inside should
+  not also be a link.

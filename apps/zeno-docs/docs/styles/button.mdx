@@ -1,0 +1,175 @@
+---
+title: Button
+description: class="zeno-button" on a button or a link, with variants, tones, sizes and icon-only buttons.
+slug: /styles/button
+---
+
+import { Live } from '@site/src/components/element';
+
+# Button
+
+`class="zeno-button"` on a `<button>`, an `<a>`, or React Aria's `Button`,
+`ToggleButton` or `Link`.
+
+```js
+import '@usezeno/styles/css/button.css';
+```
+
+## Variants
+
+<Live
+  html={`<div class="zeno-row">
+  <button class="zeno-button">Primary</button>
+  <button class="zeno-button" data-variant="secondary">Secondary</button>
+  <button class="zeno-button" data-variant="outline">Outline</button>
+  <button class="zeno-button" data-variant="ghost">Ghost</button>
+  <button class="zeno-button" data-variant="link">Link</button>
+  <button class="zeno-button" data-variant="destructive">Destructive</button>
+</div>`}
+/>
+
+## Tones
+
+`outline`, `ghost` and `link` take a `data-tone`: `accent`, `neutral` or
+`danger`. The neutral outline is the quiet, grey-bordered button for
+toolbars and for Cancel.
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3">
+  <div class="zeno-row">
+    <button class="zeno-button" data-variant="outline" data-tone="neutral">Neutral outline</button>
+    <button class="zeno-button" data-variant="outline" data-tone="accent">Accent outline</button>
+    <button class="zeno-button" data-variant="outline" data-tone="danger">Danger outline</button>
+  </div>
+  <div class="zeno-row">
+    <button class="zeno-button" data-variant="ghost">Neutral ghost</button>
+    <button class="zeno-button" data-variant="ghost" data-tone="accent">Accent ghost</button>
+    <button class="zeno-button" data-variant="ghost" data-tone="danger">Danger ghost</button>
+  </div>
+</div>`}
+/>
+
+## Sizes and icon-only buttons
+
+Five sizes, on the control-height scale that inputs and selects share.
+`data-icon-only` makes the button square at any of them. An icon-only button
+has no text, so it **needs an `aria-label`**.
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3">
+  <div class="zeno-row">
+    <button class="zeno-button" data-size="xs">Extra small</button>
+    <button class="zeno-button" data-size="sm">Small</button>
+    <button class="zeno-button">Medium</button>
+    <button class="zeno-button" data-size="lg">Large</button>
+    <button class="zeno-button" data-size="xl">Extra large</button>
+  </div>
+  <div class="zeno-row">
+    <button class="zeno-button" data-variant="outline" data-tone="neutral" data-icon-only data-size="sm" aria-label="Add a guest">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+    <button class="zeno-button" data-variant="outline" data-tone="neutral" data-icon-only aria-label="Add a guest">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+    <button class="zeno-button" data-variant="outline" data-tone="neutral">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+      Add a guest
+    </button>
+  </div>
+</div>`}
+/>
+
+## States
+
+Disabled, busy and pressed are read from the element. A busy button keeps
+its width and shows a spinner; add `disabled` as well so that it cannot be
+pressed twice.
+
+<Live
+  html={`<div class="zeno-row">
+  <button class="zeno-button" disabled>Disabled</button>
+  <button class="zeno-button" aria-busy="true" disabled>Saving</button>
+  <button class="zeno-button" data-variant="ghost" aria-pressed="true">Bold</button>
+  <button class="zeno-button" data-variant="ghost" aria-pressed="false">Italic</button>
+</div>`}
+/>
+
+## Links and forms
+
+A link takes the same class. And because the button is the browser's own,
+it is the form's submit button: Enter in a field submits, and the button's
+`name` and `value` are sent.
+
+<Live
+  html={`<form class="zeno-row" onsubmit="event.preventDefault(); this.querySelector('output').textContent = 'Sent: ' + new URLSearchParams(new FormData(this, event.submitter))">
+  <input class="zeno-input" name="email" type="email" aria-label="Email" placeholder="you@example.com" required style="width: 14rem" />
+  <button class="zeno-button" name="intent" value="join">Join</button>
+  <a class="zeno-button" data-variant="link" href="#links-and-forms">Read the terms</a>
+  <output></output>
+</form>`}
+/>
+
+## Attributes
+
+| Attribute         | Values                                                            | Default                         |
+| ----------------- | ----------------------------------------------------------------- | ------------------------------- |
+| `data-variant`    | `primary`, `secondary`, `outline`, `ghost`, `link`, `destructive` | `primary`                       |
+| `data-tone`       | `accent`, `neutral`, `danger` (for `outline`, `ghost`, `link`)    | `accent`; `neutral` for `ghost` |
+| `data-size`       | `xs`, `sm`, `md`, `lg`, `xl`                                      | `md`                            |
+| `data-icon-only`  | present or not                                                    |                                 |
+| `data-full-width` | present or not                                                    |                                 |
+
+| State         | Read from                                            |
+| ------------- | ---------------------------------------------------- |
+| Disabled      | `:disabled`, `aria-disabled="true"`, `data-disabled` |
+| Busy          | `aria-busy="true"`, `data-pending`                   |
+| On (a toggle) | `aria-pressed="true"`, `data-selected`               |
+
+| Custom property           | Changes                                      |
+| ------------------------- | -------------------------------------------- |
+| `--zeno-button-height`    | Height, and the width of an icon-only button |
+| `--zeno-button-padding-x` | Padding at each side                         |
+| `--zeno-button-font-size` | Text size                                    |
+| `--zeno-button-radius`    | Corner radius                                |
+
+## With React Aria
+
+```jsx
+import { Button, ToggleButton } from 'react-aria-components';
+
+<Button className="zeno-button" type="submit" isPending={saving}>
+  Save
+</Button>
+
+<Button className="zeno-button" data-variant="outline" data-tone="neutral" onPress={close}>
+  Cancel
+</Button>
+
+<ToggleButton className="zeno-button" data-variant="ghost" isSelected={bold} onChange={setBold}>
+  Bold
+</ToggleButton>
+```
+
+A router link that looks like a button needs no wrapper: give the link the
+class.
+
+```jsx
+import { Link } from 'react-router';
+
+<Link
+  className="zeno-button"
+  data-variant="outline"
+  data-tone="neutral"
+  to="/guests"
+>
+  Guests
+</Link>;
+```
+
+## What the class does not do
+
+- It does not name an icon-only button. Add `aria-label`.
+- It does not stop a busy button from being pressed. Add `disabled`, or use
+  React Aria's `isPending`, which does.
+- `aria-disabled="true"` on a link only changes its look. Remove the `href`
+  as well if the link should not be followed.
