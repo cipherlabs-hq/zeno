@@ -249,16 +249,17 @@ describe('React Aria components with Zeno classes', () => {
       </Tabs>
     );
     const [first, second] = main.querySelectorAll<HTMLElement>('.zeno-tab');
-    expect(first.hasAttribute('data-selected')).toBe(true);
+    await expect.poll(() => first.hasAttribute('data-selected')).toBe(true);
+    await settled();
     const mark = (tab: Element) => px(tab, 'box-shadow');
     expect(mark(first)).not.toBe(mark(second));
     first.focus();
     await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(() => second.hasAttribute('data-selected')).toBe(true);
+    await expect
+      .poll(() => main.querySelector('.zeno-tab-panel')?.textContent)
+      .toBe('The messages.');
     await settled();
-    expect(second.hasAttribute('data-selected')).toBe(true);
-    expect(main.querySelector('.zeno-tab-panel')!.textContent).toBe(
-      'The messages.'
-    );
     await expectAccessible(main);
   });
 
