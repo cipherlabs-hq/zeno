@@ -1,0 +1,93 @@
+// One mixin per state. Each covers the three ways an element can say it is
+// in that state: a native pseudo-class, an ARIA attribute, and the data
+// attribute React Aria sets on its components.
+//
+// The lists are inside :is(), which is forgiving: a browser that does not
+// know one selector (an old one and :user-invalid) still applies the rest.
+// :where() keeps the guards at no specificity, so every state rule weighs the
+// same: the part's class plus one.
+
+$_off: ":disabled, [aria-disabled='true'], [data-disabled]";
+
+// The pointer is over an enabled element. A React Aria component reports its
+// own hover (and never on touch), so :hover is not read on those.
+@mixin hover {
+  &:is(:hover:where(:not([data-rac], #{$_off})), [data-hovered]) {
+    @content;
+  }
+}
+
+// The element is being pressed.
+@mixin pressed {
+  &:is(:active:where(:not([data-rac], #{$_off})), [data-pressed]) {
+    @content;
+  }
+}
+
+// Focus that came from the keyboard.
+@mixin focus-visible {
+  &:is(:focus-visible, [data-focus-visible]) {
+    @content;
+  }
+}
+
+// Focus of any kind, which is what a text field shows.
+@mixin focus {
+  &:is(:focus, [data-focused]) {
+    @content;
+  }
+}
+
+@mixin disabled {
+  &:is(#{$_off}) {
+    @content;
+  }
+}
+
+// Invalid once the person has had a go (:user-invalid), or because the
+// application says so.
+@mixin invalid {
+  &:is(:user-invalid, [aria-invalid='true'], [data-invalid]) {
+    @content;
+  }
+}
+
+// Checked, selected, pressed in, or the current item.
+@mixin selected {
+  &:is(
+    :checked,
+    [aria-selected='true'],
+    [aria-pressed='true'],
+    [aria-current]:not([aria-current='false']),
+    [data-selected]
+  ) {
+    @content;
+  }
+}
+
+// Something the element controls is open.
+@mixin open {
+  &:is([open], [aria-expanded='true'], [data-expanded], [data-open]) {
+    @content;
+  }
+}
+
+// Working: the element keeps its size and shows a spinner.
+@mixin busy {
+  &:is([aria-busy='true'], [data-pending]) {
+    @content;
+  }
+}
+
+// An overlay as it arrives and as it leaves (React Aria).
+@mixin entering {
+  &[data-entering] {
+    @content;
+  }
+}
+
+@mixin exiting {
+  &[data-exiting] {
+    @content;
+  }
+}

@@ -1,0 +1,239 @@
+// Button: class="zeno-button" on a <button>, an <a> or a React Aria Button
+// or Link.
+//
+//   data-variant   primary (default), secondary, outline, ghost, link,
+//                  destructive
+//   data-tone      for outline, ghost and link: accent, neutral or danger
+//   data-size      xs, sm, md (default), lg, xl
+//   data-icon-only a square button; give it an aria-label
+//   data-full-width
+//
+// A variant only sets the private --_* properties; one set of rules paints
+// them. --zeno-button-height, -padding-x, -font-size and -radius override
+// the size from the button or any ancestor.
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-button {
+    --_height: var(--zeno-control-height-md);
+    --_padding-x: var(--zeno-spacing-4);
+    --_font-size: var(--zeno-font-size-md);
+    --_bg: var(--zeno-color-accent-solid);
+    --_bg-hover: var(--zeno-color-accent-solid-hover);
+    --_bg-active: var(--zeno-color-accent-solid-active);
+    --_fg: var(--zeno-color-accent-on-solid);
+    --_fg-hover: var(--_fg);
+    --_ring: transparent;
+    --_ring-hover: var(--_ring);
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--zeno-spacing-2);
+    height: var(--zeno-button-height, var(--_height));
+    margin: 0;
+    padding: 0 var(--zeno-button-padding-x, var(--_padding-x));
+    border: 0;
+    border-radius: var(--zeno-button-radius, var(--zeno-radius-md));
+    background-color: var(--_bg);
+    // An inset ring, so an outline never changes the button's size.
+    box-shadow: inset 0 0 0 var(--zeno-border-width-thin) var(--_ring);
+    color: var(--_fg);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-button-font-size, var(--_font-size));
+    font-weight: var(--zeno-font-weight-medium);
+    line-height: 1;
+    letter-spacing: inherit;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    @include smoothing;
+    @include transition;
+
+    @include focus-visible {
+      @include focus-ring;
+    }
+
+    @include hover {
+      background-color: var(--_bg-hover);
+      box-shadow: inset 0 0 0 var(--zeno-border-width-thin) var(--_ring-hover);
+      color: var(--_fg-hover);
+      @include hover-in;
+    }
+
+    // Press: the button gives a little under the finger. No lift on hover.
+    @include pressed {
+      background-color: var(--_bg-active);
+      color: var(--_fg-hover);
+      transform: $press;
+    }
+
+    @include disabled {
+      opacity: var(--zeno-opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    // Sizes
+    &[data-size='xs'] {
+      --_height: var(--zeno-control-height-xs);
+      --_padding-x: var(--zeno-spacing-2);
+      --_font-size: var(--zeno-font-size-xs);
+    }
+
+    &[data-size='sm'] {
+      --_height: var(--zeno-control-height-sm);
+      --_padding-x: var(--zeno-spacing-3);
+      --_font-size: var(--zeno-font-size-sm);
+    }
+
+    &[data-size='lg'] {
+      --_height: var(--zeno-control-height-lg);
+      --_padding-x: var(--zeno-spacing-5);
+      --_font-size: var(--zeno-font-size-lg);
+    }
+
+    &[data-size='xl'] {
+      --_height: var(--zeno-control-height-xl);
+      --_padding-x: var(--zeno-spacing-6);
+      --_font-size: var(--zeno-font-size-xl);
+    }
+
+    // Variants. Primary is the default above.
+    &[data-variant='secondary'] {
+      --_bg: var(--zeno-color-neutral-solid);
+      --_bg-hover: var(--zeno-color-neutral-solid-hover);
+      --_bg-active: var(--zeno-color-neutral-solid-active);
+      --_fg: var(--zeno-color-neutral-on-solid);
+    }
+
+    &[data-variant='destructive'] {
+      --_bg: var(--zeno-color-danger-solid);
+      --_bg-hover: var(--zeno-color-danger-solid-hover);
+      --_bg-active: var(--zeno-color-danger-solid-active);
+      --_fg: var(--zeno-color-danger-on-solid);
+    }
+
+    // Outline: a ring in the accent colour that fills on hover.
+    &[data-variant='outline'] {
+      --_bg: transparent;
+      --_bg-hover: var(--zeno-color-accent-solid);
+      --_bg-active: var(--zeno-color-accent-solid-active);
+      --_fg: var(--zeno-color-accent-text);
+      --_fg-hover: var(--zeno-color-accent-on-solid);
+      --_ring: var(--zeno-color-accent-solid);
+
+      // The quiet, grey-bordered button most toolbars and dialogs want.
+      &[data-tone='neutral'] {
+        --_bg-hover: var(--zeno-color-background-hover);
+        --_bg-active: var(--zeno-color-background-active);
+        --_fg: var(--zeno-color-text-primary);
+        --_fg-hover: var(--zeno-color-text-primary);
+        --_ring: var(--zeno-color-border-control);
+        --_ring-hover: var(--zeno-color-border-control-hover);
+      }
+
+      &[data-tone='danger'] {
+        --_bg-hover: var(--zeno-color-danger-solid);
+        --_bg-active: var(--zeno-color-danger-solid-active);
+        --_fg: var(--zeno-color-danger-text);
+        --_fg-hover: var(--zeno-color-danger-on-solid);
+        --_ring: var(--zeno-color-danger-solid);
+      }
+    }
+
+    // Ghost: no box until hovered. Neutral unless a tone says otherwise.
+    &[data-variant='ghost'] {
+      --_bg: transparent;
+      --_bg-hover: var(--zeno-color-background-hover);
+      --_bg-active: var(--zeno-color-background-active);
+      --_fg: var(--zeno-color-text-primary);
+
+      &[data-tone='accent'] {
+        --_bg-hover: var(--zeno-color-accent-subtle);
+        --_bg-active: var(--zeno-color-accent-subtle-hover);
+        --_fg: var(--zeno-color-accent-text);
+      }
+
+      &[data-tone='danger'] {
+        --_bg-hover: var(--zeno-color-danger-subtle);
+        --_bg-active: var(--zeno-color-danger-subtle-hover);
+        --_fg: var(--zeno-color-danger-text);
+      }
+    }
+
+    // Link: reads as a text link, keeps the height of a button so that it
+    // lines up in a row of them, and has no side padding so that its text
+    // lines up with the text around it.
+    &[data-variant='link'] {
+      --_bg: transparent;
+      --_bg-hover: transparent;
+      --_bg-active: transparent;
+      --_fg: var(--zeno-color-accent-text);
+      --_fg-hover: var(--zeno-color-accent-solid-hover);
+      --_padding-x: 0;
+
+      text-underline-offset: 0.2em;
+
+      &[data-tone='neutral'] {
+        --_fg: var(--zeno-color-text-primary);
+        --_fg-hover: var(--zeno-color-text-primary);
+      }
+
+      &[data-tone='danger'] {
+        --_fg: var(--zeno-color-danger-text);
+        --_fg-hover: var(--zeno-color-danger-text);
+      }
+
+      @include hover {
+        text-decoration-line: underline;
+      }
+
+      @include pressed {
+        transform: none;
+      }
+    }
+
+    // A toggle button that is on.
+    &:is([aria-pressed='true'], [data-selected]) {
+      --_bg: var(--zeno-color-accent-subtle);
+      --_fg: var(--zeno-color-accent-text);
+      --_ring: var(--zeno-color-accent-border);
+    }
+
+    &[data-full-width] {
+      width: 100%;
+    }
+
+    &[data-icon-only] {
+      width: var(--zeno-button-height, var(--_height));
+      padding: 0;
+    }
+
+    // An icon written straight into the button.
+    > svg {
+      flex-shrink: 0;
+      width: 1.25em;
+      height: 1.25em;
+    }
+
+    // Busy: the label is faded out, not removed, so the button keeps its
+    // width and its name while the spinner turns.
+    @include busy {
+      color: transparent;
+      pointer-events: none;
+
+      &::after {
+        @include spinner(var(--_fg));
+      }
+    }
+  }
+
+  @include spin-keyframes;
+}

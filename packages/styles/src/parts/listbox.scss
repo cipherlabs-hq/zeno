@@ -1,0 +1,138 @@
+// Lists of things to choose from, for React Aria's Menu and ListBox (the
+// list inside a Select or a ComboBox). They share one look.
+//
+//   zeno-menu          Menu
+//   zeno-menu-item     MenuItem; data-tone="danger" for a destructive one
+//   zeno-listbox       ListBox
+//   zeno-option        ListBoxItem
+//   zeno-list-section  MenuSection or ListBoxSection
+//   zeno-list-header   the Header of a section
+//   zeno-separator     Separator, or an <hr>
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-menu,
+  .zeno-listbox {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 10rem;
+    max-height: inherit;
+    margin: 0;
+    padding: var(--zeno-spacing-1);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-md);
+    list-style: none;
+    outline: none;
+    overflow: auto;
+
+    // What a list says when it has nothing in it.
+    &[data-empty] {
+      padding: var(--zeno-spacing-3);
+      color: var(--zeno-color-text-secondary);
+    }
+  }
+
+  .zeno-menu-item,
+  .zeno-option {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--zeno-spacing-2);
+    min-height: var(--zeno-control-height-sm);
+    padding: var(--zeno-spacing-1-5) var(--zeno-spacing-3);
+    border-radius: var(--zeno-radius-sm);
+    color: var(--zeno-color-text-primary);
+    line-height: var(--zeno-font-line-height-snug);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    @include transition;
+
+    // The item the pointer or the arrow keys are on.
+    &:is([data-focused], [data-hovered], [data-open]) {
+      background-color: var(--zeno-color-background-hover);
+      @include hover-in;
+    }
+
+    @include pressed {
+      background-color: var(--zeno-color-background-active);
+    }
+
+    @include focus-visible {
+      @include focus-ring;
+
+      outline-offset: calc(var(--zeno-focus-ring-width) * -1);
+    }
+
+    @include selected {
+      background-color: var(--zeno-color-accent-subtle);
+      color: var(--zeno-color-accent-text);
+      font-weight: var(--zeno-font-weight-medium);
+    }
+
+    @include disabled {
+      opacity: var(--zeno-opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    &[data-tone='danger'] {
+      color: var(--zeno-color-danger-text);
+
+      &:is([data-focused], [data-hovered]) {
+        background-color: var(--zeno-color-danger-subtle);
+      }
+    }
+
+    > svg {
+      flex-shrink: 0;
+      width: 1.25em;
+      height: 1.25em;
+      color: var(--zeno-color-text-secondary);
+    }
+
+    // A keyboard shortcut, at the far end.
+    > kbd {
+      margin-inline-start: auto;
+      padding-inline-start: var(--zeno-spacing-4);
+      color: var(--zeno-color-text-tertiary);
+      font-family: inherit;
+      font-size: var(--zeno-font-size-sm);
+    }
+  }
+
+  .zeno-list-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .zeno-list-header {
+    padding: var(--zeno-spacing-2) var(--zeno-spacing-3) var(--zeno-spacing-1);
+    color: var(--zeno-color-text-secondary);
+    font-size: var(--zeno-font-size-xs);
+    font-weight: var(--zeno-font-weight-medium);
+    line-height: var(--zeno-font-line-height-snug);
+  }
+
+  .zeno-separator {
+    flex-shrink: 0;
+    height: var(--zeno-border-width-thin);
+    margin: var(--zeno-spacing-1) 0;
+    border: 0;
+    background-color: var(--zeno-color-border-divider);
+
+    &:is([data-orientation='vertical'], [aria-orientation='vertical']) {
+      width: var(--zeno-border-width-thin);
+      height: auto;
+      margin: 0 var(--zeno-spacing-1);
+      align-self: stretch;
+    }
+  }
+}

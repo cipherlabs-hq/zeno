@@ -1,0 +1,121 @@
+// Disclosure: a heading that shows and hides what is under it.
+//
+// Native: class="zeno-disclosure" on a <details>. Its <summary> is styled
+// through it, and what follows the summary goes in
+// <div class="zeno-disclosure-panel">.
+//
+// React Aria: class="zeno-disclosure" on Disclosure,
+// "zeno-disclosure-trigger" on the Button slot="trigger" and
+// "zeno-disclosure-panel" on DisclosurePanel.
+//
+// Several in a row inside class="zeno-disclosure-group" share their
+// dividing lines.
+@use '../helpers' as *;
+
+@mixin trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--zeno-spacing-2);
+  width: 100%;
+  min-height: var(--zeno-control-height-lg);
+  margin: 0;
+  padding: var(--zeno-spacing-2) 0;
+  border: 0;
+  border-radius: var(--zeno-radius-sm);
+  background: transparent;
+  color: var(--zeno-color-text-primary);
+  font-family: inherit;
+  font-size: var(--zeno-font-size-md);
+  font-weight: var(--zeno-font-weight-medium);
+  line-height: var(--zeno-font-line-height-snug);
+  text-align: start;
+  list-style: none;
+  cursor: pointer;
+  outline: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // A chevron that turns when the panel opens.
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0.4em;
+    height: 0.4em;
+    margin-inline: 0.2em 0.3em;
+    border: solid currentColor;
+    border-width: 0 var(--zeno-border-width-medium)
+      var(--zeno-border-width-medium) 0;
+    color: var(--zeno-color-text-secondary);
+    transform: rotate(calc(-45deg));
+    transition: transform var(--zeno-motion-duration-sm)
+      var(--zeno-motion-easing-out);
+  }
+
+  &:dir(rtl)::before {
+    transform: rotate(135deg);
+  }
+
+  @include focus-visible {
+    @include focus-ring;
+  }
+
+  @include disabled {
+    opacity: var(--zeno-opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+@include layer {
+  .zeno-disclosure {
+    font-family: var(--zeno-font-family-sans);
+
+    > summary {
+      @include trigger;
+    }
+
+    &[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    // React Aria wraps the trigger in a Heading.
+    > :where(h1, h2, h3, h4, h5, h6) {
+      margin: 0;
+      font: inherit;
+    }
+  }
+
+  .zeno-disclosure-trigger {
+    @include trigger;
+
+    &[aria-expanded='true']::before,
+    :where([data-expanded]) > :where(h1, h2, h3, h4, h5, h6) > &::before {
+      transform: rotate(45deg);
+    }
+  }
+
+  .zeno-disclosure-panel {
+    padding: 0 0 var(--zeno-spacing-3) calc(0.9em + var(--zeno-spacing-2));
+    color: var(--zeno-color-text-secondary);
+    font-size: var(--zeno-font-size-md);
+    line-height: var(--zeno-font-line-height-normal);
+
+    // React Aria keeps a closed panel in the page, hidden.
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .zeno-disclosure-group {
+    > .zeno-disclosure {
+      border-bottom: var(--zeno-border-width-thin) solid
+        var(--zeno-color-border-divider);
+    }
+
+    > .zeno-disclosure:last-child {
+      border-bottom: 0;
+    }
+  }
+}

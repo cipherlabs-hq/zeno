@@ -1,0 +1,101 @@
+// Pieces every control shares.
+
+// Colour, background, border and shadow settle over duration.sm; a press
+// (transform) answers in duration.xs. The outline is never in the list: a
+// focus ring appears at once.
+$transition:
+  color var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+  background-color var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+  border-color var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+  box-shadow var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+  opacity var(--zeno-motion-duration-sm) var(--zeno-motion-easing-out),
+  transform var(--zeno-motion-duration-xs) var(--zeno-motion-easing-out);
+
+// The durations to set on hover with that list: a highlight appears at once
+// and fades out when the pointer leaves. The press keeps duration.xs.
+$hover-in:
+  var(--zeno-motion-duration-instant), var(--zeno-motion-duration-instant),
+  var(--zeno-motion-duration-instant), var(--zeno-motion-duration-instant),
+  var(--zeno-motion-duration-instant), var(--zeno-motion-duration-xs);
+
+// A press: scale .98, or no movement at all under reduced motion.
+$press: scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
+
+@mixin transition {
+  transition: $transition;
+}
+
+@mixin hover-in {
+  transition-duration: $hover-in;
+}
+
+// The focus ring: 2px, set off from the control.
+@mixin focus-ring($color: var(--zeno-color-focus-ring)) {
+  outline: var(--zeno-focus-ring-width) solid $color;
+  outline-offset: var(--zeno-focus-ring-offset);
+}
+
+// Text as the tokens want it drawn.
+@mixin smoothing {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// A font size that never goes under the field minimum, which is 16px on
+// touch screens in the app register so that iOS does not zoom the page.
+@function field-font-size($size) {
+  @return max(#{$size}, var(--zeno-font-size-field-min));
+}
+
+// On a touch screen, presses are taken over at least 44px each way, centred
+// on the control, without changing the layout.
+@mixin touch-target {
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--zeno-size-target-touch));
+      height: max(100%, var(--zeno-size-target-touch));
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+// Hidden from sight, still read by a screen reader.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// A spinner drawn in a pseudo-element, 1.25em across, in the given colour.
+@mixin spinner($color: currentColor) {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 1.25em;
+  height: 1.25em;
+  margin: auto;
+  border: 2px solid transparent;
+  border-top-color: $color;
+  border-radius: 50%;
+  animation: zeno-spin var(--zeno-motion-duration-2xl) linear infinite;
+  animation-play-state: var(--zeno-motion-loop);
+}
+
+@mixin spin-keyframes {
+  @keyframes zeno-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -1,0 +1,112 @@
+// Layout helpers. Three classes cover most arrangements of parts on a page.
+//
+//   zeno-stack  children in a column, with a gap
+//   zeno-row    children in a line that wraps (a cluster), with a gap
+//   zeno-grid   children in equal columns
+//
+//   data-gap      0, 1, 2, 3, 4 (default), 5, 6, 8, 10, 12, 16: a step of
+//                 the spacing scale. Or set --zeno-gap to any length.
+//   data-align    start, center, end, stretch, baseline (cross axis)
+//   data-justify  start, center, end, between (main axis)
+//   data-nowrap   on zeno-row: stay on one line
+//   data-columns  on zeno-grid: 1 to 6, or 12. Without it the grid fits as
+//                 many columns of at least --zeno-grid-min (16rem) as it can.
+//
+// Also: zeno-divider on an <hr>, and zeno-visually-hidden for text only a
+// screen reader should get.
+@use '../helpers' as *;
+
+$gaps: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16);
+
+$align: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+  stretch: stretch,
+  baseline: baseline,
+);
+
+$justify: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+  between: space-between,
+);
+
+@include layer {
+  .zeno-stack,
+  .zeno-row,
+  .zeno-grid {
+    gap: var(--zeno-gap, var(--zeno-spacing-4));
+    min-width: 0;
+
+    @each $step in $gaps {
+      &[data-gap='#{$step}'] {
+        --zeno-gap: var(--zeno-spacing-#{$step});
+      }
+    }
+  }
+
+  .zeno-stack,
+  .zeno-row {
+    display: flex;
+
+    @each $name, $value in $align {
+      &[data-align='#{$name}'] {
+        align-items: $value;
+      }
+    }
+
+    @each $name, $value in $justify {
+      &[data-justify='#{$name}'] {
+        justify-content: $value;
+      }
+    }
+  }
+
+  .zeno-stack {
+    flex-direction: column;
+  }
+
+  .zeno-row {
+    flex-flow: row wrap;
+    align-items: center;
+
+    &[data-nowrap] {
+      flex-wrap: nowrap;
+    }
+  }
+
+  .zeno-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(var(--zeno-grid-min, 16rem), 100%), 1fr)
+    );
+
+    @each $count in (1, 2, 3, 4, 5, 6, 12) {
+      &[data-columns='#{$count}'] {
+        grid-template-columns: repeat(#{$count}, minmax(0, 1fr));
+      }
+    }
+
+    @each $name,
+      $value in (start: start, center: center, end: end, stretch: stretch)
+    {
+      &[data-align='#{$name}'] {
+        align-items: $value;
+      }
+    }
+  }
+
+  .zeno-divider {
+    height: var(--zeno-border-width-thin);
+    margin: 0;
+    border: 0;
+    background-color: var(--zeno-color-border-divider);
+  }
+
+  .zeno-visually-hidden {
+    @include visually-hidden;
+  }
+}

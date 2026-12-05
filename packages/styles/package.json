@@ -19,7 +19,9 @@
     "zeno"
   ],
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "sass": "./scss/_tokens.scss"
@@ -30,20 +32,46 @@
     "./scss/*": {
       "sass": "./scss/*.scss"
     },
+    "./css": {
+      "types": "./dist/css/zeno.css.d.ts",
+      "default": "./dist/css/zeno.css"
+    },
+    "./css/*.css": {
+      "types": "./dist/css/*.css.d.ts",
+      "default": "./dist/css/*.css"
+    },
+    "./scss": {
+      "sass": "./src/helpers/_index.scss"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "scss"
+    "scss",
+    "src"
   ],
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs && node build-css.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "@usezeno/tokens": "workspace:*"
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@usezeno/fonts": "workspace:*",
+    "@usezeno/tokens": "workspace:*",
+    "@vitest/browser-playwright": "^5.1.0",
+    "axe-core": "^4.14.0",
+    "playwright": "^1.65.0",
+    "react": "^19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.0"
   }
 }

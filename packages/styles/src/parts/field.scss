@@ -1,0 +1,104 @@
+// Field: the label, help text and error message around a control.
+//
+//   <div class="zeno-field">
+//     <label class="zeno-label" for="email">Email</label>
+//     <input class="zeno-input" id="email" aria-describedby="email-help" />
+//     <p class="zeno-field-hint" id="email-help">We only use it to sign you in.</p>
+//     <p class="zeno-field-error" id="email-error">Enter an email address.</p>
+//   </div>
+//
+// With React Aria the same classes go on TextField (zeno-field), Label,
+// Text slot="description" and FieldError.
+//
+//   data-layout="horizontal"  on zeno-field: label beside the control
+//   data-required             on zeno-label: an asterisk after the text
+//
+// class="zeno-fieldset" on a <fieldset> and "zeno-legend" on its <legend>
+// group several controls under one question.
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zeno-spacing-1-5);
+    min-width: 0;
+    font-family: var(--zeno-font-family-sans);
+
+    &[data-layout='horizontal'] {
+      display: grid;
+      grid-template-columns: var(--zeno-field-label-width, 10rem) 1fr;
+      align-items: baseline;
+      column-gap: var(--zeno-spacing-4);
+
+      > :not(.zeno-label) {
+        grid-column: 2;
+      }
+    }
+  }
+
+  .zeno-label,
+  .zeno-legend {
+    display: block;
+    padding: 0;
+    color: var(--zeno-color-text-primary);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-sm);
+    font-weight: var(--zeno-font-weight-medium);
+    line-height: var(--zeno-font-line-height-snug);
+
+    &[data-required]::after {
+      content: '*';
+      margin-inline-start: var(--zeno-spacing-0-5);
+      color: var(--zeno-color-text-invalid);
+    }
+  }
+
+  .zeno-field-hint,
+  .zeno-field-error {
+    margin: 0;
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-sm);
+    line-height: var(--zeno-font-line-height-snug);
+  }
+
+  .zeno-field-hint {
+    color: var(--zeno-color-text-secondary);
+  }
+
+  .zeno-field-error {
+    color: var(--zeno-color-text-invalid);
+
+    // An error element that is always in the page, for a live region, takes
+    // no room while it is empty.
+    &:empty {
+      display: none;
+    }
+  }
+
+  .zeno-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zeno-spacing-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &[data-orientation='horizontal'] {
+      flex-flow: row wrap;
+      column-gap: var(--zeno-spacing-4);
+
+      > .zeno-legend,
+      > .zeno-label,
+      > .zeno-field-hint,
+      > .zeno-field-error {
+        flex-basis: 100%;
+      }
+    }
+
+    &:disabled {
+      opacity: var(--zeno-opacity-disabled);
+    }
+  }
+}

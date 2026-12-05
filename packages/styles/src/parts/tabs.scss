@@ -1,0 +1,118 @@
+// Tabs, for the markup React Aria renders (or any that follows the ARIA
+// tabs pattern: role="tablist", role="tab" with aria-selected, role="tabpanel").
+//
+//   zeno-tabs       the Tabs wrapper; data-orientation="vertical" stacks
+//   zeno-tab-list   the TabList
+//   zeno-tab        each Tab
+//   zeno-tab-panel  each TabPanel
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-tabs {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-family: var(--zeno-font-family-sans);
+
+    &[data-orientation='vertical'] {
+      flex-direction: row;
+    }
+  }
+
+  .zeno-tab-list {
+    display: flex;
+    gap: var(--zeno-spacing-1);
+    // The line the selected tab sits on.
+    box-shadow: inset 0 calc(var(--zeno-border-width-thin) * -1) 0
+      var(--zeno-color-border-divider);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &:is([data-orientation='vertical'], [aria-orientation='vertical']) {
+      flex-direction: column;
+      box-shadow: inset calc(var(--zeno-border-width-thin) * -1) 0 0
+        var(--zeno-color-border-divider);
+    }
+  }
+
+  .zeno-tab {
+    --_mark: transparent;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--zeno-spacing-2);
+    height: var(--zeno-control-height-md);
+    margin: 0;
+    padding: 0 var(--zeno-spacing-3);
+    border: 0;
+    border-radius: var(--zeno-radius-sm) var(--zeno-radius-sm) 0 0;
+    background: transparent;
+    // The mark under the selected tab.
+    box-shadow: inset 0 calc(var(--zeno-border-width-medium) * -1) 0
+      var(--_mark);
+    color: var(--zeno-color-text-secondary);
+    font-family: inherit;
+    font-size: var(--zeno-font-size-md);
+    font-weight: var(--zeno-font-weight-medium);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    @include transition;
+
+    :where([data-orientation='vertical'], [aria-orientation='vertical']) > & {
+      justify-content: flex-start;
+      border-radius: var(--zeno-radius-sm) 0 0 var(--zeno-radius-sm);
+      box-shadow: inset calc(var(--zeno-border-width-medium) * -1) 0 0
+        var(--_mark);
+    }
+
+    @include hover {
+      background-color: var(--zeno-color-background-hover);
+      color: var(--zeno-color-text-primary);
+      @include hover-in;
+    }
+
+    @include selected {
+      --_mark: var(--zeno-color-accent-solid);
+
+      color: var(--zeno-color-text-primary);
+    }
+
+    @include focus-visible {
+      @include focus-ring;
+
+      outline-offset: calc(var(--zeno-focus-ring-width) * -1);
+    }
+
+    @include disabled {
+      opacity: var(--zeno-opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      @include selected {
+        --_mark: Highlight;
+      }
+    }
+  }
+
+  .zeno-tab-panel {
+    flex: 1;
+    min-width: 0;
+    padding: var(--zeno-spacing-4) 0;
+    outline: none;
+
+    :where([data-orientation='vertical']) > & {
+      padding: 0 var(--zeno-spacing-4);
+    }
+
+    @include focus-visible {
+      @include focus-ring;
+    }
+  }
+}

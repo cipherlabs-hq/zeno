@@ -1,0 +1,101 @@
+// Select.
+//
+// Native: class="zeno-select" on a <select>. The browser draws the list.
+//
+// React Aria: class="zeno-select-trigger" on the Button inside a Select,
+// class="zeno-select-value" on its SelectValue. The list is a zeno-popover
+// with a zeno-listbox of zeno-option items (see listbox.scss).
+//
+//   data-variant  outlined (default), filled
+//   data-size     sm, md (default), lg
+@use '../helpers' as *;
+
+// A chevron drawn with two gradients, so that it takes the text colour in
+// every theme. A background image in a data: URL could not.
+@mixin chevron {
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position:
+    right calc(var(--zeno-spacing-3) + 5px) center,
+    right var(--zeno-spacing-3) center;
+  background-size:
+    5px 5px,
+    5px 5px;
+
+  &:dir(rtl) {
+    background-position:
+      left var(--zeno-spacing-3) center,
+      left calc(var(--zeno-spacing-3) + 5px) center;
+  }
+}
+
+@mixin sizes {
+  height: var(--zeno-input-height, var(--zeno-control-height-md));
+
+  &[data-size='sm'] {
+    --_font-size: var(--zeno-font-size-sm);
+
+    height: var(--zeno-input-height, var(--zeno-control-height-sm));
+  }
+
+  &[data-size='lg'] {
+    --_font-size: var(--zeno-font-size-lg);
+
+    height: var(--zeno-input-height, var(--zeno-control-height-xl));
+  }
+}
+
+@include layer {
+  .zeno-select {
+    --_font-size: var(--zeno-font-size-md);
+
+    @include field-box;
+    @include sizes;
+    @include chevron;
+
+    padding-block: 0;
+    padding-inline: var(--zeno-spacing-3) calc(var(--zeno-spacing-3) * 2 + 10px);
+    cursor: pointer;
+
+    // A list box (multiple, or size above 1) has no chevron and no height.
+    &:is([multiple], [size]:not([size='1'])) {
+      height: auto;
+      padding: var(--zeno-spacing-1);
+      background-image: none;
+    }
+  }
+
+  .zeno-select-trigger {
+    --_font-size: var(--zeno-font-size-md);
+
+    @include field-box;
+    @include sizes;
+    @include chevron;
+
+    display: flex;
+    align-items: center;
+    padding-block: 0;
+    padding-inline: var(--zeno-spacing-3) calc(var(--zeno-spacing-3) * 2 + 10px);
+    text-align: start;
+    cursor: pointer;
+
+    // Open: the trigger keeps the look of a focused field.
+    @include open {
+      --_border: var(--zeno-color-accent-solid);
+    }
+  }
+
+  .zeno-select-value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[data-placeholder] {
+      color: var(--zeno-color-text-tertiary);
+    }
+  }
+}

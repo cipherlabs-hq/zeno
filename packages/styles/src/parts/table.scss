@@ -1,0 +1,109 @@
+// Table: class="zeno-table" on a <table> or a React Aria Table. The cells
+// are styled through it, so the markup stays plain.
+//
+//   data-striped   every other row is tinted
+//   data-hover     rows highlight under the pointer
+//   data-numeric   on a <th> or <td>: right-aligned, tabular figures
+//
+// Wrap a wide table in <div class="zeno-table-scroll" tabindex="0"
+// role="region" aria-label="..."> so that it scrolls sideways on its own
+// and the keyboard can reach it.
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    outline: none;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  .zeno-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--zeno-color-text-primary);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-md);
+    line-height: var(--zeno-font-line-height-snug);
+    text-align: start;
+
+    :where(caption) {
+      padding-bottom: var(--zeno-spacing-2);
+      color: var(--zeno-color-text-secondary);
+      font-size: var(--zeno-font-size-sm);
+      text-align: start;
+    }
+
+    :where(th, td) {
+      height: var(--zeno-size-row-table);
+      padding: var(--zeno-spacing-1) var(--zeno-spacing-3);
+      border-bottom: var(--zeno-border-width-thin) solid
+        var(--zeno-color-border-divider);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    :where(thead th) {
+      height: var(--zeno-size-row-table-header);
+      border-bottom-color: var(--zeno-color-border-default);
+      color: var(--zeno-color-text-secondary);
+      font-size: var(--zeno-font-size-sm);
+      font-weight: var(--zeno-font-weight-medium);
+      white-space: nowrap;
+    }
+
+    :where(tbody th) {
+      font-weight: var(--zeno-font-weight-medium);
+    }
+
+    :where(tbody tr:last-child) > :where(th, td) {
+      border-bottom-color: transparent;
+    }
+
+    :where(tfoot) :where(th, td) {
+      border-top: var(--zeno-border-width-thin) solid
+        var(--zeno-color-border-default);
+      border-bottom: 0;
+      font-weight: var(--zeno-font-weight-medium);
+    }
+
+    :where([data-numeric]) {
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+
+    :where(tbody tr) {
+      transition: background-color var(--zeno-motion-duration-sm)
+        var(--zeno-motion-easing-out);
+    }
+
+    &[data-striped] :where(tbody tr:nth-child(even)) {
+      background-color: var(--zeno-color-background-subtle);
+    }
+
+    &[data-hover] :where(tbody tr:hover),
+    :where(tbody tr[data-hovered]) {
+      background-color: var(--zeno-color-background-hover);
+      transition-duration: var(--zeno-motion-duration-instant);
+    }
+
+    :where(tbody tr:is([aria-selected='true'], [data-selected])) {
+      background-color: var(--zeno-color-background-selected);
+    }
+
+    // React Aria moves focus to rows, cells and sortable headers.
+    :where(tr, th, td):is(:focus-visible, [data-focus-visible]) {
+      @include focus-ring;
+
+      outline-offset: calc(var(--zeno-focus-ring-width) * -1);
+    }
+
+    :where(th[aria-sort]) {
+      cursor: pointer;
+    }
+  }
+}

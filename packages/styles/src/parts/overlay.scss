@@ -1,0 +1,367 @@
+// Overlays, for React Aria's Modal, Dialog, Popover and Tooltip, and for a
+// native <dialog>. Zeno supplies the look. Opening, closing, focus and
+// dismissal are React Aria's, or the browser's for <dialog>.
+//
+//   zeno-overlay        ModalOverlay: the scrim, and what places the modal
+//                       or sheet inside it
+//   zeno-modal          Modal, or a native <dialog>: the centred box
+//                       data-size sm, md (default), lg, full
+//   zeno-sheet          Modal: a panel that slides in from an edge
+//                       data-side end (default), start, bottom, top
+//   zeno-dialog         Dialog (also with role="alertdialog"): the content
+//                       inside a modal, a sheet or a popover
+//   zeno-dialog-header  a row for the title and a close button
+//   zeno-dialog-title   Heading slot="title"
+//   zeno-dialog-body    the scrolling middle
+//   zeno-dialog-footer  the row of buttons
+//   zeno-popover        Popover: the floating surface for menus, selects,
+//                       comboboxes and date pickers
+//   zeno-tooltip        Tooltip
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--zeno-z-index-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--zeno-spacing-4);
+    background-color: var(--zeno-color-background-scrim);
+
+    @include entering {
+      animation: zeno-fade-in var(--zeno-motion-duration-lg)
+        var(--zeno-motion-easing-out);
+    }
+
+    @include exiting {
+      animation: zeno-fade-in var(--zeno-motion-duration-md)
+        var(--zeno-motion-easing-in) reverse;
+    }
+
+    // A sheet sits against an edge of the screen, not in the middle.
+    &:has(> .zeno-sheet) {
+      align-items: stretch;
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    &:has(> .zeno-sheet[data-side='start']) {
+      justify-content: flex-start;
+    }
+
+    &:has(> .zeno-sheet:is([data-side='bottom'], [data-side='top'])) {
+      flex-direction: column;
+    }
+
+    &:has(> .zeno-sheet[data-side='top']) {
+      justify-content: flex-start;
+    }
+  }
+
+  .zeno-sheet {
+    --_from: translateX(calc(100% * var(--zeno-motion-travel)));
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, var(--zeno-sheet-size, 28rem));
+    height: 100%;
+    background-color: var(--zeno-color-background-surface);
+    box-shadow: var(--zeno-shadow-xl);
+    color: var(--zeno-color-text-primary);
+    font-family: var(--zeno-font-family-sans);
+    outline: none;
+    overflow: hidden;
+
+    &:dir(rtl),
+    &[data-side='start'] {
+      --_from: translateX(calc(-100% * var(--zeno-motion-travel)));
+    }
+
+    &[data-side='start']:dir(rtl) {
+      --_from: translateX(calc(100% * var(--zeno-motion-travel)));
+    }
+
+    &:is([data-side='bottom'], [data-side='top']) {
+      --_from: translateY(calc(100% * var(--zeno-motion-travel)));
+
+      width: 100%;
+      height: auto;
+      max-height: min(100%, var(--zeno-sheet-size, 85vh));
+    }
+
+    &[data-side='bottom'] {
+      border-radius: var(--zeno-radius-xl) var(--zeno-radius-xl) 0 0;
+    }
+
+    &[data-side='top'] {
+      --_from: translateY(calc(-100% * var(--zeno-motion-travel)));
+
+      border-radius: 0 0 var(--zeno-radius-xl) var(--zeno-radius-xl);
+    }
+
+    @include entering {
+      animation: zeno-slide-in var(--zeno-motion-duration-lg)
+        var(--zeno-motion-easing-sheet);
+    }
+
+    @include exiting {
+      animation: zeno-slide-in var(--zeno-motion-duration-md)
+        var(--zeno-motion-easing-in) reverse;
+    }
+
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  .zeno-modal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, var(--zeno-modal-width, 32rem));
+    max-height: min(100%, 44rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--zeno-radius-xl);
+    background-color: var(--zeno-color-background-surface);
+    box-shadow: var(--zeno-shadow-xl);
+    color: var(--zeno-color-text-primary);
+    font-family: var(--zeno-font-family-sans);
+    outline: none;
+    overflow: hidden;
+
+    &[data-size='sm'] {
+      --zeno-modal-width: 24rem;
+    }
+
+    &[data-size='lg'] {
+      --zeno-modal-width: 48rem;
+    }
+
+    &[data-size='full'] {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+    }
+
+    @include entering {
+      animation: zeno-rise-in var(--zeno-motion-duration-lg)
+        var(--zeno-motion-easing-out-strong);
+    }
+
+    @include exiting {
+      animation: zeno-rise-in var(--zeno-motion-duration-md)
+        var(--zeno-motion-easing-in) reverse;
+    }
+
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  // A native <dialog>: the browser centres it and draws the backdrop.
+  dialog.zeno-modal {
+    max-height: min(calc(100% - 2 * var(--zeno-spacing-4)), 44rem);
+
+    &:not([open]) {
+      display: none;
+    }
+
+    &::backdrop {
+      background-color: var(--zeno-color-background-scrim);
+    }
+  }
+
+  .zeno-dialog {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    outline: none;
+  }
+
+  .zeno-dialog-header {
+    display: flex;
+    align-items: center;
+    gap: var(--zeno-spacing-4);
+    padding: var(--zeno-spacing-5) var(--zeno-spacing-6) 0;
+
+    > .zeno-dialog-title {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+    }
+
+    // A close button, level with the title and out to the edge.
+    > .zeno-button {
+      margin-block: calc(var(--zeno-spacing-2) * -1);
+      margin-inline-end: calc(var(--zeno-spacing-2) * -1);
+    }
+  }
+
+  .zeno-dialog-title {
+    margin: 0;
+    padding: var(--zeno-spacing-5) var(--zeno-spacing-6) 0;
+    color: var(--zeno-color-text-primary);
+    font-size: var(--zeno-font-size-xl);
+    font-weight: var(--zeno-font-weight-semibold);
+    line-height: var(--zeno-font-line-height-tight);
+  }
+
+  .zeno-dialog-body {
+    flex: 1;
+    min-height: 0;
+    padding: var(--zeno-spacing-4) var(--zeno-spacing-6);
+    color: var(--zeno-color-text-secondary);
+    font-size: var(--zeno-font-size-md);
+    line-height: var(--zeno-font-line-height-normal);
+    overflow-y: auto;
+  }
+
+  .zeno-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--zeno-spacing-2);
+    padding: var(--zeno-spacing-2) var(--zeno-spacing-6) var(--zeno-spacing-5);
+  }
+
+  .zeno-popover {
+    --_shift: calc(var(--zeno-spacing-1) * var(--zeno-motion-travel));
+
+    box-sizing: border-box;
+    // A select or combobox list is at least as wide as its field.
+    min-width: var(--trigger-width, 0);
+    max-width: calc(100vw - 2 * var(--zeno-spacing-2));
+    border: var(--zeno-border-width-thin) solid var(--zeno-color-border-subtle);
+    border-radius: var(--zeno-radius-lg);
+    background-color: var(--zeno-color-background-surface);
+    box-shadow: var(--zeno-shadow-lg);
+    color: var(--zeno-color-text-primary);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-md);
+    outline: none;
+    overflow: auto;
+
+    // It arrives from the side it is anchored to.
+    &[data-placement='top'] {
+      --_from: translateY(var(--_shift));
+    }
+
+    &[data-placement='bottom'] {
+      --_from: translateY(calc(var(--_shift) * -1));
+    }
+
+    &[data-placement='left'] {
+      --_from: translateX(var(--_shift));
+    }
+
+    &[data-placement='right'] {
+      --_from: translateX(calc(var(--_shift) * -1));
+    }
+
+    @include entering {
+      animation: zeno-pop-in var(--zeno-motion-duration-sm)
+        var(--zeno-motion-easing-out);
+    }
+
+    @include exiting {
+      animation: zeno-pop-in var(--zeno-motion-duration-xs)
+        var(--zeno-motion-easing-in) reverse;
+    }
+
+    // A dialog inside a popover has its own padding.
+    > .zeno-dialog {
+      padding: var(--zeno-spacing-4);
+    }
+  }
+
+  .zeno-tooltip {
+    --_shift: calc(var(--zeno-spacing-1) * var(--zeno-motion-travel));
+
+    box-sizing: border-box;
+    max-width: min(20rem, calc(100vw - 8px));
+    padding: var(--zeno-spacing-1-5) var(--zeno-spacing-2-5);
+    border-radius: var(--zeno-radius-md);
+    background-color: var(--zeno-color-background-inverse);
+    box-shadow: var(--zeno-shadow-sm);
+    color: var(--zeno-color-text-inverse);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-sm);
+    line-height: var(--zeno-font-line-height-snug);
+    overflow-wrap: break-word;
+    outline: none;
+
+    // Set off from what it describes.
+    &[data-placement='top'] {
+      --_from: translateY(var(--_shift));
+
+      margin-bottom: var(--zeno-spacing-1);
+    }
+
+    &[data-placement='bottom'] {
+      --_from: translateY(calc(var(--_shift) * -1));
+
+      margin-top: var(--zeno-spacing-1);
+    }
+
+    &[data-placement='left'] {
+      --_from: translateX(var(--_shift));
+
+      margin-right: var(--zeno-spacing-1);
+    }
+
+    &[data-placement='right'] {
+      --_from: translateX(calc(var(--_shift) * -1));
+
+      margin-left: var(--zeno-spacing-1);
+    }
+
+    @include entering {
+      animation: zeno-pop-in var(--zeno-motion-duration-xs)
+        var(--zeno-motion-easing-out);
+    }
+
+    @include exiting {
+      animation: zeno-pop-in var(--zeno-motion-duration-xs)
+        var(--zeno-motion-easing-in) reverse;
+    }
+
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  @keyframes zeno-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes zeno-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(
+          calc(var(--zeno-spacing-2) * var(--zeno-motion-travel))
+        )
+        scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
+    }
+  }
+
+  @keyframes zeno-slide-in {
+    from {
+      opacity: calc(1 - var(--zeno-motion-travel));
+      transform: var(--_from);
+    }
+  }
+
+  @keyframes zeno-pop-in {
+    from {
+      opacity: 0;
+      transform: var(--_from, none);
+    }
+  }
+}
