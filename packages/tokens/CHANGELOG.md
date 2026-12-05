@@ -1,5 +1,17 @@
 # @usezeno/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- c461ef2: Token files for native apps. The build now writes the tokens as a Swift file for SwiftUI and a Kotlin file for Jetpack Compose, one pair for Zeno's own theme and one per brand theme: `dist/native/zeno/ZenoTokens.swift`, `dist/native/zeno/ZenoTokens.kt`, and the same under `dist/native/addressed/` (exported as `@usezeno/tokens/native/*`). Each holds one type, `Zeno`, with the colours in light and dark, the palette steps, spacing, radius, type (with the app register's sizes), sizes, control heights, border widths, the focus ring, opacity and motion.
+
+  An application that wants its own file location, Kotlin package or type name generates its own copy: the new `zeno-tokens-native` command takes `--brand`, `--swift`, `--kotlin`, `--kotlin-package`, `--type-name` and `--extra-colors`, and `--check` fails when the files on disk are stale. `@usezeno/tokens/native` exports the same as functions with types (`generateNativeTokens`, `writeNativeTokens`). `extraColors` adds an application's own light and dark colour pairs to `Colors`.
+
+  Left out on purpose: shadows, z-index, breakpoints, `motion.travel` and `motion.loop`, `size.measure` and the older easing aliases. The Tokens page has the options.
+
+- faece52: **Breaking: Zeno no longer ships components.** It is now design tokens, fonts, icons and a stylesheet. `@usezeno/core` (the 53 Lit custom elements), `@usezeno/react`, `@usezeno/vue`, `@usezeno/svelte` and `@usezeno/composables` are removed and end at 0.2.0; remove them from your `package.json`. Replace each `<zeno-*>` element with native HTML and a class from `@usezeno/styles`, or with a React Aria component and the same class: the documentation has a page per part. `@usezeno/icons` no longer has the `<zeno-icon>` custom element (`/element`, `/zeno-icon`, `/react-element`): use the React components in `@usezeno/icons/react`, the sprite or the SVG files. `@usezeno/styles` no longer exports the `$zeno-*` Sass variables: read the custom properties in `@usezeno/tokens/css`. The helpers that `@usezeno/core` exported (`setTheme`, `toast()`, focus trap, table and motion helpers) are gone with it. Token names, registers, themes, fonts and the icon drawings are unchanged. `docs/zeno-0.3-plan.md` in the repository has the reasons.
+
 ## 0.2.0
 
 ### Minor Changes
