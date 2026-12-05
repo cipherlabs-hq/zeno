@@ -475,3 +475,96 @@ tokens.spacing[4]; // '1rem'
 light.color.text.primary; // the resolved light value
 vars.color.text.primary; // 'var(--zeno-color-text-primary)'
 ```
+
+## Native apps
+
+`@usezeno/tokens` also carries the tokens as a Swift file for SwiftUI and a
+Kotlin file for Jetpack Compose, one pair per theme:
+
+| File in `@usezeno/tokens`                | Theme                  |
+| ---------------------------------------- | ---------------------- |
+| `dist/native/zeno/ZenoTokens.swift`      | Zeno, for SwiftUI      |
+| `dist/native/zeno/ZenoTokens.kt`         | Zeno, for Compose      |
+| `dist/native/addressed/ZenoTokens.swift` | Addressed, for SwiftUI |
+| `dist/native/addressed/ZenoTokens.kt`    | Addressed, for Compose |
+
+Each file holds one type, `Zeno`, with the values this page shows: the
+colours in light and dark, the palette steps, spacing, radius, type, sizes,
+control heights, border widths, the focus ring, opacity and motion.
+
+```swift
+Text("Saved")
+    .foregroundStyle(Zeno.color.textPrimary) // follows light and dark
+    .padding(Zeno.Spacing.s4)
+```
+
+```kotlin
+val colors = if (isSystemInDarkTheme()) Zeno.Dark else Zeno.Light
+Text("Saved", color = colors.textPrimary, modifier = Modifier.padding(Zeno.Spacing.s4))
+```
+
+Lengths are points in Swift and `dp` or `sp` in Kotlin, at 16px to the rem.
+The Swift file uses UIKit for colours that follow the appearance, so it is for
+iOS.
+
+### Copy or generate
+
+The built files use the Kotlin package `zeno.tokens`. Copy them from
+`node_modules/@usezeno/tokens/dist/native/<theme>/`, or have the package
+write them where your application keeps them, under your own names:
+
+```sh
+zeno-tokens-native --brand addressed \
+  --swift ios/App/Design/ZenoTokens.swift \
+  --kotlin android/app/src/main/kotlin/com/example/ui/theme/ZenoTokens.kt \
+  --kotlin-package com.example.ui.theme
+```
+
+| Option                      | Meaning                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| `--swift <file>`            | Where to write the Swift file                                |
+| `--kotlin <file>`           | Where to write the Kotlin file. Give one of the two, or both |
+| `--brand <name>`            | `zeno` (the default) or a brand theme, such as `addressed`   |
+| `--kotlin-package <name>`   | The Kotlin package. Default `zeno.tokens`                    |
+| `--type-name <name>`        | The Swift enum and the Kotlin object. Default `Zeno`         |
+| `--swift-type-name <name>`  | The Swift enum only                                          |
+| `--kotlin-type-name <name>` | The Kotlin object only                                       |
+| `--extra-colors <file>`     | A JSON file of colours to add                                |
+| `--check`                   | Write nothing. Exit 1 when a file is stale or missing        |
+
+Commit the files, and run the same command with `--check` in CI so they
+cannot fall behind the tokens.
+
+`@usezeno/tokens/native` exports the same thing as functions, with types:
+`generateNativeTokens(options)` returns the two sources as strings, and
+`writeNativeTokens(options)` writes or checks them. Its `header` option
+replaces the comment at the top of the files.
+
+### Colours of your own
+
+A colour that is not a Zeno token can travel in the same `Colors` type. Give
+`--extra-colors` a JSON file (or the `extraColors` option an object) of named
+light and dark pairs:
+
+```json
+{
+  "monogram.sage-bg": { "light": "#e3ebdf", "dark": "#2a3528" },
+  "monogram.sage-ink": { "light": "#3e5b3a", "dark": "#c9dcc4" }
+}
+```
+
+Each name becomes one identifier (`monogramSageBg`), written after Zeno's
+colours in the order given. A name that is already a Zeno colour stops the
+build.
+
+### What is left out
+
+- Shadows. Use the platform's.
+- Z-index and breakpoints, which are web layout.
+- `motion.travel` and `motion.loop`. They are CSS plumbing for reduced
+  motion; a native app reads the system's Reduce Motion setting.
+- `size.measure`, a `ch` length.
+- The older easing aliases: `ease`, `easeIn`, `easeOut`, `easeInOut`,
+  `standard`, `spring` and `bounce`.
+- From the app register, everything but the type sizes, which are in
+  `FontSize.App`.
