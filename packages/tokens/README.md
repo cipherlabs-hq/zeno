@@ -63,8 +63,7 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
   (`--zeno-size-target-touch`) and text fields at least 16px. `data-register="editorial"`
   sets headings in the display slot (`--zeno-font-family-display`), keeps
   prose to 65ch and takes the paper colour (`--zeno-color-background-paper`).
-  The grain is the `zeno-paper-grain` element, placed at the page root; the
-  register draws no texture of its own. The rules that style elements are in
+  The register draws no texture of its own. The rules that style elements are in
   the `base` cascade layer, so your own classes and utility classes (Tailwind's
   `max-w-*`, `font-*`) always win; import the file as it is, unlayered.
 - The font files are in a separate package, `@usezeno/fonts`, so this one

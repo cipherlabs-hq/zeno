@@ -18,15 +18,18 @@ commands for building and testing.
 
 ## Make a change
 
-1. Change the element in `packages/core/src/components/lit/<name>/`. That
-   source is the only implementation. The React, Vue and Svelte bindings are
-   generated from it with `pnpm generate`.
-2. Add or update a browser test in `packages/core/test/browser/`. Many
-   elements have no test of their own yet. A first test for one of them is a
-   useful contribution in itself.
-3. If you changed what an element does, update its notes in
-   `apps/zeno-docs/element-docs/<name>.mjs`: the examples, the keyboard table,
-   the accessibility notes and the known gaps. Remove a gap when you fix it.
+1. A part of the stylesheet is one file, `packages/styles/src/parts/<part>.scss`,
+   written with the mixins in `packages/styles/src/helpers/`. Read every
+   colour and size from a `--zeno-*` token: no Sass variable for a token, and
+   no colour of your own. Tokens are in `packages/tokens/src/tokens/`.
+2. Add the part to the fixtures in
+   `packages/styles/test/browser/fixtures.ts`. The tests then check it with
+   axe-core and take its screenshots. If you changed how a part looks, CI
+   fails on the screenshot and keeps what it drew: download the
+   `stylesheet-screenshots` artifact, look at it, and commit the new
+   reference pictures if the change was meant.
+3. If you changed what a part does or takes, update its page in
+   `apps/zeno-docs/docs/styles/`.
 4. Describe the change for the changelog:
 
    ```bash

@@ -258,8 +258,8 @@ const REGISTERS = `/**
  *
  * data-register="editorial": guest-facing and marketing pages. Headings use
  * the display slot (the brand's serif) at normal tracking, running text keeps
- * a 65ch measure, and the page takes the paper colour. The grain comes from
- * the zeno-paper-grain element, placed at the page root: one grain, one source.
+ * a 65ch measure, and the page takes the paper colour. The register draws no
+ * texture; a page that wants a grain lays its own over the paper.
  *
  * Cascade: the --zeno-* variables are unlayered. Every rule that styles an
  * element (font, size, measure, paper colour) is in the \`base\` layer, so a

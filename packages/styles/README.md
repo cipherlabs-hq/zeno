@@ -144,10 +144,4 @@ and WebKit, and for each:
 That is all that is checked. Nothing has been tested with a screen reader,
 and Zeno makes no claim of conformance to WCAG or any other standard.
 
-## Older Sass variables
-
-`scss/_tokens.scss` still holds the Sass variables the Vue components in
-`@usezeno/vue` were written against. It goes away with them in 0.3.0. New
-code reads the custom properties in `@usezeno/tokens/css`.
-
 Pre-release: class names and attributes can change in any 0.x minor release.

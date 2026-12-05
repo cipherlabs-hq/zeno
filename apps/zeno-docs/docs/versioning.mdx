@@ -31,14 +31,14 @@ From 1.0 on, a breaking change needs a new major version.
 
 ## What a version covers
 
-The public API is what the [element pages](/elements) and the
-[token tables](/tokens) list: tag names, attributes, properties, methods,
-events, slots, CSS parts, the names of the `--zeno-*` custom properties, and
-the import paths of each package.
+The public API is what the [stylesheet pages](/styles) and the
+[token tables](/tokens) list: the class names, the data attributes and their
+values, the custom properties that resize a part, the names of the
+`--zeno-*` tokens, the icon names, and the import paths of each package.
 
-Not covered: the markup inside an element's shadow tree, class names inside
-it, and the exact value of a token. A colour or a space can be adjusted in any
-release.
+Not covered: the selectors and declarations inside the stylesheet, the
+private `--_*` properties it uses, how a part looks to the pixel, and the
+exact value of a token. A colour or a space can be adjusted in any release.
 
 ## Which versions get fixes
 
@@ -46,41 +46,40 @@ Only the latest release. Fixes are not carried back to older versions.
 
 ## Browsers
 
-The elements need these browser features: custom elements with form
-association (`ElementInternals`), the `<dialog>` element, the `popover`
-attribute, `color-mix()`, `:focus-visible` and `inert`. The first versions
-that have all of them are:
+The stylesheet uses cascade layers, `:is()` and `:where()`, `:has()`,
+`:focus-visible` and the `lh` unit. The first versions that have all of
+them are:
 
 | Browser         | From version |
 | --------------- | ------------ |
-| Chrome and Edge | 114          |
-| Firefox         | 125          |
-| Safari          | 17           |
+| Chrome and Edge | 109          |
+| Firefox         | 121          |
+| Safari          | 16.4         |
 
-The automated tests run in headless Chromium only. Firefox and Safari are not
-tested yet, so the two rows for them say what the browsers support, not what
-has been checked.
+That table is worked out from what the browsers say they support. It has
+not been tested on those versions. The automated tests run in the current
+headless Chromium, Firefox and WebKit that Playwright ships.
 
-## Frameworks
+In an older browser the page still works, because it is native HTML: a
+button is still a button and a form still submits. It loses the Zeno look
+where a feature is missing.
 
-| Package           | Works with                       |
-| ----------------- | -------------------------------- |
-| `@usezeno/react`  | React 18 and 19. Tested with 19. |
-| `@usezeno/vue`    | Vue 3.5 and newer                |
-| `@usezeno/svelte` | Svelte 5                         |
+## Packages
 
-Server rendering is not covered. See [Frameworks](./frameworks.mdx).
+All four are plain files: CSS, fonts, SVG, and ES modules for the token
+values and the React icon components (React 18 and 19; tested with 19).
+There is no CommonJS build. Building the repository needs Node.js 22.12 or
+newer.
 
-The packages are ES modules. There is no CommonJS build. Building the
-repository needs Node.js 22.12 or newer.
+The React Aria recipes in this documentation are tested with
+`react-aria-components` 1.23.
 
 ## Report a bug
 
 Open an issue at
 [github.com/cipherlabs-hq/zeno/issues](https://github.com/cipherlabs-hq/zeno/issues).
-Say which element and which browser, and include the smallest markup that
-shows the problem. Check the "Tests and known gaps" section of the element's
-page first: the problem may already be listed there.
+Say which part and which browser, and include the smallest markup that
+shows the problem.
 
 ## Report a security issue
 

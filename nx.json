@@ -25,20 +25,13 @@
       "inputs": ["default", "^default"],
       "cache": true
     },
-    "build-storybook": {
-      "dependsOn": ["^build"],
-      "outputs": ["{projectRoot}/storybook-static"],
-      "cache": true
-    },
     "build-docs": {
       "dependsOn": ["^build"],
       "inputs": [
         "default",
         "^default",
         "{workspaceRoot}/CHANGELOG.md",
-        "{workspaceRoot}/.changeset/*",
-        "{workspaceRoot}/examples/**/*",
-        "{workspaceRoot}/packages/storybook/stories/**/*"
+        "{workspaceRoot}/.changeset/*"
       ],
       "outputs": ["{projectRoot}/build"],
       "cache": true

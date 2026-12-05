@@ -11,8 +11,6 @@
 # Written by scripts/generate.mjs from the source. See docs/building.md.
 /src/generated
 /docs/releases.md
-/docs/elements/*.mdx
-!/docs/elements/index.mdx
 
 # Misc
 .DS_Store

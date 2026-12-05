@@ -33,16 +33,11 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      # The browser the element and example tests run in.
-      - run: pnpm --filter @usezeno/core exec playwright install --with-deps chromium
-      # The stylesheet is also drawn in Firefox and WebKit.
+      # The browsers the stylesheet is drawn in.
       - run: pnpm --filter @usezeno/styles exec playwright install --with-deps chromium firefox webkit
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm build
-      # Fails when the generated React, Vue or Svelte bindings are out of date.
-      - run: pnpm generate:check
-      - run: pnpm check:entry-points
       - run: pnpm typecheck
       - run: pnpm test
       # When the tests fail, draw every screenshot of the stylesheet again
@@ -60,5 +55,4 @@ jobs:
           retention-days: 7
       # Fails when a package tarball carries tests, stories, secrets or a broken export.
       - run: pnpm release:check
-      - run: pnpm build-storybook
       - run: pnpm docs:build

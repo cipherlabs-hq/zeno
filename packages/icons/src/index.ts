@@ -7,9 +7,6 @@
  * is marked active.
  *
  * - `@usezeno/icons` names and markup (no side effects)
- * - `@usezeno/icons/element` registers `<zeno-icon>` (and `<zeno-postal-icon>`, its
- *   deprecated 0.1 name)
- * - `@usezeno/icons/zeno-icon` the element class, without registering it
  * - `@usezeno/icons/react` React components, one per icon, plus `<Icon name>`
  * - `@usezeno/icons/sprite.svg` and `@usezeno/icons/svg/<name>.svg` for anything else
  * - `@usezeno/icons/lucide-map` the lucide name each icon replaces, for migrations

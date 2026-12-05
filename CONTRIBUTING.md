@@ -14,12 +14,14 @@ The short version:
    pnpm build
    ```
 
-2. The elements are in `packages/core/src/components/lit/`. That source is the
-   only implementation. The React, Vue and Svelte bindings are generated from
-   it with `pnpm generate`.
-3. Add or update a browser test in `packages/core/test/browser/`.
-4. If the change affects what an element does, update its notes in
-   `apps/zeno-docs/element-docs/<name>.mjs`.
+2. The stylesheet is in `packages/styles/src/`: one SCSS file per part in
+   `parts/`, written with the mixins in `helpers/`. Tokens are in
+   `packages/tokens/src/tokens/`. Every colour and size in the stylesheet is
+   read from a token.
+3. Add or update the part in `packages/styles/test/browser/fixtures.ts`, and
+   a test in `packages/styles/test/browser/` when it does something new.
+4. If the change affects what a part takes or does, update its page in
+   `apps/zeno-docs/docs/styles/`.
 5. Add a changeset with `pnpm changeset`: `patch` for a fix, `minor` for
    anything new or breaking while Zeno is below 1.0.
 6. Run what CI runs:
@@ -28,15 +30,14 @@ The short version:
    pnpm format:check
    pnpm lint
    pnpm build
-   pnpm generate:check
    pnpm typecheck
    pnpm test
    pnpm release:check
    pnpm docs:build
    ```
 
-   The browser tests need Chromium once:
-   `pnpm --filter @usezeno/core exec playwright install chromium`.
+   The browser tests need the browsers once:
+   `pnpm --filter @usezeno/styles exec playwright install chromium firefox webkit`.
 
 Commits and pull requests are in plain English and say what changed and why.
 

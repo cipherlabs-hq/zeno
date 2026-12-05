@@ -11,14 +11,11 @@
 // What it checks in the new project:
 //   1. every package installs, and every path in its `exports` resolves to a
 //      file that is there
-//   2. a small React and TypeScript file that uses the elements type-checks
-//      against the shipped declarations (skipLibCheck is off)
-//   3. a page bundled from `@usezeno/tokens/css` and
-//      `@usezeno/core/web-components` registers every element in the
-//      manifest, renders a button, and has the tokens on the page
-//
-// Vue and Svelte files are not compiled here. Their packages are installed and
-// their exports are resolved, nothing more.
+//   2. a small React and TypeScript file that uses the icons and imports the
+//      stylesheets type-checks against the shipped declarations
+//      (skipLibCheck is off)
+//   3. a page bundled from `@usezeno/tokens/css` and `@usezeno/styles/css`
+//      has the tokens on it and draws a native button with the Zeno look
 
 import { execFile } from 'node:child_process';
 import {
@@ -46,16 +43,7 @@ const option = name => {
 };
 const flag = name => args.includes(name);
 
-const PACKAGES = [
-  'tokens',
-  'fonts',
-  'core',
-  'react',
-  'vue',
-  'svelte',
-  'styles',
-  'composables',
-];
+const PACKAGES = ['tokens', 'fonts', 'icons', 'styles'];
 
 const tarballDir = option('--tarballs') ? resolve(option('--tarballs')) : null;
 const version = option('--version');
@@ -68,12 +56,6 @@ if (!tarballDir === !version) {
 function installed(name, from) {
   const require = createRequire(join(root, from, 'package.json'));
   return require(`${name}/package.json`).version;
-}
-function esbuildVersion() {
-  // esbuild comes with Vite, which the examples build with.
-  const example = createRequire(join(root, 'examples/html/package.json'));
-  const vite = createRequire(example.resolve('vite/package.json'));
-  return vite('esbuild/package.json').version;
 }
 
 /** Where each @usezeno package comes from: a tarball, or a version on npm. */
@@ -131,14 +113,12 @@ try {
         packageManager: rootManifest.packageManager,
         dependencies: {
           ...zeno,
-          react: installed('react', 'examples/react'),
-          'react-dom': installed('react-dom', 'examples/react'),
-          vue: installed('vue', 'examples/vue'),
-          svelte: installed('svelte', 'examples/svelte'),
+          react: installed('react', 'packages/styles'),
+          'react-dom': installed('react-dom', 'packages/styles'),
         },
         devDependencies: {
-          '@types/react': installed('@types/react', 'examples/react'),
-          esbuild: esbuildVersion(),
+          '@types/react': installed('@types/react', 'packages/styles'),
+          esbuild: installed('esbuild', '.'),
           typescript: installed('typescript', '.'),
         },
         // A tarball names its siblings by version. Before anything is on npm
@@ -195,33 +175,41 @@ try {
   await writeFile(
     join(project, 'src/app.tsx'),
     `import '@usezeno/tokens/css';
-import type { ZenoButton as ZenoButtonElement } from '@usezeno/core/web-components';
-import { ZenoButton, ZenoInput } from '@usezeno/react';
+import '@usezeno/fonts/css';
+import '@usezeno/styles/css';
+import '@usezeno/styles/css/button.css';
+import { EnvelopeIcon, Icon } from '@usezeno/icons/react';
+import { iconNames, type IconName } from '@usezeno/icons';
 import { useState } from 'react';
+
+const first: IconName = iconNames[0];
 
 export function SignUp() {
   const [email, setEmail] = useState('');
   return (
     <form>
-      <ZenoInput
+      <label className="zeno-label" htmlFor="email">
+        Email
+      </label>
+      <input
+        className="zeno-input"
+        id="email"
         name="email"
         type="email"
-        label="Email"
         required
         value={email}
-        onInput={event => setEmail(String((event.target as HTMLInputElement).value))}
+        onChange={event => setEmail(event.target.value)}
       />
-      <ZenoButton type="submit" variant="primary">
+      <button className="zeno-button" data-variant="primary">
+        <EnvelopeIcon size={16} />
+        <Icon name={first} size={16} />
         Sign up
-      </ZenoButton>
+      </button>
     </form>
   );
 }
-
-export const button: ZenoButtonElement = document.createElement('zeno-button');
 `
   );
-  await writeFile(join(project, 'src/css.d.ts'), `declare module '*/css';\n`);
   await writeFile(
     join(project, 'tsconfig.json'),
     `${JSON.stringify(
@@ -252,10 +240,11 @@ export const button: ZenoButtonElement = document.createElement('zeno-button');
     fail(`TypeScript: ${String(error.stdout || error.message).trim()}`);
   }
 
-  // 3. A bundled page registers and renders the elements in a real browser.
+  // 3. A bundled page draws a native button with the stylesheet, in a real
+  // browser.
   await writeFile(
     join(project, 'src/page.js'),
-    `import '@usezeno/tokens/css';\nimport '@usezeno/core/web-components';\n`
+    `import '@usezeno/tokens/css';\nimport '@usezeno/styles/css';\n`
   );
   await run(
     join(project, 'node_modules/.bin/esbuild'),
@@ -265,21 +254,11 @@ export const button: ZenoButtonElement = document.createElement('zeno-button');
   await writeFile(
     join(project, 'out/index.html'),
     `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="page.css">
-<zeno-button variant="primary">Sign up</zeno-button><script src="page.js"></script>\n`
+<button class="zeno-button">Sign up</button><button>Plain</button>\n`
   );
-  const manifest = JSON.parse(
-    await readFile(
-      join(project, 'node_modules/@usezeno/core/dist/custom-elements.json'),
-      'utf8'
-    )
-  );
-  const tags = manifest.modules
-    .flatMap(module => module.declarations ?? [])
-    .map(declaration => declaration.tagName)
-    .filter(Boolean);
 
-  const core = createRequire(join(root, 'packages/core/package.json'));
-  const { chromium } = core('playwright');
+  const styles = createRequire(join(root, 'packages/styles/package.json'));
+  const { chromium } = styles('playwright');
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -289,26 +268,27 @@ export const button: ZenoButtonElement = document.createElement('zeno-button');
     });
     page.on('pageerror', error => errors.push(String(error)));
     await page.goto(pathToFileURL(join(project, 'out/index.html')).href);
-    const seen = await page.evaluate(async names => {
-      const button = document.querySelector('zeno-button');
-      await button.updateComplete;
+    const seen = await page.evaluate(() => {
+      const [zeno, plain] = document.querySelectorAll('button');
+      const look = button => {
+        const style = getComputedStyle(button);
+        return `${style.backgroundColor} ${style.height} ${style.borderRadius}`;
+      };
       return {
-        missing: names.filter(name => !customElements.get(name)),
-        inner: Boolean(button.shadowRoot?.querySelector('button')),
+        zeno: look(zeno),
+        plain: look(plain),
         token: getComputedStyle(document.documentElement)
           .getPropertyValue('--zeno-color-background-page')
           .trim(),
       };
-    }, tags);
-    if (seen.missing.length > 0) {
-      fail(`not registered in the browser: ${seen.missing.join(', ')}`);
-    } else {
-      pass(`all ${tags.length} elements in the manifest register in Chromium`);
-    }
-    if (seen.inner) pass('<zeno-button> renders a button in its shadow root');
-    else fail('<zeno-button> rendered no button');
+    });
     if (seen.token) pass(`the token stylesheet is on the page (${seen.token})`);
     else fail('--zeno-color-background-page is not set on the page');
+    if (seen.zeno !== seen.plain) {
+      pass(`class="zeno-button" is drawn by the stylesheet (${seen.zeno})`);
+    } else {
+      fail('class="zeno-button" looks like a plain button');
+    }
     if (errors.length > 0) fail(`browser errors: ${errors.join(' | ')}`);
   } finally {
     await browser.close();

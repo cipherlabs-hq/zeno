@@ -4,8 +4,6 @@ description: What Zeno checks for accessibility, which is automated tests only, 
 slug: /accessibility
 ---
 
-import { Count } from '@site/src/components/ElementIndex';
-
 # Accessibility
 
 This page says what has been checked and what has not. Zeno makes no claim
@@ -66,22 +64,6 @@ page that uses it, these are still yours:
 
 Each part's page ends with what its class does not do.
 
-## The elements of 0.2
-
-Zeno 0.2 shipped <Count of="total" /> custom elements, which are removed in
-0.3. While they are still published:
-
-- <Count of="ownTests" /> of the <Count of="total" /> have tests that use them
-  in a real browser, in Chromium only, and are checked with axe-core in the
-  light and the dark theme. The others are only tested to render. The [status
-  table](/elements#status-of-each-element) says which.
-- Nothing has been tested with a screen reader.
-- Each element's page ends with "Tests and known gaps". There are{' '}
-  <Count of="gaps" /> entries across the pages, found by reading the source.
-  Some of them stop keyboard or screen reader users today: for example, sorting
-  a [data table](/elements/data-table) does not work with the keyboard, and the
-  [slider](/elements/slider) shows no keyboard focus.
-
 ## This site
 
 This site is built with Docusaurus and styled with Zeno's tokens. Its pages
@@ -92,4 +74,4 @@ sideways at phone width. It has not had an accessibility audit either.
 
 Open an issue at
 [github.com/cipherlabs-hq/zeno/issues](https://github.com/cipherlabs-hq/zeno/issues)
-and say which part or element, which browser and which assistive technology.
+and say which part, which browser and which assistive technology.

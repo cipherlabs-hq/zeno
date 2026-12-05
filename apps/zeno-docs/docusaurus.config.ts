@@ -5,7 +5,7 @@ import { codeTheme } from './src/prism-theme';
 
 const config: Config = {
   title: brand.name,
-  tagline: 'Web components and design tokens that work in any framework',
+  tagline: 'Design tokens, fonts, icons and a stylesheet for native HTML',
   url: links.site,
   baseUrl: '/',
   favicon: brand.avatar,
@@ -18,9 +18,6 @@ const config: Config = {
   onBrokenAnchors: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
-
-  // Registers the Zeno elements in the browser. See src/clientModules/zeno.ts.
-  clientModules: ['./src/clientModules/zeno.ts'],
 
   presets: [
     [
@@ -52,9 +49,8 @@ const config: Config = {
       items: [
         { to: '/get-started', label: 'Get started', position: 'left' },
         { to: '/styles', label: 'Styles', position: 'left' },
-        { to: '/elements', label: 'Elements', position: 'left' },
         { to: '/tokens', label: 'Tokens', position: 'left' },
-        { to: '/frameworks', label: 'Frameworks', position: 'left' },
+        { to: '/icons', label: 'Icons', position: 'left' },
         { to: '/releases', label: 'Releases', position: 'left' },
         { href: links.repository, label: 'GitHub', position: 'right' },
         { href: links.npm, label: 'npm', position: 'right' },
@@ -67,9 +63,8 @@ const config: Config = {
           items: [
             { label: 'Get started', to: '/get-started' },
             { label: 'Styles', to: '/styles' },
-            { label: 'Elements', to: '/elements' },
             { label: 'Tokens', to: '/tokens' },
-            { label: 'Frameworks', to: '/frameworks' },
+            { label: 'Icons', to: '/icons' },
           ],
         },
         {

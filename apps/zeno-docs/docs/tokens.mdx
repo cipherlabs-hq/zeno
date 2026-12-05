@@ -23,15 +23,15 @@ themselves, so they always show the current values.
 
 ## Load the stylesheet
 
-Load the stylesheet once per page, before any Zeno element renders:
+Load the stylesheet once per page, before the Zeno stylesheet:
 
 ```js
 import '@usezeno/tokens/css';
 ```
 
 It defines each token as a custom property that starts with `--zeno-`. The
-Zeno elements read those properties and carry no fallback values. An element
-on a page without the stylesheet has no colours or spacing.
+Zeno stylesheet reads those properties and carries no fallback values. A
+part on a page without the tokens has no colours or spacing.
 
 ## Light and dark
 
@@ -49,19 +49,16 @@ everything inside it:
 
 ```html
 <section data-theme="dark">
-  <zeno-button>Dark, on a light page</zeno-button>
+  <button class="zeno-button">Dark, on a light page</button>
 </section>
 ```
 
-`@usezeno/core` exports helpers that set the attribute for you:
+Zeno has no script for this. To follow a choice the person makes, set the
+attribute yourself and remember it where you keep preferences:
 
 ```js
-import { getTheme, setTheme, onSystemThemeChange } from '@usezeno/core';
-
-setTheme('dark'); // sets data-theme="dark" on <html>
-setTheme('system'); // removes the attribute
-getTheme(); // 'light' or 'dark', after resolving 'system'
-const stop = onSystemThemeChange(theme => console.log(theme));
+document.documentElement.dataset.theme = 'dark'; // or 'light'
+delete document.documentElement.dataset.theme; // follow the operating system
 ```
 
 ## Colour
@@ -287,9 +284,8 @@ The contrast test checks the editorial pairs on paper in every theme and
 brand, light and dark: primary, secondary and tertiary text, the accent text
 and links at 4.5:1, and the solid accent at 3:1.
 
-The editorial register sets only the paper colour. The grain is one element,
-`zeno-paper-grain`: put it at the page root for paper, or over a photo or a
-positioned panel. There is no second texture to keep in step.
+The editorial register sets only the paper colour and draws no texture. A
+page that wants a paper grain lays its own over it.
 
 ## Fonts
 
@@ -405,7 +401,7 @@ An app with its own "Reduce motion" setting sets the attribute on `<html>`.
 
 Under reduced motion every duration longer than 120ms becomes 120ms, stagger
 becomes 0, `--zeno-motion-travel` becomes 0 and `--zeno-motion-loop` becomes
-`paused`. Every Zeno element writes its distances as a multiple of
+`paused`. The Zeno stylesheet writes its distances as a multiple of
 `--zeno-motion-travel` and pauses its loops with `--zeno-motion-loop`, so a
 slide or a zoom becomes a short fade, and colour, focus and checkmarks still
 change. Your own styles can do the same:
@@ -423,9 +419,91 @@ change. Your own styles can do the same:
 }
 ```
 
-In script, `prefersReducedMotion(element)` from `@usezeno/core` gives the
-same answer for that element, and `motionDuration(element, 'md')` returns a
-step in milliseconds.
+## Sizes
+
+<ScaleTokens group="font.size" show="size" ordered />
+
+### Weights
+
+<ScaleTokens group="font.weight" show="weight" />
+
+### Line heights
+
+<ScaleTokens group="font.lineHeight" />
+
+### Letter spacing
+
+<ScaleTokens group="font.letterSpacing" show="tracking" />
+
+## Spacing
+
+<ScaleTokens group="spacing" show="width" ordered />
+
+## Radius
+
+<ScaleTokens group="radius" show="radius" />
+
+## Shadow
+
+Shadows are stronger in the dark theme, where a soft shadow would not show.
+
+<ThemeTokens group="shadow" />
+
+## Motion
+
+Press Play to move a marker along each row with that row's token. If your
+system asks for reduced motion, the markers jump without moving.
+
+### Durations
+
+One scale for every animation. The more often something moves, the shorter
+its step: a hover highlight appears at once (`instant`) and fades out over
+`sm`, a press answers in `xs`, a popover opens over `md` and a dialog over
+`lg`. `xl` and `2xl` are for moments seen once per visit. An exit is about
+0.7 times its entrance: a dialog opens over `lg` and closes over `md`.
+
+<MotionTokens group="motion.duration" />
+
+`--zeno-motion-stagger-sm` (30ms) and `--zeno-motion-stagger-md` (60ms) space
+out siblings that enter together, at most six of them.
+
+### Easings
+
+`out` is the default, for hover, press, colour and small moves. `out-strong`
+is for entrances, `in` for exits that leave the screen, `in-out` for things
+that move on screen, `sheet` for sheets and drawers, and `celebrate` is the
+only curve that overshoots. It is for celebrations, never for navigation or
+data. The older names (`ease`, `ease-out`, `standard`, `spring` and so on)
+still work and point at these.
+
+<MotionTokens group="motion.easing" />
+
+### Reduced motion
+
+Reduced motion follows the system setting. `data-motion` overrides it, the
+same way `data-theme` overrides the theme: `data-motion="reduce"` forces it
+on an element and everything inside, and `data-motion="full"` turns it off.
+An app with its own "Reduce motion" setting sets the attribute on `<html>`.
+
+Under reduced motion every duration longer than 120ms becomes 120ms, stagger
+becomes 0, `--zeno-motion-travel` becomes 0 and `--zeno-motion-loop` becomes
+`paused`. The Zeno stylesheet writes its distances as a multiple of
+`--zeno-motion-travel` and pauses its loops with `--zeno-motion-loop`, so a
+slide or a zoom becomes a short fade, and colour, focus and checkmarks still
+change. Your own styles can do the same:
+
+```css
+.panel {
+  transform: translateY(calc(8px * var(--zeno-motion-travel)));
+  transition: transform var(--zeno-motion-duration-md)
+    var(--zeno-motion-easing-out-strong);
+}
+
+.shimmer {
+  animation: shimmer 1.5s linear infinite;
+  animation-play-state: var(--zeno-motion-loop);
+}
+```
 
 ## Sizes
 
