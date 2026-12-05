@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, server } from 'vitest/browser';
 import { fixtures, prepare } from './fixtures.js';
 import { expectAccessible, mount, setTheme, THEMES } from './helpers.js';
 
 // Screenshots are compared on Linux only, which is where CI runs: text is
 // drawn differently on each operating system, so one set of references
 // cannot serve two.
-const compareScreenshots = navigator.userAgent.includes('Linux');
+const compareScreenshots = server.platform === 'linux';
 
 describe.each(Object.entries(fixtures))('%s on native HTML', (name, markup) => {
   it('has no axe violations in the light or the dark theme', async () => {
