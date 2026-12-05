@@ -1,7 +1,7 @@
 {
   "name": "@usezeno/icons",
   "version": "0.2.0",
-  "description": "Zeno postal icons: hand-drawn 24px line icons as the zeno-icon web component, React components, a sprite and raw SVG",
+  "description": "Zeno postal icons: hand-drawn 24px line icons as React components, a sprite and raw SVG",
   "license": "MIT",
   "homepage": "https://zeno.thecipherlabs.com",
   "repository": {
@@ -15,16 +15,12 @@
   "keywords": [
     "icons",
     "svg",
-    "web-components",
     "react",
     "design-system",
     "zeno"
   ],
   "type": "module",
-  "sideEffects": [
-    "./dist/element.js",
-    "./dist/react-element.js"
-  ],
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -33,21 +29,9 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./element": {
-      "types": "./dist/element.d.ts",
-      "default": "./dist/element.js"
-    },
-    "./zeno-icon": {
-      "types": "./dist/zeno-icon.d.ts",
-      "default": "./dist/zeno-icon.js"
-    },
     "./react": {
       "types": "./dist/react.d.ts",
       "default": "./dist/react.js"
-    },
-    "./react-element": {
-      "types": "./dist/react-element.d.ts",
-      "default": "./dist/react-element.js"
     },
     "./lucide-map": {
       "types": "./dist/lucide-map.d.ts",
@@ -69,10 +53,6 @@
     "build": "node ../../scripts/clean-dist.mjs && node scripts/build-icons.mjs --check && tsc -p tsconfig.build.json && node scripts/build-icons.mjs --check --dist",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test \"test/*.test.mjs\""
-  },
-  "dependencies": {
-    "@lit/react": "^1.0.8",
-    "lit": "^3.3.3"
   },
   "peerDependencies": {
     "@types/react": "^18.0.0 || ^19.0.0",

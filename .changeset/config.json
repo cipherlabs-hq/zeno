@@ -3,21 +3,11 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
-    [
-      "@usezeno/tokens",
-      "@usezeno/fonts",
-      "@usezeno/core",
-      "@usezeno/react",
-      "@usezeno/vue",
-      "@usezeno/svelte",
-      "@usezeno/styles",
-      "@usezeno/composables",
-      "@usezeno/icons"
-    ]
+    ["@usezeno/tokens", "@usezeno/fonts", "@usezeno/styles", "@usezeno/icons"]
   ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@usezeno/storybook", "@usezeno/docs", "@usezeno/example-*"]
+  "ignore": ["@usezeno/docs"]
 }

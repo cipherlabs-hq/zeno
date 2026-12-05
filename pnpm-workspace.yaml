@@ -1,7 +1,6 @@
 packages:
   - 'apps/*'
   - 'packages/*'
-  - 'examples/*'
 
 onlyBuiltDependencies:
   - esbuild
@@ -10,5 +9,3 @@ onlyBuiltDependencies:
 ignoredBuiltDependencies:
   - core-js
   - core-js-pure
-  # Comes with the custom-elements manifest analyzer, which runs without it.
-  - rs-module-lexer

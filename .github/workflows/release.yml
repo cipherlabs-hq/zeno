@@ -126,12 +126,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # The browser the element tests run in.
-      - run: pnpm --filter @usezeno/core exec playwright install --with-deps chromium
+      # The browsers the stylesheet is drawn in.
+      - run: pnpm --filter @usezeno/styles exec playwright install --with-deps chromium firefox webkit
 
       # Nothing is packed unless the tree it is packed from builds and passes.
       - run: pnpm build
-      - run: pnpm generate:check
       - run: pnpm typecheck
       - run: pnpm test
 

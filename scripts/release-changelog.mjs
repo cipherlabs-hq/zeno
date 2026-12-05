@@ -1,7 +1,7 @@
 // Writes the dated entry for the current version into the root CHANGELOG.md.
 //
 // `changeset version` writes one CHANGELOG.md per package and puts no date in
-// them. The seven published packages share one version, so this script folds
+// them. The four published packages share one version, so this script folds
 // their newest sections into a single dated entry. The Releases page of the
 // docs site is built from the root file.
 //

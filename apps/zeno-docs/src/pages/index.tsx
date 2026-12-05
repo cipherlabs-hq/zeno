@@ -5,7 +5,6 @@ import Layout from '@theme/Layout';
 import ThemedImage from '@theme/ThemedImage';
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { brand, links } from '../brand';
-import { elementCounts } from '../components/ElementIndex';
 import { ReleaseStatus } from '../components/ReleaseStatus';
 import tokens from '../generated/tokens.json';
 
@@ -75,7 +74,6 @@ function Demo(): ReactNode {
 }
 
 export default function Home(): ReactNode {
-  const counts = elementCounts();
   const tokenCount = tokens.base.length + tokens.theme.length;
 
   return (
@@ -177,8 +175,7 @@ export default function Home(): ReactNode {
                 Every part of the stylesheet is checked with axe-core in the
                 light and the dark theme, in three browsers. No screen reader
                 testing has been done, and no conformance to any standard is
-                claimed. The {counts.total} custom elements of 0.2 are being
-                removed in 0.3.{' '}
+                claimed.{' '}
                 <Link to="/accessibility">
                   Read the accessibility statement
                 </Link>

@@ -20,7 +20,7 @@ pnpm add @usezeno/icons
 ### React
 
 Each icon is its own component, so a bundle carries only the icons it imports.
-They render inline SVG, so they work on the server and need no custom element.
+They render inline SVG, so they work on the server.
 
 ```tsx
 import { EnvelopeIcon, AssistIcon, Icon } from '@usezeno/icons/react';
@@ -29,26 +29,6 @@ import { EnvelopeIcon, AssistIcon, Icon } from '@usezeno/icons/react';
 <AssistIcon size={16} active label="Draft a reply" />
 <Icon name={item.icon} size={20} /> // a name that arrives as data; bundles the whole set
 ```
-
-### Web component
-
-```html
-<script type="module">
-  import '@usezeno/icons/element';
-</script>
-<zeno-icon name="envelope" size="sm"></zeno-icon>
-<zeno-icon name="pin" size="md" label="Venue address"></zeno-icon>
-```
-
-`size` takes `xs` (12px), `sm` (16px), `md` (20px), `lg` (24px), a number of pixels
-or any CSS length. Without a size the icon follows the font size. A React wrapper
-for the element is at `@usezeno/icons/react-element` (`ZenoIcon`). The class alone,
-without registering it, is `@usezeno/icons/zeno-icon`.
-
-Before 1.0 `@usezeno/core` also defines `zeno-icon`, with its deprecated 0.1 API on
-top of this one. Whichever loads first keeps the tag, and both draw these icons by
-these names. `<zeno-postal-icon>` (the 0.1 name) and `ZenoPostalIcon` still work, warn
-once outside production, and go at 1.0. See https://zeno.thecipherlabs.com/icons.
 
 ### Anything else
 

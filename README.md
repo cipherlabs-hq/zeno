@@ -40,9 +40,10 @@ names, attributes and token names. Do not depend on Zeno in production yet.
 [Releases](https://zeno.thecipherlabs.com/releases) lists every version and
 what changed.
 
-**0.3 changes what Zeno is.** Versions 0.1 and 0.2 shipped custom elements
-written with Lit, and packages for React, Vue and Svelte around them. 0.3
-removes them in favour of the stylesheet.
+**0.3 changed what Zeno is.** Versions 0.1 and 0.2 shipped custom elements
+written with Lit, in `@usezeno/core`, and packages for React, Vue and Svelte
+around them. 0.3 removed them in favour of the stylesheet. Those packages
+end at 0.2.0 on npm.
 [docs/zeno-0.3-plan.md](./docs/zeno-0.3-plan.md) says why, and what breaks.
 
 **Accessibility.** The stylesheet is checked with automated tests only:
@@ -63,18 +64,6 @@ the detail.
 | `@usezeno/icons`  | The icon set: React components, a sprite and SVG files                                                  |
 | `@usezeno/docs`   | Documentation site, built with Docusaurus (not published)                                               |
 
-Leaving in 0.3, and still in this repository until the pull request that
-removes them:
-
-| Package                | Contents                                               |
-| ---------------------- | ------------------------------------------------------ |
-| `@usezeno/core`        | The 53 Lit elements (`zeno-button`, `zeno-input`, …)   |
-| `@usezeno/react`       | React components that wrap the elements                |
-| `@usezeno/vue`         | Vue helpers for the elements, and older Vue components |
-| `@usezeno/svelte`      | Svelte registration and types for the elements         |
-| `@usezeno/composables` | Vue composables for the older Vue components           |
-| `@usezeno/storybook`   | Storybook for the elements (not published)             |
-
 ## Building
 
 You need Node.js 22.12 or newer and pnpm 10.
@@ -82,12 +71,10 @@ You need Node.js 22.12 or newer and pnpm 10.
 ```bash
 pnpm install
 pnpm --filter @usezeno/styles exec playwright install chromium firefox webkit   # once: the browsers the tests run in
-pnpm build            # every package and example, in dependency order
-pnpm test             # every package's and example's tests
+pnpm build            # every package, in dependency order
+pnpm test             # every package's tests
 pnpm typecheck
 pnpm lint
-pnpm generate         # after changing an element's properties or events
-pnpm build-storybook
 pnpm docs:build
 ```
 

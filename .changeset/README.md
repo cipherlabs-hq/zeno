@@ -7,5 +7,5 @@ Markdown file in this folder that names the packages and says what changed.
 pnpm changeset
 ```
 
-The seven published packages share one version (a fixed group), so one bump moves all of them.
+The four published packages share one version (a fixed group), so one bump moves all of them.
 `docs/releasing.md` describes the whole release process.

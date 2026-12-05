@@ -27,13 +27,9 @@
   ],
   "exports": {
     ".": {
-      "sass": "./scss/_tokens.scss"
-    },
-    "./tokens": {
-      "sass": "./scss/_tokens.scss"
-    },
-    "./scss/*": {
-      "sass": "./scss/*.scss"
+      "sass": "./src/helpers/_index.scss",
+      "types": "./dist/css/zeno.css.d.ts",
+      "default": "./dist/css/zeno.css"
     },
     "./css": {
       "types": "./dist/css/zeno.css.d.ts",
@@ -50,7 +46,6 @@
   },
   "files": [
     "dist",
-    "scss",
     "src"
   ],
   "publishConfig": {
@@ -58,7 +53,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "node build.mjs && node build-css.mjs",
+    "build": "node ../../scripts/clean-dist.mjs && node build-css.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
