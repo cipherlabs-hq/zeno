@@ -1,0 +1,164 @@
+---
+title: Dialog and sheet
+description: The surfaces for React Aria's ModalOverlay, Modal and Dialog, as a centred box or a sheet at an edge, and for a native dialog.
+slug: /styles/dialog
+---
+
+# Dialog and sheet
+
+A dialog takes over the page: focus moves into it and stays there, the rest
+of the page cannot be reached, Escape closes it and focus goes back where it
+was. That is behaviour, and it is React Aria's. Zeno styles the surfaces.
+
+```js
+import '@usezeno/styles/css/overlay.css';
+```
+
+| Class                | On                     | For                                                                             |
+| -------------------- | ---------------------- | ------------------------------------------------------------------------------- |
+| `zeno-overlay`       | `ModalOverlay`         | the scrim; it places the modal or sheet                                         |
+| `zeno-modal`         | `Modal`                | a centred box. `data-size`: `sm`, `md` (default), `lg`, `full`                  |
+| `zeno-sheet`         | `Modal`                | a panel against an edge. `data-side`: `end` (default), `start`, `bottom`, `top` |
+| `zeno-dialog`        | `Dialog`               | the content, in a modal, a sheet or a popover                                   |
+| `zeno-dialog-header` | a `<div>`              | a row for the title and a close button                                          |
+| `zeno-dialog-title`  | `Heading slot="title"` | the title, which names the dialog                                               |
+| `zeno-dialog-body`   | a `<div>`              | the middle, which scrolls                                                       |
+| `zeno-dialog-footer` | a `<div>`              | the row of buttons                                                              |
+
+The overlay, modal and sheet read `data-entering` and `data-exiting` for
+their arrival and departure. Under reduced motion they fade and do not
+move.
+
+| Custom property      | Changes                                                    |
+| -------------------- | ---------------------------------------------------------- |
+| `--zeno-modal-width` | Width of a modal                                           |
+| `--zeno-sheet-size`  | Width of a side sheet, or the most a bottom sheet may take |
+
+## A dialog
+
+```jsx
+import {
+  Button,
+  Dialog,
+  DialogTrigger,
+  Heading,
+  Modal,
+  ModalOverlay,
+} from 'react-aria-components';
+
+<DialogTrigger>
+  <Button className="zeno-button">Invite a guest</Button>
+  <ModalOverlay className="zeno-overlay" isDismissable>
+    <Modal className="zeno-modal">
+      <Dialog className="zeno-dialog">
+        <div className="zeno-dialog-header">
+          <Heading className="zeno-dialog-title" slot="title">
+            Invite a guest
+          </Heading>
+          <Button
+            className="zeno-button"
+            data-variant="ghost"
+            data-icon-only
+            aria-label="Close"
+            slot="close"
+          >
+            ×
+          </Button>
+        </div>
+        <div className="zeno-dialog-body">…</div>
+        <div className="zeno-dialog-footer">
+          <Button
+            className="zeno-button"
+            data-variant="outline"
+            data-tone="neutral"
+            slot="close"
+          >
+            Cancel
+          </Button>
+          <Button className="zeno-button">Send</Button>
+        </div>
+      </Dialog>
+    </Modal>
+  </ModalOverlay>
+</DialogTrigger>;
+```
+
+## A confirmation
+
+The same classes with `role="alertdialog"`. Leave `isDismissable` off, so
+that a press outside does not answer the question, and put Cancel first so
+that focus lands on it.
+
+```jsx
+<ModalOverlay className="zeno-overlay">
+  <Modal className="zeno-modal" data-size="sm">
+    <Dialog className="zeno-dialog" role="alertdialog">
+      <Heading className="zeno-dialog-title" slot="title">
+        Delete this guest?
+      </Heading>
+      <div className="zeno-dialog-body">This cannot be undone.</div>
+      <div className="zeno-dialog-footer">
+        <Button
+          className="zeno-button"
+          data-variant="outline"
+          data-tone="neutral"
+          slot="close"
+        >
+          Cancel
+        </Button>
+        <Button
+          className="zeno-button"
+          data-variant="destructive"
+          onPress={remove}
+        >
+          Delete
+        </Button>
+      </div>
+    </Dialog>
+  </Modal>
+</ModalOverlay>
+```
+
+## A sheet
+
+`zeno-sheet` in place of `zeno-modal`. On a phone, `data-side="bottom"`.
+
+```jsx
+<ModalOverlay className="zeno-overlay" isDismissable>
+  <Modal className="zeno-sheet" data-side="end">
+    <Dialog className="zeno-dialog">…</Dialog>
+  </Modal>
+</ModalOverlay>
+```
+
+Zeno's sheet is a surface. It does not drag, snap or dock beside the page.
+
+## A native dialog
+
+`class="zeno-modal"` also styles a `<dialog>` opened with `showModal()`,
+where the browser supplies the top layer, the backdrop and the focus
+handling.
+
+```html
+<dialog class="zeno-modal" aria-labelledby="confirm-title">
+  <div class="zeno-dialog">
+    <h2 class="zeno-dialog-title" id="confirm-title">Delete this guest?</h2>
+    <div class="zeno-dialog-body">This cannot be undone.</div>
+    <form class="zeno-dialog-footer" method="dialog">
+      <button class="zeno-button" data-variant="outline" data-tone="neutral">
+        Cancel
+      </button>
+      <button class="zeno-button" data-variant="destructive" value="delete">
+        Delete
+      </button>
+    </form>
+  </div>
+</dialog>
+```
+
+## What is tested
+
+Zeno's tests open React Aria's `Modal` and a sheet with these classes in
+Chromium, Firefox and WebKit, check where they sit, run axe-core on them
+and close them with Escape. Focus handling and screen-reader behaviour are
+React Aria's, and are not tested here.

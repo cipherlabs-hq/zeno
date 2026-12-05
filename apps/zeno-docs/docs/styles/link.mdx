@@ -1,0 +1,49 @@
+---
+title: Link
+description: class="zeno-link" on an anchor, in running text or on its own.
+slug: /styles/link
+---
+
+import { Live } from '@site/src/components/element';
+
+# Link
+
+`class="zeno-link"` on an `<a>`, a router's link, or React Aria's `Link`.
+
+```js
+import '@usezeno/styles/css/link.css';
+```
+
+<Live
+  html={`<p>Read <a class="zeno-link" href="#x">the guide</a> first. Or go straight to
+<a class="zeno-link" data-standalone href="#x">Settings</a>.</p>`}
+/>
+
+A link in running text is underlined, so that it does not depend on colour
+alone. `data-standalone` is for a link on its own, such as one in a list of
+actions: no underline until it is hovered.
+
+| Attribute                               | Effect                      |
+| --------------------------------------- | --------------------------- |
+| `data-standalone`                       | No underline until hovered  |
+| `aria-disabled="true"`, `data-disabled` | Drawn as plain, dimmed text |
+
+An `<svg>` inside the link is sized to the text and set after it, for an
+external-link arrow.
+
+## With React Aria
+
+```jsx
+import { Link } from 'react-aria-components';
+
+<Link className="zeno-link" href="/guide">
+  the guide
+</Link>;
+```
+
+## What the class does not do
+
+- A link that opens a new tab should say so. Add text for screen readers:
+  `<span class="zeno-visually-hidden">(opens in a new tab)</span>`.
+- For a link that should look like a button, use
+  [`zeno-button`](/styles/button) on the anchor.

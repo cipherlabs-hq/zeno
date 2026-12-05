@@ -1,0 +1,47 @@
+---
+title: Textarea
+description: class="zeno-textarea" on a native textarea.
+slug: /styles/textarea
+---
+
+import { Live } from '@site/src/components/element';
+
+# Textarea
+
+`class="zeno-textarea"` on a `<textarea>` or React Aria's `TextArea`.
+
+```js
+import '@usezeno/styles/css/textarea.css';
+```
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3" style="max-width: 24rem">
+  <textarea class="zeno-textarea" aria-label="Note" placeholder="A note for the hosts"></textarea>
+  <textarea class="zeno-textarea" data-resize="auto" aria-label="Grows">Grows with what you type, where the browser can.</textarea>
+  <textarea class="zeno-textarea" aria-label="Invalid" aria-invalid="true">Too short</textarea>
+</div>`}
+/>
+
+| Attribute      | Values                                           | Default    |
+| -------------- | ------------------------------------------------ | ---------- |
+| `data-variant` | `outlined`, `filled`                             | `outlined` |
+| `data-size`    | `sm`, `md`, `lg`                                 | `md`       |
+| `data-resize`  | `vertical`, `none`, `horizontal`, `both`, `auto` | `vertical` |
+
+`data-resize="auto"` uses the CSS property `field-sizing`, which Chromium
+and Safari have and Firefox does not yet. Where it is missing the textarea
+keeps its starting height and scrolls.
+
+States are the same as for [Input](/styles/input). `--zeno-textarea-min-height`
+sets the starting height, and `--zeno-field-radius` the corners.
+
+## With React Aria
+
+```jsx
+import { Label, TextArea, TextField } from 'react-aria-components';
+
+<TextField className="zeno-field" name="note">
+  <Label className="zeno-label">Note</Label>
+  <TextArea className="zeno-textarea" rows={3} />
+</TextField>;
+```

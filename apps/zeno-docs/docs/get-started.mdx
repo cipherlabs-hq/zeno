@@ -1,6 +1,6 @@
 ---
 title: Get started
-description: Install Zeno, render a first element and choose a theme.
+description: Install Zeno's tokens and stylesheet, write a first button and field, and choose a theme.
 slug: /get-started
 ---
 
@@ -9,82 +9,115 @@ import { ReleaseStatus } from '@site/src/components/ReleaseStatus';
 
 # Get started
 
-Zeno is two packages to begin with: the design tokens and the elements.
+Zeno is design tokens, fonts, icons and a stylesheet. Two packages are
+enough to begin: the tokens and the stylesheet.
 
 <ReleaseStatus />
 
 ## Install
 
 ```bash
-npm install @usezeno/tokens @usezeno/core
+npm install @usezeno/tokens @usezeno/styles
 ```
 
-Both packages are ES modules. `@usezeno/core` imports [Lit](https://lit.dev)
-by name, so you need a bundler such as Vite, or an import map. There is no
-single-file build to load from a `<script>` tag yet.
+Both are plain CSS. There is no JavaScript to load and nothing to register.
 
-## Load the tokens and the elements
+## Load the tokens and the stylesheet
 
-Do this once, where your app starts:
+Once, where your app starts:
 
 ```js
 import '@usezeno/tokens/css';
-import '@usezeno/core/web-components';
+import '@usezeno/styles/css';
 ```
 
-The first line loads the design tokens as CSS custom properties. The elements
-read them and carry no fallback values, so an element on a page without the
-stylesheet has no colours or spacing. The second line registers every element.
-There is one entry point for all of them, so an app that uses two elements
-still loads them all.
+The first line loads the design tokens as CSS custom properties. The second
+is the stylesheet, which reads them and has no colours or sizes of its own.
+In a page without a bundler, link the two files from `node_modules` or copy
+them next to your HTML.
 
-## Your first element
+## Your first parts
 
-Write the tag. It works in an HTML file, a template, or JSX.
+Write native HTML and give it a class.
 
 <Live
-  html={`<zeno-button variant="primary">Save</zeno-button>
-<zeno-button variant="secondary">Cancel</zeno-button>`}
+  html={`<div class="zeno-row">
+  <button class="zeno-button">Save</button>
+  <button class="zeno-button" data-variant="outline" data-tone="neutral">Cancel</button>
+</div>`}
 />
 
-Form controls take a `label` and behave like native controls inside a
-`<form>`:
+A field is a label, an input and whatever helps to fill it in:
 
-<Live html={`<zeno-input label="Email" type="email" required></zeno-input>`} />
+<Live
+  html={`<div class="zeno-field" style="max-width: 24rem">
+  <label class="zeno-label" for="start-email">Email</label>
+  <input class="zeno-input" id="start-email" type="email" required aria-describedby="start-email-hint" />
+  <p class="zeno-field-hint" id="start-email-hint">We only use it to sign you in.</p>
+</div>`}
+/>
 
-Each element has a page with live examples and its full API. Start from the
-[list of elements](/elements), or read
-[Using the elements](./using-the-elements.md) for how attributes, properties,
-events and forms work across all of them.
+These are the browser's own button and input, so forms, validation,
+autofill and the keyboard work as they always do. Each part has a page with
+its attributes and examples: start from [The stylesheet](/styles).
+
+## Parts that need script
+
+A dialog, a menu, tabs or a custom select need behaviour that HTML does not
+have. Zeno does not ship that behaviour. Its own applications use
+[React Aria](https://react-aria.adobe.com/), and the stylesheet has classes
+for the markup React Aria renders:
+
+```bash
+npm install react-aria-components
+```
+
+```jsx
+import {
+  Button,
+  Menu,
+  MenuItem,
+  MenuTrigger,
+  Popover,
+} from 'react-aria-components';
+
+<MenuTrigger>
+  <Button className="zeno-button" data-variant="outline" data-tone="neutral">
+    Actions
+  </Button>
+  <Popover className="zeno-popover">
+    <Menu className="zeno-menu">
+      <MenuItem className="zeno-menu-item">Edit</MenuItem>
+      <MenuItem className="zeno-menu-item" data-tone="danger">
+        Delete
+      </MenuItem>
+    </Menu>
+  </Popover>
+</MenuTrigger>;
+```
+
+Any library that lets you set a class and marks state with ARIA attributes
+can be styled the same way.
 
 ## Light and dark
 
-Light is the default. The stylesheet switches to dark when the operating
-system asks for dark. To choose yourself, set `data-theme` on `<html>`:
+Light is the default. The token stylesheet switches to dark when the
+operating system asks for dark. To choose yourself, set `data-theme` on
+`<html>`:
 
 ```html
 <html data-theme="dark"></html>
 ```
 
-`data-theme` also works on any element, and themes everything inside it. This
-block is dark whatever the theme of this page is:
+`data-theme` also works on any element, and themes everything inside it.
+This block is dark whatever the theme of this page is:
 
 <Live
-  html={`<section data-theme="dark" style="background: var(--zeno-color-background-page); padding: var(--zeno-spacing-4); border-radius: var(--zeno-radius-lg);">
-  <zeno-button variant="primary">Dark, on any page</zeno-button>
-  <zeno-badge variant="success">Saved</zeno-badge>
+  html={`<section data-theme="dark" class="zeno-row" style="background: var(--zeno-color-background-page); padding: var(--zeno-spacing-4); border-radius: var(--zeno-radius-lg);">
+  <button class="zeno-button">Dark, on any page</button>
+  <span class="zeno-badge" data-tone="success">Saved</span>
 </section>`}
 />
-
-`@usezeno/core` exports helpers that set the attribute for you:
-
-```js
-import { getTheme, setTheme } from '@usezeno/core';
-
-setTheme('dark'); // sets data-theme="dark" on <html>
-setTheme('system'); // removes the attribute and follows the operating system
-getTheme(); // 'light' or 'dark'
-```
 
 Zeno does not remember the choice. Store it yourself if it should survive a
 reload. See [Tokens and theming](./tokens.mdx) for every token and how to
@@ -92,9 +125,9 @@ change the accent colour.
 
 ## Fonts
 
-The font tokens name IBM Plex Sans and IBM Plex Mono first, followed by system
-fonts. To serve IBM Plex from your own build, add `@usezeno/fonts` and import
-its stylesheet once:
+The font tokens name IBM Plex Sans and IBM Plex Mono first, followed by
+system fonts. To serve IBM Plex from your own build, add `@usezeno/fonts`
+and import its stylesheet once:
 
 ```js
 import '@usezeno/fonts/css';
@@ -103,7 +136,16 @@ import '@usezeno/fonts/css';
 Without it the system fonts apply. See [Fonts](./tokens.mdx#fonts) for the
 serif files and the display slot.
 
-## With a framework
+## Icons
 
-The elements work as they are in React 19, Vue and Svelte. There are also thin
-packages that add types and a few helpers. See [Frameworks](./frameworks.mdx).
+`@usezeno/icons` has the icon set as React components, a sprite and SVG
+files. See [Icons](./icons.md).
+
+## Coming from 0.2
+
+Zeno 0.2 shipped custom elements (`<zeno-button>` and 52 others) in
+`@usezeno/core`, with packages for React, Vue and Svelte around them. They
+are removed in 0.3. Their pages are still in this site under Elements until
+then.
+[The plan for 0.3](https://github.com/cipherlabs-hq/zeno/blob/main/docs/zeno-0.3-plan.md)
+says why, and what replaces each thing.

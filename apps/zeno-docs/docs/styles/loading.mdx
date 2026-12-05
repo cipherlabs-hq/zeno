@@ -1,0 +1,72 @@
+---
+title: Spinner and skeleton
+description: zeno-spinner and zeno-skeleton, for what a page shows while it waits.
+slug: /styles/loading
+---
+
+import { Live } from '@site/src/components/element';
+
+# Spinner and skeleton
+
+```js
+import '@usezeno/styles/css/loading.css';
+```
+
+## Spinner
+
+`class="zeno-spinner"` on a `<span>`. It takes the colour and size of the
+text around it, or a `data-size` of `sm`, `md` or `lg`.
+
+<Live
+  html={`<div class="zeno-row">
+  <span class="zeno-spinner" role="status" aria-label="Loading"></span>
+  <span class="zeno-spinner" data-size="lg" aria-hidden="true"></span>
+  <span><span class="zeno-spinner" aria-hidden="true"></span> Loading guests</span>
+</div>`}
+/>
+
+The spinner draws nothing a screen reader can read. Either give it
+`role="status"` and an `aria-label`, or hide it with `aria-hidden="true"`
+and put it next to text that says what is loading.
+
+A busy button draws its own spinner: see [Button](/styles/button).
+
+With React Aria, put it in a `ProgressBar`:
+
+```jsx
+import { ProgressBar } from 'react-aria-components';
+
+<ProgressBar aria-label="Loading guests" isIndeterminate>
+  <span className="zeno-spinner" aria-hidden="true" />
+</ProgressBar>;
+```
+
+## Skeleton
+
+`class="zeno-skeleton"` on a `<span>` or `<div>`, in the place of content
+that has not arrived.
+
+<Live
+  html={`<div class="zeno-stack" aria-busy="true" style="max-width: 24rem">
+  <div class="zeno-row" data-nowrap aria-hidden="true">
+    <span class="zeno-skeleton" data-shape="circle"></span>
+    <div class="zeno-stack" data-gap="1" style="flex: 1">
+      <span class="zeno-skeleton" style="width: 40%"></span>
+      <span class="zeno-skeleton"></span>
+    </div>
+  </div>
+  <div class="zeno-skeleton" data-shape="block" aria-hidden="true"></div>
+</div>`}
+/>
+
+| `data-shape`     | Draws                                                         |
+| ---------------- | ------------------------------------------------------------- |
+| `text` (default) | one line, as tall as the letters of the text it stands in for |
+| `block`          | a block; give it a height                                     |
+| `circle`         | a circle the size of an avatar                                |
+
+A skeleton says nothing to a screen reader. Mark the region that is loading
+`aria-busy="true"`, hide the skeletons with `aria-hidden="true"`, and
+announce the content, or that it is loading, some other way.
+
+Both pause under reduced motion.

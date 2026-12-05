@@ -1,0 +1,89 @@
+---
+title: Sass helpers
+description: The mixins the Zeno stylesheet is written with, for writing your own parts the same way.
+slug: /styles/sass
+---
+
+# Sass helpers
+
+The stylesheet is written in SCSS and published as CSS. The mixins it is
+written with are published too, at `@usezeno/styles/scss`, for writing your
+own parts so that they behave like Zeno's.
+
+Tokens are not part of this. A token is a CSS custom property, read when
+the page is drawn, so that a theme can change it while the page is open.
+No helper turns one into a Sass variable, and your own SCSS should not
+either: write `var(--zeno-spacing-4)`.
+
+```scss
+@use 'pkg:@usezeno/styles/scss' as zeno;
+
+.guest-row {
+  padding: var(--zeno-spacing-2) var(--zeno-spacing-3);
+  border-radius: var(--zeno-radius-sm);
+  @include zeno.transition;
+
+  @include zeno.hover {
+    background-color: var(--zeno-color-background-hover);
+    @include zeno.hover-in;
+  }
+
+  @include zeno.selected {
+    background-color: var(--zeno-color-background-selected);
+  }
+
+  @include zeno.focus-visible {
+    @include zeno.focus-ring;
+  }
+}
+```
+
+`pkg:` URLs need Sass 1.71 or newer with the Node package importer, which
+Vite turns on. Without it, use the path:
+
+```scss
+@use '@usezeno/styles/src/helpers' as zeno;
+```
+
+## States
+
+Each takes a block and writes it for every spelling of the state.
+
+| Mixin                 | Matches                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| `hover`               | `:hover` on an enabled element that is not a React Aria component, or `data-hovered`       |
+| `pressed`             | `:active` in the same way, or `data-pressed`                                               |
+| `focus-visible`       | `:focus-visible`, `data-focus-visible`                                                     |
+| `focus`               | `:focus`, `data-focused`                                                                   |
+| `disabled`            | `:disabled`, `aria-disabled="true"`, `data-disabled`                                       |
+| `invalid`             | `:user-invalid`, `aria-invalid="true"`, `data-invalid`                                     |
+| `selected`            | `:checked`, `aria-selected="true"`, `aria-pressed="true"`, `aria-current`, `data-selected` |
+| `open`                | `[open]`, `aria-expanded="true"`, `data-expanded`, `data-open`                             |
+| `busy`                | `aria-busy="true"`, `data-pending`                                                         |
+| `entering`, `exiting` | `data-entering`, `data-exiting`                                                            |
+
+React Aria reports hover itself, and not for touch, so `hover` does not
+read `:hover` on its components (they carry `data-rac`).
+
+## Pieces
+
+| Mixin                | Writes                                                                       |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `layer`              | the block inside `@layer zeno`                                               |
+| `transition`         | the shared transition of a control, from the motion tokens                   |
+| `hover-in`           | the durations that make a hover highlight appear at once and fade out        |
+| `focus-ring($color)` | the 2px ring, set off from the element                                       |
+| `field-box`          | the whole box of a text field: border, hover, focus, invalid, disabled       |
+| `touch-target`       | a press area of at least 44px on a touch screen, without changing the layout |
+| `visually-hidden`    | hidden from sight, still read by a screen reader                             |
+| `spinner($color)`    | a spinner, for a `::before` or `::after`                                     |
+
+`zeno.$press` is the transform of a pressed control, and
+`zeno.field-font-size($size)` a font size that never goes under the field
+minimum.
+
+## Where your rules go
+
+Zeno's rules are in the layer `zeno`. Yours, outside any layer, win over
+them. You do not need `zeno.layer` unless you are writing something that an
+application further along should be able to override in the same way.

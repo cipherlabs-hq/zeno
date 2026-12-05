@@ -74,6 +74,9 @@ importers:
       '@usezeno/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@usezeno/styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
       '@usezeno/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

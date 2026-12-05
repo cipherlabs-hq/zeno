@@ -1,0 +1,124 @@
+---
+title: Popover, menu and list box
+description: The surfaces for React Aria's Popover, Menu, ListBox and Tooltip.
+slug: /styles/menu
+---
+
+import { Live } from '@site/src/components/element';
+
+# Popover, menu and list box
+
+Things that float over the page next to what opened them. Placing them,
+keeping them on screen, closing them and moving through them with the
+keyboard is React Aria's work. Zeno styles the surface and the items.
+
+```js
+import '@usezeno/styles/css/overlay.css'; // zeno-popover, zeno-tooltip
+import '@usezeno/styles/css/listbox.css'; // zeno-menu, zeno-listbox and their items
+```
+
+| Class                                   | On                                                                                                |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `zeno-popover`                          | `Popover`: the floating surface for a menu, a select, a combobox, a date picker or a small dialog |
+| `zeno-menu`, `zeno-menu-item`           | `Menu` and each `MenuItem`. `data-tone="danger"` on a destructive item                            |
+| `zeno-listbox`, `zeno-option`           | `ListBox` and each `ListBoxItem`                                                                  |
+| `zeno-list-section`, `zeno-list-header` | `MenuSection` or `ListBoxSection`, and its `Header`                                               |
+| `zeno-separator`                        | `Separator`, or an `<hr>`                                                                         |
+| `zeno-tooltip`                          | `Tooltip`                                                                                         |
+
+`zeno-popover` and `zeno-tooltip` read `data-placement` (they arrive from
+the side they are anchored to) and `data-entering` and `data-exiting`. An
+item reads `data-focused` (the arrow keys), `data-hovered`, `data-pressed`,
+`data-selected`, `data-disabled`, and `data-open` for an item with a
+submenu.
+
+## A menu
+
+```jsx
+import {
+  Button,
+  Menu,
+  MenuItem,
+  MenuTrigger,
+  Popover,
+  Separator,
+} from 'react-aria-components';
+
+<MenuTrigger>
+  <Button className="zeno-button" data-variant="outline" data-tone="neutral">
+    Actions
+  </Button>
+  <Popover className="zeno-popover">
+    <Menu className="zeno-menu">
+      <MenuItem className="zeno-menu-item" onAction={edit}>
+        Edit
+      </MenuItem>
+      <MenuItem className="zeno-menu-item" onAction={copy}>
+        Duplicate
+      </MenuItem>
+      <Separator className="zeno-separator" />
+      <MenuItem className="zeno-menu-item" data-tone="danger" onAction={remove}>
+        Delete
+      </MenuItem>
+    </Menu>
+  </Popover>
+</MenuTrigger>;
+```
+
+An `<svg>` first in an item is its icon, and a `<kbd>` last is its keyboard
+shortcut.
+
+## The look
+
+Static markup, to show the surface. Nothing here opens or closes.
+
+<Live
+  html={`<div class="zeno-popover" style="width: 14rem">
+  <div class="zeno-menu" role="menu" aria-label="Actions">
+    <div class="zeno-menu-item" role="menuitem" tabindex="-1" data-focused>Edit</div>
+    <div class="zeno-menu-item" role="menuitem" tabindex="-1">Duplicate</div>
+    <div class="zeno-separator" role="separator"></div>
+    <div class="zeno-menu-item" role="menuitem" tabindex="-1" data-tone="danger">Delete</div>
+  </div>
+</div>`}
+/>
+
+## A popover with content
+
+```jsx
+import { Button, Dialog, DialogTrigger, Popover } from 'react-aria-components';
+
+<DialogTrigger>
+  <Button className="zeno-button" data-variant="ghost">
+    Filters
+  </Button>
+  <Popover className="zeno-popover">
+    <Dialog className="zeno-dialog" aria-label="Filters">
+      …
+    </Dialog>
+  </Popover>
+</DialogTrigger>;
+```
+
+## A tooltip
+
+```jsx
+import { Button, Tooltip, TooltipTrigger } from 'react-aria-components';
+
+<TooltipTrigger>
+  <Button
+    className="zeno-button"
+    data-variant="ghost"
+    data-icon-only
+    aria-label="Add a guest"
+  >
+    +
+  </Button>
+  <Tooltip className="zeno-tooltip">Add a guest</Tooltip>
+</TooltipTrigger>;
+```
+
+A tooltip does not appear on a touch screen, so it cannot be the only place
+something is said. The button above has an `aria-label` as well.
+
+For a select and a combobox, see [Select](/styles/select).

@@ -1,0 +1,56 @@
+---
+title: Alert
+description: class="zeno-alert" for a message about the page or the last action.
+slug: /styles/alert
+---
+
+import { Live } from '@site/src/components/element';
+
+# Alert
+
+`class="zeno-alert"` on a `<div>`: a message about the page or about what
+just happened.
+
+```js
+import '@usezeno/styles/css/alert.css';
+```
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3">
+  <div class="zeno-alert">
+    <div><p class="zeno-alert-title">Invitations go out on Monday</p><p>You can still change the guest list until then.</p></div>
+  </div>
+  <div class="zeno-alert" data-tone="success"><p>Saved.</p></div>
+  <div class="zeno-alert" data-tone="warning"><p>Three guests have no address.</p></div>
+  <div class="zeno-alert" data-tone="danger" role="alert">
+    <div>
+      <p class="zeno-alert-title">The invitations were not sent</p>
+      <p>The connection dropped. Nothing was charged.</p>
+      <div class="zeno-alert-actions"><button class="zeno-button" data-size="sm" data-variant="outline" data-tone="neutral">Try again</button></div>
+    </div>
+  </div>
+  <div class="zeno-alert" data-variant="solid" data-tone="info"><p>Solid.</p></div>
+</div>`}
+/>
+
+| Attribute      | Values                                            | Default  |
+| -------------- | ------------------------------------------------- | -------- |
+| `data-tone`    | `info`, `success`, `warning`, `danger`, `neutral` | `info`   |
+| `data-variant` | `subtle`, `solid`, `outline`                      | `subtle` |
+
+Inside it: an optional `<svg>` icon first, then a `<p>` or a `<div>` with the
+text. `zeno-alert-title` is a heading line and `zeno-alert-actions` a row of
+buttons under the text.
+
+## What the class does not do
+
+**It does not announce anything.** An alert that is in the page when it
+loads needs nothing more. One that appears later is only heard if it is a
+live region:
+
+- `role="alert"` for something that needs attention now, such as a failed
+  save. It interrupts.
+- `role="status"` for the rest, such as "Saved". It waits its turn.
+
+The tone is colour, which not everyone sees. Say what kind of message it is
+in the words.

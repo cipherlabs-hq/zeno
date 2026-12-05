@@ -1,0 +1,106 @@
+---
+title: Checkbox, radio and switch
+description: class="zeno-checkbox", "zeno-radio" and "zeno-switch" on native inputs, with zeno-choice on the label.
+slug: /styles/choice
+---
+
+import { Live } from '@site/src/components/element';
+
+# Checkbox, radio and switch
+
+`class="zeno-checkbox"` on `<input type="checkbox">`, `zeno-radio` on
+`<input type="radio">`, and `zeno-switch` on a checkbox with
+`role="switch"`. Put the input and its text in a
+`<label class="zeno-choice">`: the label lines them up, makes the text
+clickable and, on a touch screen, takes presses over at least 44px.
+
+```js
+import '@usezeno/styles/css/choice.css';
+```
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3">
+  <div class="zeno-row">
+    <label class="zeno-choice"><input class="zeno-checkbox" type="checkbox" /> Off</label>
+    <label class="zeno-choice"><input class="zeno-checkbox" type="checkbox" checked /> On</label>
+    <label class="zeno-choice"><input class="zeno-checkbox" type="checkbox" checked disabled /> Disabled</label>
+    <label class="zeno-choice"><input class="zeno-checkbox" type="checkbox" aria-invalid="true" /> Invalid</label>
+  </div>
+  <div class="zeno-row">
+    <label class="zeno-choice"><input class="zeno-radio" type="radio" name="meal" checked /> Chicken</label>
+    <label class="zeno-choice"><input class="zeno-radio" type="radio" name="meal" /> Fish</label>
+  </div>
+  <div class="zeno-row">
+    <label class="zeno-choice"><input class="zeno-switch" type="checkbox" role="switch" /> Reminders</label>
+    <label class="zeno-choice"><input class="zeno-switch" type="checkbox" role="switch" checked /> Reminders</label>
+  </div>
+</div>`}
+/>
+
+A checkbox that is neither on nor off shows a dash. That state has no
+attribute in HTML: set `input.indeterminate = true` from script.
+
+## Sizes
+
+`data-size` goes on the input and, for the text, on the label.
+
+<Live
+  html={`<div class="zeno-row">
+  <label class="zeno-choice" data-size="sm"><input class="zeno-checkbox" data-size="sm" type="checkbox" checked /> Small</label>
+  <label class="zeno-choice"><input class="zeno-checkbox" type="checkbox" checked /> Medium</label>
+  <label class="zeno-choice" data-size="lg"><input class="zeno-checkbox" data-size="lg" type="checkbox" checked /> Large</label>
+  <label class="zeno-choice" data-size="lg"><input class="zeno-switch" data-size="lg" type="checkbox" role="switch" checked /> Large</label>
+</div>`}
+/>
+
+| Attribute   | On                      | Values                     |
+| ----------- | ----------------------- | -------------------------- |
+| `data-size` | the input and the label | `sm`, `md` (default), `lg` |
+
+| State    | Read from                                              |
+| -------- | ------------------------------------------------------ |
+| On       | `:checked`; `data-selected` on a React Aria label      |
+| Mixed    | `:indeterminate`; `data-indeterminate`                 |
+| Invalid  | `:user-invalid`, `aria-invalid="true"`; `data-invalid` |
+| Disabled | `:disabled`; `data-disabled`                           |
+
+## With React Aria
+
+React Aria's `Checkbox`, `Radio` and `Switch` render the label and a hidden
+input. Give the component `zeno-choice`, and put an empty element with the
+control's class inside it to be drawn. It reads its state from the label
+around it.
+
+```jsx
+import { Checkbox, Label, Radio, RadioGroup, Switch } from 'react-aria-components';
+
+<Checkbox className="zeno-choice" name="reminder">
+  <span className="zeno-checkbox" />
+  Send me a reminder
+</Checkbox>
+
+<Switch className="zeno-choice">
+  <span className="zeno-switch" />
+  Reminders
+</Switch>
+
+<RadioGroup className="zeno-fieldset" name="meal">
+  <Label className="zeno-legend">Meal</Label>
+  <Radio className="zeno-choice" value="chicken">
+    <span className="zeno-radio" />
+    Chicken
+  </Radio>
+  <Radio className="zeno-choice" value="fish">
+    <span className="zeno-radio" />
+    Fish
+  </Radio>
+</RadioGroup>
+```
+
+## What the classes do not do
+
+- `role="switch"` on the checkbox is what makes it a switch to a screen
+  reader. The class only draws it.
+- A group of radios needs a name for the group: a `<fieldset>` with a
+  `<legend>` ([Field and label](/styles/field)), or React Aria's
+  `RadioGroup` with a `Label`.

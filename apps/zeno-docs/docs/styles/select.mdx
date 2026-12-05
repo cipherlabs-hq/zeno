@@ -1,0 +1,120 @@
+---
+title: Select
+description: class="zeno-select" on a native select, and the classes for React Aria's Select.
+slug: /styles/select
+---
+
+import { Live } from '@site/src/components/element';
+
+# Select
+
+## The native select
+
+`class="zeno-select"` on a `<select>`. The browser draws the list, which on
+a phone is the system's own picker. Prefer it wherever the options are plain
+text.
+
+```js
+import '@usezeno/styles/css/select.css';
+```
+
+<Live
+  html={`<div class="zeno-stack" data-gap="3" style="max-width: 24rem">
+  <select class="zeno-select" aria-label="Meal">
+    <option>Chicken</option>
+    <option>Fish</option>
+    <option>Vegetarian</option>
+  </select>
+  <select class="zeno-select" data-size="sm" aria-label="Small"><option>Small</option></select>
+  <select class="zeno-select" aria-label="Invalid" aria-invalid="true"><option>Invalid</option></select>
+  <select class="zeno-select" aria-label="Disabled" disabled><option>Disabled</option></select>
+</div>`}
+/>
+
+| Attribute      | Values               | Default    |
+| -------------- | -------------------- | ---------- |
+| `data-variant` | `outlined`, `filled` | `outlined` |
+| `data-size`    | `sm`, `md`, `lg`     | `md`       |
+
+States and custom properties are the same as for [Input](/styles/input).
+
+## With React Aria
+
+When an option needs more than text (an icon, a second line, sections), use
+React Aria's `Select`. Zeno styles its pieces:
+
+| Class                         | On                                                   |
+| ----------------------------- | ---------------------------------------------------- |
+| `zeno-field`                  | `Select`, to lay out the label and the trigger       |
+| `zeno-select-trigger`         | the `Button`                                         |
+| `zeno-select-value`           | `SelectValue`; dimmed while it shows the placeholder |
+| `zeno-popover`                | `Popover`; at least as wide as the trigger           |
+| `zeno-listbox`, `zeno-option` | `ListBox` and each `ListBoxItem`                     |
+
+```jsx
+import {
+  Button,
+  Label,
+  ListBox,
+  ListBoxItem,
+  Popover,
+  Select,
+  SelectValue,
+} from 'react-aria-components';
+
+<Select className="zeno-field" name="meal" placeholder="Choose a meal">
+  <Label className="zeno-label">Meal</Label>
+  <Button className="zeno-select-trigger">
+    <SelectValue className="zeno-select-value" />
+  </Button>
+  <Popover className="zeno-popover">
+    <ListBox className="zeno-listbox">
+      <ListBoxItem className="zeno-option" id="chicken">
+        Chicken
+      </ListBoxItem>
+      <ListBoxItem className="zeno-option" id="fish">
+        Fish
+      </ListBoxItem>
+    </ListBox>
+  </Popover>
+</Select>;
+```
+
+A combobox is the same list under a text field. Use `zeno-input-group` for
+the field and its button:
+
+```jsx
+import {
+  Button,
+  ComboBox,
+  Input,
+  Label,
+  ListBox,
+  ListBoxItem,
+  Popover,
+} from 'react-aria-components';
+
+<ComboBox className="zeno-field">
+  <Label className="zeno-label">Guest</Label>
+  <div className="zeno-input-group">
+    <Input className="zeno-input" />
+    <Button
+      className="zeno-button"
+      data-variant="ghost"
+      data-icon-only
+      aria-label="Show guests"
+    >
+      ▾
+    </Button>
+  </div>
+  <Popover className="zeno-popover">
+    <ListBox className="zeno-listbox">
+      <ListBoxItem className="zeno-option">Ada Lovelace</ListBoxItem>
+    </ListBox>
+  </Popover>
+</ComboBox>;
+```
+
+Opening, the keyboard, typeahead and the announcements are React Aria's.
+Zeno's tests open this select in three browsers and choose an option with
+the keyboard; they do not test it with a screen reader.

@@ -1,0 +1,90 @@
+---
+title: Layout
+description: zeno-stack, zeno-row and zeno-grid arrange parts, with gaps from the spacing scale.
+slug: /styles/layout
+---
+
+import { Live } from '@site/src/components/element';
+
+# Layout
+
+Three classes cover most arrangements of parts on a page. They are helpers,
+not a layout system: for anything particular, write your own CSS with the
+[spacing tokens](/tokens).
+
+```js
+import '@usezeno/styles/css/layout.css';
+```
+
+## Stack
+
+`class="zeno-stack"`: children in a column, with a gap.
+
+<Live
+  html={`<div class="zeno-stack" data-gap="2" style="max-width: 16rem">
+  <span class="zeno-tag">One</span>
+  <span class="zeno-tag">Two</span>
+  <span class="zeno-tag">Three</span>
+</div>`}
+/>
+
+## Row
+
+`class="zeno-row"`: children in a line, centred, that wraps when it runs
+out of room.
+
+<Live
+  html={`<div class="zeno-row" data-justify="between">
+  <strong>Guests</strong>
+  <div class="zeno-row" data-gap="2">
+    <button class="zeno-button" data-variant="outline" data-tone="neutral" data-size="sm">Import</button>
+    <button class="zeno-button" data-size="sm">Add a guest</button>
+  </div>
+</div>`}
+/>
+
+## Grid
+
+`class="zeno-grid"`: equal columns. With `data-columns` it has that many.
+Without, it fits as many columns of at least `--zeno-grid-min` (16rem) as
+it can, and so needs no breakpoints.
+
+<Live
+  html={`<div class="zeno-stack">
+  <div class="zeno-grid" data-columns="3" data-gap="2">
+    <div class="zeno-card" data-variant="outlined"><div class="zeno-card-body">1</div></div>
+    <div class="zeno-card" data-variant="outlined"><div class="zeno-card-body">2</div></div>
+    <div class="zeno-card" data-variant="outlined"><div class="zeno-card-body">3</div></div>
+  </div>
+  <div class="zeno-grid" style="--zeno-grid-min: 10rem">
+    <div class="zeno-card" data-variant="outlined"><div class="zeno-card-body">Fits</div></div>
+    <div class="zeno-card" data-variant="outlined"><div class="zeno-card-body">as many</div></div>
+    <div class="zeno-card" data-variant="outlined"><div class="zeno-card-body">as it can</div></div>
+  </div>
+</div>`}
+/>
+
+## Attributes
+
+| Attribute      | On         | Values                                                                                          |
+| -------------- | ---------- | ----------------------------------------------------------------------------------------------- |
+| `data-gap`     | all three  | `0`, `1`, `2`, `3`, `4` (default), `5`, `6`, `8`, `10`, `12`, `16`: a step of the spacing scale |
+| `data-align`   | all three  | `start`, `center`, `end`, `stretch`; and `baseline` on stack and row                            |
+| `data-justify` | stack, row | `start`, `center`, `end`, `between`                                                             |
+| `data-nowrap`  | row        | stay on one line                                                                                |
+| `data-columns` | grid       | `1` to `6`, or `12`                                                                             |
+
+`--zeno-gap` sets the gap to any length, and `--zeno-grid-min` the least
+width of a column.
+
+## Two more
+
+- `class="zeno-divider"` on an `<hr>`: a hairline.
+- `class="zeno-visually-hidden"`: text that only a screen reader gets.
+
+<Live
+  html={`<button class="zeno-button" data-icon-only data-variant="outline" data-tone="neutral">
+  <span aria-hidden="true">+</span>
+  <span class="zeno-visually-hidden">Add a guest</span>
+</button>`}
+/>
