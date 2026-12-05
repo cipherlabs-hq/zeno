@@ -1,6 +1,6 @@
 {
   "name": "@usezeno/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Zeno design tokens: CSS custom properties, a JS/TS export, and Swift and Kotlin files, built with Style Dictionary",
   "license": "MIT",
   "homepage": "https://zeno.thecipherlabs.com",
