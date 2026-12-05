@@ -6,6 +6,15 @@ slug: /styles/button
 
 import { Live } from '@site/src/components/element';
 
+export const showWhatIsSent = root => {
+  const form = root.querySelector('form');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const sent = new URLSearchParams(new FormData(form, event.submitter));
+    form.querySelector('output').textContent = `Sent: ${sent}`;
+  });
+};
+
 # Button
 
 `class="zeno-button"` on a `<button>`, an `<a>`, or React Aria's `Button`,
@@ -101,13 +110,24 @@ it is the form's submit button: Enter in a field submits, and the button's
 `name` and `value` are sent.
 
 <Live
-  html={`<form class="zeno-row" onsubmit="event.preventDefault(); this.querySelector('output').textContent = 'Sent: ' + new URLSearchParams(new FormData(this, event.submitter))">
+  html={`<form class="zeno-row">
   <input class="zeno-input" name="email" type="email" aria-label="Email" placeholder="you@example.com" required style="width: 14rem" />
   <button class="zeno-button" name="intent" value="join">Join</button>
   <a class="zeno-button" data-variant="link" href="#links-and-forms">Read the terms</a>
-  <output></output>
+  <output>Nothing sent yet.</output>
 </form>`}
+  run={showWhatIsSent}
 />
+
+The example's script only shows what the form would send:
+
+```js
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const sent = new URLSearchParams(new FormData(form, event.submitter));
+  form.querySelector('output').textContent = `Sent: ${sent}`;
+});
+```
 
 ## Attributes
 

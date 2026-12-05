@@ -172,12 +172,23 @@ export function Example({
   );
 }
 
-/** A live preview with its markup, for the hand-written pages. */
-export function Live({ html }: { html: string }): ReactNode {
+/**
+ * A live preview with its markup, for the hand-written pages. `run`, when
+ * given, is called with the preview once it is on the page, to add what
+ * markup cannot say (the site's content security policy allows no inline
+ * event handlers).
+ */
+export function Live({
+  html,
+  run,
+}: {
+  html: string;
+  run?: (root: Element) => void;
+}): ReactNode {
   const markup = html.trim();
   return (
     <div className="example">
-      <Preview html={markup} />
+      <Preview html={markup} run={run} />
       <CodeBlock language="html">{markup}</CodeBlock>
     </div>
   );
