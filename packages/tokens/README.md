@@ -1,7 +1,8 @@
 # @usezeno/tokens
 
 The Zeno design tokens. The JSON files in `src/tokens` are the only source.
-`build.mjs` runs Style Dictionary over them and writes everything in `dist`.
+`build.mjs` runs Style Dictionary over them, and the other `build-*.mjs`
+scripts write the rest of `dist` from its output.
 
 Pre-release: token names can change in any 0.x minor release.
 
@@ -12,9 +13,12 @@ Pre-release: token names can change in any 0.x minor release.
 | `@usezeno/tokens/css`         | `dist/css/tokens.css` | Every token as a `--zeno-*` custom property             |
 | `@usezeno/tokens`             | `dist/index.js`       | `tokens`, `light`, `dark` and `vars`, with types        |
 | `@usezeno/tokens/tokens.json` | `dist/tokens.json`    | Resolved values with their types, for other build tools |
+| `@usezeno/tokens/native/*`    | `dist/native/*`       | A Swift and a Kotlin file per theme, for native apps    |
+| `@usezeno/tokens/native`      | `native/index.mjs`    | The functions that write those files, with types        |
 
 `tokens.json` has no CSS in it. It is the starting point for outputs on other
-platforms, such as Swift or Kotlin. Zeno does not build those yet.
+platforms. The Swift and Kotlin files are built from it: see
+[Native apps](#native-apps-swiftui-and-jetpack-compose).
 
 ## Using the stylesheet
 
@@ -65,6 +69,114 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
   `max-w-*`, `font-*`) always win; import the file as it is, unlayered.
 - The font files are in a separate package, `@usezeno/fonts`, so this one
   stays small. The font family tokens stay here.
+
+## Native apps: SwiftUI and Jetpack Compose
+
+The build writes the tokens as one Swift file and one Kotlin file per theme:
+Zeno's own theme, and each brand theme in `src/tokens/themes`.
+
+| File                                     | Theme                  |
+| ---------------------------------------- | ---------------------- |
+| `dist/native/zeno/ZenoTokens.swift`      | Zeno, for SwiftUI      |
+| `dist/native/zeno/ZenoTokens.kt`         | Zeno, for Compose      |
+| `dist/native/addressed/ZenoTokens.swift` | Addressed, for SwiftUI |
+| `dist/native/addressed/ZenoTokens.kt`    | Addressed, for Compose |
+
+Each file holds one type, `Zeno`, with the same values the stylesheet has:
+
+- `Colors`: every `color.*` token, as `Zeno.light`, `Zeno.dark` and
+  `Zeno.color` (follows the appearance) in Swift, and `Zeno.Light` and
+  `Zeno.Dark` in Kotlin.
+- `Palette`: the palette steps. A brand file has the brand's families, the
+  Zeno file has Zeno's.
+- `Spacing`, `Radius`, `FontSize` (with `FontSize.App` for the app register's
+  sizes), `FontWeight` (`Weight` in Kotlin), `LineHeight`, `LetterSpacing`,
+  `FontFamily`, `Size`, `ControlHeight`, `BorderWidth`, `FocusRing`, `Opacity`
+  and `Motion` (durations, stagger and the named curves).
+
+Lengths are points in Swift and `dp` or `sp` in Kotlin, at 16px to the rem.
+The Swift file uses UIKit for colours that follow the appearance, so it is for
+iOS. The Kotlin file needs Compose UI and Compose Animation.
+
+Left out on purpose: shadows (use the platform's), z-index and breakpoints
+(web layout), `motion.travel` and `motion.loop` (read the system's Reduce
+Motion setting instead), `size.measure` (a `ch` length) and the older easing
+aliases (`ease`, `easeIn`, `easeOut`, `easeInOut`, `standard`, `spring`,
+`bounce`). From the app register only the type sizes are included.
+
+### Copy the files, or generate your own
+
+The built files use the Kotlin package `zeno.tokens`. If that suits you, copy
+them from `node_modules/@usezeno/tokens/dist/native/<theme>/`.
+
+An application that wants its own location, Kotlin package or type name runs
+the command instead, and commits what it writes:
+
+```sh
+zeno-tokens-native --brand addressed \
+  --swift ios/App/Design/ZenoTokens.swift \
+  --kotlin android/app/src/main/kotlin/com/example/ui/theme/ZenoTokens.kt \
+  --kotlin-package com.example.ui.theme
+```
+
+| Option                      | Meaning                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| `--swift <file>`            | Where to write the Swift file                                |
+| `--kotlin <file>`           | Where to write the Kotlin file. Give one of the two, or both |
+| `--brand <name>`            | `zeno` (the default) or a brand theme, such as `addressed`   |
+| `--kotlin-package <name>`   | The Kotlin package. Default `zeno.tokens`                    |
+| `--type-name <name>`        | The Swift enum and the Kotlin object. Default `Zeno`         |
+| `--swift-type-name <name>`  | The Swift enum only                                          |
+| `--kotlin-type-name <name>` | The Kotlin object only                                       |
+| `--extra-colors <file>`     | A JSON file of colours to add (below)                        |
+| `--check`                   | Write nothing. Exit 1 when a file is stale or missing        |
+
+Run it with `--check` in CI, after an upgrade of `@usezeno/tokens`, so the
+committed files cannot fall behind the tokens. A usage error exits 2.
+
+The same thing from JavaScript, with types:
+
+```js
+import {
+  generateNativeTokens,
+  writeNativeTokens,
+} from '@usezeno/tokens/native';
+
+const { swift, kotlin } = generateNativeTokens({ brand: 'addressed' });
+
+const { stale } = writeNativeTokens({
+  brand: 'addressed',
+  swiftPath: 'ios/App/Design/ZenoTokens.swift',
+  kotlinPath: 'android/app/src/main/kotlin/com/example/ui/theme/ZenoTokens.kt',
+  kotlinPackage: 'com.example.ui.theme',
+  typeName: 'Zeno',
+  header: ['Generated by scripts/tokens.mjs. Do not edit.'],
+  check: process.argv.includes('--check'),
+});
+```
+
+`header` replaces the comment at the top of both files, or of each with
+`{ swift, kotlin }`. `listNativeThemes()` returns the theme names.
+`nativeTokenModel`, `renderSwift` and `renderKotlin` are the steps in between,
+for a caller that loads the token files itself.
+
+### Colours of your own
+
+`extraColors` (`--extra-colors`) adds colours that are not Zeno tokens to
+`Colors`, after Zeno's, so an application's own light and dark pairs travel in
+the same type:
+
+```json
+{
+  "monogram.sage-bg": { "light": "#e3ebdf", "dark": "#2a3528" },
+  "monogram.sage-ink": { "light": "#3e5b3a", "dark": "#c9dcc4" }
+}
+```
+
+Each name is dotted and kebab-case, and becomes one identifier:
+`monogramSageBg`. Each value is `#rgb`, `#rrggbb` or `rgba(r, g, b, a)`, and
+both `light` and `dark` are required. They are written in the order given. A
+name that is already a Zeno colour stops the build.
 
 ## Motion
 

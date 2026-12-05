@@ -1,7 +1,7 @@
 {
   "name": "@usezeno/tokens",
   "version": "0.2.0",
-  "description": "Zeno design tokens: CSS custom properties and a JS/TS export, built with Style Dictionary",
+  "description": "Zeno design tokens: CSS custom properties, a JS/TS export, and Swift and Kotlin files, built with Style Dictionary",
   "license": "MIT",
   "homepage": "https://zeno.thecipherlabs.com",
   "repository": {
@@ -47,11 +47,20 @@
       "default": "./dist/themes/addressed.css"
     },
     "./themes/addressed.json": "./dist/themes/addressed.json",
+    "./native": {
+      "types": "./native/index.d.mts",
+      "default": "./native/index.mjs"
+    },
+    "./native/*": "./dist/native/*",
     "./tokens.json": "./dist/tokens.json",
     "./package.json": "./package.json"
   },
+  "bin": {
+    "zeno-tokens-native": "./native/cli.mjs"
+  },
   "files": [
     "dist",
+    "native",
     "src/tokens"
   ],
   "publishConfig": {
@@ -59,7 +68,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "node build.mjs && node build-themes.mjs && node build-tailwind.mjs",
+    "build": "node build.mjs && node build-themes.mjs && node build-tailwind.mjs && node build-native.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
