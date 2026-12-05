@@ -1,0 +1,159 @@
+// Badge: class="zeno-badge" on a <span>. A count or a short status.
+//
+//   data-tone     accent (default), neutral, success, warning, danger, info
+//   data-variant  solid (default), subtle, outline
+//   data-size     sm, md (default), lg
+//   data-dot      a dot with no text; give it a text alternative nearby
+//
+// Tag: class="zeno-tag" on a <span> or an <a>. A label on a thing.
+//
+//   data-tone     neutral (default), accent, success, warning, danger, info
+//   data-variant  subtle (default), solid, outline
+//   data-size     sm, md (default), lg
+@use '../helpers' as *;
+
+// Each tone names its four colours once; the variants choose among them.
+@mixin tone($name) {
+  --_solid: var(--zeno-color-#{$name}-solid);
+  --_on-solid: var(--zeno-color-#{$name}-on-solid);
+  --_subtle: var(--zeno-color-#{$name}-subtle);
+  --_text: var(--zeno-color-#{$name}-text);
+  --_border: var(--zeno-color-#{$name}-border);
+}
+
+@mixin tones($default) {
+  @include tone($default);
+
+  @each $name in (accent, neutral, success, warning, danger, info) {
+    &[data-tone='#{$name}'] {
+      @include tone($name);
+    }
+  }
+}
+
+@include layer {
+  .zeno-badge {
+    @include tones(accent);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--zeno-spacing-5);
+    height: var(--zeno-spacing-6);
+    padding: 0 var(--zeno-spacing-2);
+    border: var(--zeno-border-width-thin) solid transparent;
+    border-radius: var(--zeno-radius-full);
+    background-color: var(--_solid);
+    color: var(--_on-solid);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-xs);
+    font-weight: var(--zeno-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+
+    &[data-variant='subtle'] {
+      background-color: var(--_subtle);
+      color: var(--_text);
+    }
+
+    &[data-variant='outline'] {
+      border-color: var(--_border);
+      background-color: transparent;
+      color: var(--_text);
+    }
+
+    &[data-size='sm'] {
+      min-width: var(--zeno-spacing-4);
+      height: var(--zeno-spacing-5);
+      padding: 0 var(--zeno-spacing-1-5);
+    }
+
+    &[data-size='lg'] {
+      min-width: var(--zeno-spacing-6);
+      height: var(--zeno-spacing-7);
+      padding: 0 var(--zeno-spacing-2-5);
+      font-size: var(--zeno-font-size-sm);
+    }
+
+    &[data-dot] {
+      width: var(--zeno-spacing-2);
+      min-width: 0;
+      height: var(--zeno-spacing-2);
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .zeno-tag {
+    @include tones(neutral);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--zeno-spacing-1);
+    height: var(--zeno-spacing-7);
+    padding: 0 var(--zeno-spacing-2);
+    border: var(--zeno-border-width-thin) solid transparent;
+    border-radius: var(--zeno-radius-sm);
+    background-color: var(--_subtle);
+    color: var(--_text);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-xs);
+    font-weight: var(--zeno-font-weight-medium);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    @include transition;
+
+    &[data-variant='solid'] {
+      background-color: var(--_solid);
+      color: var(--_on-solid);
+    }
+
+    &[data-variant='outline'] {
+      border-color: var(--_border);
+      background-color: transparent;
+    }
+
+    &[data-size='sm'] {
+      height: var(--zeno-spacing-6);
+      padding: 0 var(--zeno-spacing-1-5);
+    }
+
+    &[data-size='lg'] {
+      gap: var(--zeno-spacing-1-5);
+      height: var(--zeno-spacing-8);
+      padding: 0 var(--zeno-spacing-2-5);
+      font-size: var(--zeno-font-size-sm);
+    }
+
+    // A tag that is a link or a button.
+    &:is(a, button) {
+      cursor: pointer;
+      outline: none;
+
+      @include hover {
+        border-color: var(--_border);
+        @include hover-in;
+      }
+
+      @include pressed {
+        transform: $press;
+      }
+
+      @include focus-visible {
+        @include focus-ring;
+      }
+    }
+
+    > svg {
+      flex-shrink: 0;
+      width: 1.25em;
+      height: 1.25em;
+    }
+  }
+}

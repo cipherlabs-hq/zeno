@@ -1,0 +1,95 @@
+// What a page shows while it waits.
+//
+// Spinner: class="zeno-spinner" on a <span>. It draws nothing a screen
+// reader can read: give it role="status" and an aria-label, or put it next
+// to text that says what is loading. With React Aria, use it inside a
+// ProgressBar with isIndeterminate.
+//
+//   data-size  sm, md (default), lg. Or set font-size: it is 1.25em across.
+//
+// Skeleton: class="zeno-skeleton" on a <span> or <div>, in the place of
+// content that has not arrived. Give it a width and height, or let it take
+// those of the text it stands in for. Mark the region aria-busy="true" and
+// hide the skeletons from screen readers with aria-hidden="true".
+//
+//   data-shape  text (default: one line of text), block, circle
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-spinner {
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+    border: 2px solid var(--zeno-color-border-subtle);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    vertical-align: -0.25em;
+    animation: zeno-spin var(--zeno-motion-duration-2xl) linear infinite;
+    animation-play-state: var(--zeno-motion-loop);
+
+    &[data-size='sm'] {
+      width: var(--zeno-size-icon-sm);
+      height: var(--zeno-size-icon-sm);
+    }
+
+    &[data-size='md'] {
+      width: var(--zeno-size-icon-md);
+      height: var(--zeno-size-icon-md);
+    }
+
+    &[data-size='lg'] {
+      width: var(--zeno-size-icon-xl);
+      height: var(--zeno-size-icon-xl);
+      border-width: 3px;
+    }
+
+    @media (forced-colors: active) {
+      border-color: GrayText;
+      border-top-color: CanvasText;
+    }
+  }
+
+  .zeno-skeleton {
+    display: block;
+    width: 100%;
+    height: 1em;
+    border-radius: var(--zeno-radius-sm);
+    background-color: var(--zeno-color-background-muted);
+    // The text it stands in for is not there to be read or selected.
+    color: transparent;
+    user-select: none;
+    animation: zeno-skeleton var(--zeno-motion-duration-2xl)
+      var(--zeno-motion-easing-in-out) infinite alternate;
+    animation-play-state: var(--zeno-motion-loop);
+
+    // One line of text: as tall as the letters, centred in the line.
+    &:where(:not([data-shape]), [data-shape='text']) {
+      margin-block: calc((1lh - 1em) / 2);
+    }
+
+    &[data-shape='block'] {
+      height: var(--zeno-spacing-24);
+      border-radius: var(--zeno-radius-md);
+    }
+
+    &[data-shape='circle'] {
+      width: var(--zeno-size-avatar-md);
+      height: var(--zeno-size-avatar-md);
+      border-radius: 50%;
+    }
+
+    @media (forced-colors: active) {
+      border: 1px solid GrayText;
+    }
+  }
+
+  @include spin-keyframes;
+
+  @keyframes zeno-skeleton {
+    to {
+      opacity: 0.5;
+    }
+  }
+}

@@ -1,0 +1,75 @@
+// The box of a text control: input, textarea, native select, the trigger of
+// a select. One mixin, so they cannot drift apart.
+@use 'control' as *;
+@use 'state' as *;
+
+@mixin field-box {
+  --_border: var(--zeno-color-border-control);
+  --_bg: transparent;
+
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: var(--zeno-border-width-thin) solid var(--_border);
+  border-radius: var(--zeno-field-radius, var(--zeno-radius-md));
+  background-color: var(--_bg);
+  color: var(--zeno-color-text-primary);
+  font-family: var(--zeno-font-family-sans);
+  font-size: field-font-size(var(--_font-size));
+  font-weight: var(--zeno-font-weight-regular);
+  line-height: 1.5;
+  letter-spacing: inherit;
+  outline: none;
+  appearance: none;
+  @include smoothing;
+  @include transition;
+
+  &::placeholder {
+    color: var(--zeno-color-text-tertiary);
+    opacity: 1;
+  }
+
+  &[data-variant='filled'] {
+    --_border: transparent;
+    --_bg: var(--zeno-color-background-subtle);
+  }
+
+  @include hover {
+    --_border: var(--zeno-color-border-control-hover);
+    @include hover-in;
+  }
+
+  &[data-variant='filled'] {
+    @include hover {
+      --_border: transparent;
+      --_bg: var(--zeno-color-background-muted);
+    }
+  }
+
+  @include invalid {
+    --_border: var(--zeno-color-danger-solid);
+  }
+
+  // A text field shows its ring for any focus, pointer included.
+  @include focus {
+    --_border: var(--zeno-color-accent-solid);
+    @include focus-ring;
+  }
+
+  @include invalid {
+    @include focus {
+      --_border: var(--zeno-color-danger-solid);
+      outline-color: var(--zeno-color-danger-solid);
+    }
+  }
+
+  @include disabled {
+    --_bg: var(--zeno-color-background-disabled);
+    opacity: var(--zeno-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-contrast: more) {
+    border-width: var(--zeno-border-width-medium);
+  }
+}

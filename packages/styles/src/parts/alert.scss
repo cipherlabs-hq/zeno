@@ -1,0 +1,92 @@
+// Alert: class="zeno-alert" on a <div>. A message about the page or the
+// last action. Add role="alert" or role="status" yourself when it appears
+// after the page has loaded; the class does not announce anything.
+//
+//   data-tone     info (default), success, warning, danger, neutral
+//   data-variant  subtle (default), solid, outline
+//
+// Inside it: an optional <svg> icon first, then the text. zeno-alert-title
+// for a heading, zeno-alert-actions for buttons under the text.
+@use '../helpers' as *;
+
+@mixin tone($name) {
+  --_solid: var(--zeno-color-#{$name}-solid);
+  --_on-solid: var(--zeno-color-#{$name}-on-solid);
+  --_subtle: var(--zeno-color-#{$name}-subtle);
+  --_text: var(--zeno-color-#{$name}-text);
+  --_border: var(--zeno-color-#{$name}-border);
+}
+
+@include layer {
+  .zeno-alert {
+    @include tone(info);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--zeno-spacing-3);
+    padding: var(--zeno-spacing-4);
+    border: var(--zeno-border-width-thin) solid var(--_border);
+    border-radius: var(--zeno-radius-md);
+    background-color: var(--_subtle);
+    color: var(--_text);
+    font-family: var(--zeno-font-family-sans);
+    font-size: var(--zeno-font-size-md);
+    line-height: var(--zeno-font-line-height-normal);
+
+    @each $name in (success, warning, danger, neutral) {
+      &[data-tone='#{$name}'] {
+        @include tone($name);
+      }
+    }
+
+    &[data-variant='solid'] {
+      border-color: transparent;
+      background-color: var(--_solid);
+      color: var(--_on-solid);
+    }
+
+    &[data-variant='outline'] {
+      border-color: var(--_solid);
+      background-color: transparent;
+    }
+
+    > svg {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      // Lines the icon up with the first line of text.
+      margin-top: calc((1lh - 1.25rem) / 2);
+    }
+
+    > :where(div, p) {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+
+    :where(p) {
+      margin: 0;
+    }
+
+    // A close button, last in the alert.
+    > .zeno-button {
+      margin: calc(var(--zeno-spacing-2) * -1);
+      margin-inline-start: 0;
+    }
+  }
+
+  .zeno-alert-title {
+    margin: 0 0 var(--zeno-spacing-1);
+    font-size: inherit;
+    font-weight: var(--zeno-font-weight-semibold);
+    line-height: var(--zeno-font-line-height-tight);
+  }
+
+  .zeno-alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--zeno-spacing-2);
+    margin-top: var(--zeno-spacing-3);
+  }
+}

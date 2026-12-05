@@ -1,0 +1,56 @@
+// Link: class="zeno-link" on an <a> or a React Aria Link.
+//
+//   data-standalone  a link on its own, not in running text: no underline
+//                    until hovered
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-link {
+    border-radius: var(--zeno-radius-xs);
+    color: var(--zeno-color-accent-text);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--zeno-motion-duration-sm)
+      var(--zeno-motion-easing-out);
+
+    @include hover {
+      color: var(--zeno-color-accent-solid-hover);
+      text-decoration-thickness: 2px;
+      transition-duration: var(--zeno-motion-duration-instant);
+    }
+
+    @include focus-visible {
+      @include focus-ring;
+    }
+
+    &[data-standalone] {
+      text-decoration-line: none;
+
+      @include hover {
+        text-decoration-line: underline;
+      }
+    }
+
+    // A link that goes nowhere for now: plain text, out of the way.
+    &:is([aria-disabled='true'], [data-disabled]) {
+      color: var(--zeno-color-text-disabled);
+      text-decoration-line: none;
+      cursor: not-allowed;
+    }
+
+    // An icon after the text, such as the external-link arrow.
+    > svg {
+      width: 1em;
+      height: 1em;
+      margin-inline-start: 0.25em;
+      vertical-align: -0.125em;
+    }
+
+    @media (forced-colors: active) {
+      color: LinkText;
+    }
+  }
+}

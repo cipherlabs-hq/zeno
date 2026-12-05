@@ -1,0 +1,118 @@
+// Card: class="zeno-card" on a <div>, <article>, <section> or <a>.
+//
+//   data-variant      surface (default: the register's shadow or hairline),
+//                     outlined, elevated, subtle (a tinted block), plain
+//   data-interactive  the whole card is one link or button
+//
+// Inside it, in any combination: zeno-card-header, zeno-card-title,
+// zeno-card-description, zeno-card-body, zeno-card-footer.
+// --zeno-card-padding changes the padding of all of them.
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-card {
+    --_padding: var(--zeno-card-padding, var(--zeno-spacing-4));
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--zeno-card-radius, var(--zeno-radius-lg));
+    background-color: var(--zeno-color-background-surface);
+    box-shadow: var(--zeno-shadow-surface);
+    color: var(--zeno-color-text-primary);
+    font-family: var(--zeno-font-family-sans);
+    text-decoration: none;
+    // A hairline that takes no room, so cards line up with bare content.
+    outline: var(--zeno-border-width-thin) solid
+      var(--zeno-color-border-surface);
+    outline-offset: calc(var(--zeno-border-width-thin) * -1);
+    @include transition;
+
+    &[data-variant='outlined'] {
+      box-shadow: none;
+      outline-color: var(--zeno-color-border-subtle);
+    }
+
+    &[data-variant='elevated'] {
+      box-shadow: var(--zeno-shadow-md);
+      outline-color: transparent;
+    }
+
+    &[data-variant='subtle'] {
+      background-color: var(--zeno-color-background-subtle);
+      box-shadow: none;
+      outline-color: transparent;
+    }
+
+    &[data-variant='plain'] {
+      box-shadow: none;
+      outline-color: transparent;
+    }
+
+    &[data-interactive] {
+      cursor: pointer;
+
+      @include hover {
+        box-shadow: var(--zeno-shadow-sm);
+        outline-color: var(--zeno-color-border-strong);
+        @include hover-in;
+      }
+
+      @include pressed {
+        transform: $press;
+      }
+
+      @include focus-visible {
+        @include focus-ring;
+      }
+    }
+
+    @include selected {
+      outline: var(--zeno-border-width-medium) solid
+        var(--zeno-color-accent-solid);
+      outline-offset: calc(var(--zeno-border-width-medium) * -1);
+    }
+  }
+
+  .zeno-card-header,
+  .zeno-card-body,
+  .zeno-card-footer {
+    padding: var(--_padding);
+  }
+
+  // Sections that follow one another share the gap between them.
+  .zeno-card-header + .zeno-card-body,
+  .zeno-card-body + .zeno-card-footer,
+  .zeno-card-header + .zeno-card-footer {
+    padding-top: 0;
+  }
+
+  .zeno-card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .zeno-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zeno-spacing-2);
+  }
+
+  .zeno-card-title {
+    margin: 0;
+    color: var(--zeno-color-text-primary);
+    font-size: var(--zeno-font-size-lg);
+    font-weight: var(--zeno-font-weight-semibold);
+    line-height: var(--zeno-font-line-height-tight);
+  }
+
+  .zeno-card-description {
+    margin: var(--zeno-spacing-1) 0 0;
+    color: var(--zeno-color-text-secondary);
+    font-size: var(--zeno-font-size-sm);
+    line-height: var(--zeno-font-line-height-normal);
+  }
+}

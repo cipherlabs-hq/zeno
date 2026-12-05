@@ -1,0 +1,171 @@
+// Input: class="zeno-input" on an <input> or a React Aria Input. Covers the
+// native date and time fields as well.
+//
+//   data-variant  outlined (default), filled
+//   data-size     sm, md (default), lg
+//
+// class="zeno-input-group" on a wrapper draws the box around an input and
+// what sits beside it inside the field (an icon, a unit, a clear button).
+// The input inside it loses its own box.
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-input {
+    --_font-size: var(--zeno-font-size-md);
+
+    @include field-box;
+
+    height: var(--zeno-input-height, var(--zeno-control-height-md));
+    padding: 0 var(--zeno-input-padding-x, var(--zeno-spacing-3));
+
+    &[data-size='sm'] {
+      --_font-size: var(--zeno-font-size-sm);
+
+      height: var(--zeno-input-height, var(--zeno-control-height-sm));
+    }
+
+    // Large fields are a step above the large button.
+    &[data-size='lg'] {
+      --_font-size: var(--zeno-font-size-lg);
+
+      height: var(--zeno-input-height, var(--zeno-control-height-xl));
+    }
+
+    &[type='number'] {
+      appearance: textfield;
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        margin: 0;
+        appearance: none;
+      }
+    }
+
+    &[type='search'] {
+      &::-webkit-search-decoration,
+      &::-webkit-search-cancel-button {
+        appearance: none;
+      }
+    }
+
+    // Native date and time fields. The browser draws the picker and its
+    // button; the tokens' color-scheme makes both follow the theme.
+    &:is(
+      [type='date'],
+      [type='time'],
+      [type='datetime-local'],
+      [type='month'],
+      [type='week']
+    ) {
+      // Safari sizes these by their content otherwise.
+      min-width: 0;
+      font-variant-numeric: tabular-nums;
+
+      &::-webkit-date-and-time-value {
+        text-align: start;
+      }
+
+      &::-webkit-calendar-picker-indicator {
+        margin-inline-start: var(--zeno-spacing-1);
+        border-radius: var(--zeno-radius-xs);
+        opacity: 0.7;
+        cursor: pointer;
+      }
+
+      &::-webkit-calendar-picker-indicator:hover {
+        opacity: 1;
+      }
+    }
+
+    &[type='file'] {
+      padding-block: var(--zeno-spacing-1);
+      padding-inline-start: var(--zeno-spacing-1);
+      line-height: 1;
+
+      &::file-selector-button {
+        height: 100%;
+        margin-inline-end: var(--zeno-spacing-3);
+        padding: 0 var(--zeno-spacing-3);
+        border: 0;
+        border-radius: var(--zeno-radius-sm);
+        background-color: var(--zeno-color-background-muted);
+        color: var(--zeno-color-text-primary);
+        font: inherit;
+        font-weight: var(--zeno-font-weight-medium);
+        cursor: pointer;
+      }
+    }
+  }
+
+  .zeno-input-group {
+    --_font-size: var(--zeno-font-size-md);
+
+    @include field-box;
+
+    display: flex;
+    align-items: center;
+    gap: var(--zeno-spacing-2);
+    height: var(--zeno-input-height, var(--zeno-control-height-md));
+    padding: 0 var(--zeno-input-padding-x, var(--zeno-spacing-3));
+    color: var(--zeno-color-text-secondary);
+    cursor: text;
+
+    &[data-size='sm'] {
+      --_font-size: var(--zeno-font-size-sm);
+
+      height: var(--zeno-input-height, var(--zeno-control-height-sm));
+    }
+
+    &[data-size='lg'] {
+      --_font-size: var(--zeno-font-size-lg);
+
+      height: var(--zeno-input-height, var(--zeno-control-height-xl));
+    }
+
+    // The ring belongs to the group when the input inside has focus.
+    &:is(:focus-within, [data-focus-within]) {
+      --_border: var(--zeno-color-accent-solid);
+      @include focus-ring;
+    }
+
+    &:has(
+      .zeno-input:is(:user-invalid, [aria-invalid='true'], [data-invalid])
+    ) {
+      --_border: var(--zeno-color-danger-solid);
+
+      outline-color: var(--zeno-color-danger-solid);
+    }
+
+    &:has(.zeno-input:disabled) {
+      --_bg: var(--zeno-color-background-disabled);
+
+      opacity: var(--zeno-opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    > .zeno-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      outline: none;
+      opacity: 1;
+    }
+
+    > svg {
+      flex-shrink: 0;
+      width: 1.25em;
+      height: 1.25em;
+    }
+
+    // A button inside the field, such as clear or show password.
+    > .zeno-button {
+      --zeno-button-height: calc(100% - var(--zeno-spacing-2));
+
+      margin-inline-end: calc(var(--zeno-spacing-2) * -1);
+    }
+  }
+}

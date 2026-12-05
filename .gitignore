@@ -80,3 +80,9 @@ storybook-static
 # Docusaurus
 .docusaurus
 apps/zeno-docs/build
+
+# Stylesheet screenshots: the references are Linux ones, from CI. Other
+# systems draw text differently, so theirs stay local.
+packages/styles/test/browser/__screenshots__/**/*-darwin.png
+packages/styles/test/browser/__screenshots__/**/*-win32.png
+packages/styles/.vitest

@@ -1,0 +1,65 @@
+// Textarea: class="zeno-textarea" on a <textarea> or a React Aria TextArea.
+//
+//   data-variant  outlined (default), filled
+//   data-size     sm, md (default), lg
+//   data-resize   vertical (default), none, horizontal, both, auto
+//                 (auto grows with its content where the browser can)
+@use '../helpers' as *;
+
+@include layer {
+  .zeno-textarea {
+    --_font-size: var(--zeno-font-size-md);
+
+    @include field-box;
+
+    display: block;
+    min-height: var(
+      --zeno-textarea-min-height,
+      calc(2 * var(--zeno-control-height-md))
+    );
+    padding: var(--zeno-spacing-3);
+    line-height: var(--zeno-font-line-height-relaxed);
+    resize: vertical;
+
+    &[data-size='sm'] {
+      --_font-size: var(--zeno-font-size-sm);
+
+      min-height: var(
+        --zeno-textarea-min-height,
+        calc(1.5 * var(--zeno-control-height-md))
+      );
+      padding: var(--zeno-spacing-2);
+    }
+
+    &[data-size='lg'] {
+      --_font-size: var(--zeno-font-size-lg);
+
+      min-height: var(
+        --zeno-textarea-min-height,
+        calc(2.5 * var(--zeno-control-height-md))
+      );
+      padding: var(--zeno-spacing-4);
+    }
+
+    &[data-resize='none'] {
+      resize: none;
+    }
+
+    &[data-resize='horizontal'] {
+      resize: horizontal;
+    }
+
+    &[data-resize='both'] {
+      resize: both;
+    }
+
+    &[data-resize='auto'] {
+      resize: none;
+      field-sizing: content;
+    }
+
+    @include disabled {
+      resize: none;
+    }
+  }
+}

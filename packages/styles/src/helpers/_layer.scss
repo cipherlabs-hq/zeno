@@ -1,0 +1,7 @@
+// Every Zeno rule is in the cascade layer `zeno`. A rule an application
+// writes outside a layer wins over it, whatever the selectors are.
+@mixin layer {
+  @layer zeno {
+    @content;
+  }
+}
