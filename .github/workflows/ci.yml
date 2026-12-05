@@ -45,16 +45,17 @@ jobs:
       - run: pnpm check:entry-points
       - run: pnpm typecheck
       - run: pnpm test
-      # When a screenshot of the stylesheet differs, or has no reference yet,
-      # the run fails and what was drawn is kept here: look at it, and commit
-      # the new reference if the change was meant.
+      # When the tests fail, draw every screenshot of the stylesheet again
+      # and keep them. If a screenshot differed, or had no reference yet,
+      # look at what was drawn and commit it as the new reference when the
+      # change was meant.
+      - if: failure()
+        run: pnpm --filter @usezeno/styles exec vitest run --project browser test/browser/native.test.ts --update || true
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: stylesheet-screenshots
-          path: |
-            packages/styles/test/browser/__screenshots__
-            packages/styles/.vitest
+          path: packages/styles/test/browser/__screenshots__
           if-no-files-found: ignore
           retention-days: 7
       # Fails when a package tarball carries tests, stories, secrets or a broken export.
