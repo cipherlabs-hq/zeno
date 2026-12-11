@@ -151,3 +151,65 @@ for (const family of FAMILIES) {
     [token('subtle'), 'color.background.page', 'color.background.surface']
   );
 }
+
+// Pairs a brand promises on top of Zeno's, for tokens only that brand has.
+// The Addressed pop colours sort and celebrate (tags, avatars, chart series,
+// highlight cards); they are never a control or a status. `color.category.N`
+// is the same nine in their fixed order, and is checked too, so a change to
+// the series cannot slip a failing colour in.
+
+export const POP = [
+  'berry',
+  'plum',
+  'peacock',
+  'marigold',
+  'coral',
+  'fern',
+  'wisteria',
+  'airmailBlue',
+  'airmailRed',
+];
+
+/** @type {Record<string, typeof pairs>} */
+export const brandPairs = { addressed: [] };
+
+function addPop(group, label) {
+  const token = name => `${group}.${name}`;
+  const grounds = [
+    'color.background.page',
+    'color.background.surface',
+    'color.background.paper',
+  ];
+  const push = (min, why, fg, backgrounds) => {
+    for (const bg of backgrounds) {
+      brandPairs.addressed.push({ fg, bg, min, why: `${label}: ${why}` });
+    }
+  };
+  push(TEXT, 'label on the solid fill', token('onSolid'), [token('solid')]);
+  push(TEXT, 'coloured text, as in a tag, an avatar or a card', token('text'), [
+    token('wash'),
+    token('subtle'),
+    ...grounds,
+    'color.background.subtle',
+  ]);
+  push(TEXT, 'body text on a highlight card', 'color.text.primary', [
+    token('wash'),
+  ]);
+  push(UI, 'solid fill as a shape, as in a chart bar', token('solid'), [
+    token('wash'),
+    token('subtle'),
+    ...grounds,
+    'color.background.subtle',
+    'color.background.muted',
+  ]);
+  push(UI, 'outline, and the edge of a highlight card', token('border'), [
+    token('wash'),
+    token('subtle'),
+    ...grounds,
+  ]);
+}
+
+for (const name of POP) addPop(`color.pop.${name}`, `pop ${name}`);
+POP.forEach((name, index) =>
+  addPop(`color.category.${index + 1}`, `category ${index + 1} (${name})`)
+);

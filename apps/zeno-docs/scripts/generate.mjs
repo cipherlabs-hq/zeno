@@ -3,6 +3,7 @@
 //
 //   docs/releases.md           the changelog and what is waiting
 //   src/generated/tokens.json  the token tables
+//   src/generated/addressed.json  the Addressed theme's pop colours
 //   src/generated/site.json    the version, and whether it is published
 //   src/generated/brand.json   the lockup that is put in the page
 //
@@ -75,6 +76,66 @@ async function readTokens() {
     base: flatten(tokens.base).map(token => row(token, false)),
     theme: flatten(tokens.light).map(token => row(token, true)),
   };
+}
+
+/**
+ * The Addressed theme's pop colours: each ramp, its theme tokens in light and
+ * dark, and its place in the category series. Read from the brand's source
+ * and its built theme, so the page shows what the package ships.
+ */
+async function readAddressedPop() {
+  const tokensDir = join(root, 'packages/tokens');
+  const base = await readJson(
+    join(tokensDir, 'src/tokens/themes/addressed/base.json')
+  );
+  const source = await readJson(
+    join(tokensDir, 'src/tokens/themes/addressed/light.json')
+  );
+  const built = await readJson(join(tokensDir, 'dist/themes/addressed.json'));
+  const css = await readFile(
+    join(tokensDir, 'dist/themes/addressed.css'),
+    'utf8'
+  );
+  const variable = path => {
+    const name = cssName(path);
+    if (!css.includes(`${name}:`)) {
+      problems.push(`addressed: ${name} is not in themes/addressed.css`);
+    }
+    return name;
+  };
+  const roles = group =>
+    Object.keys(built.light.color[group[0]][group[1]]).map(role => ({
+      role,
+      variable: variable(['color', ...group, role]),
+      light: built.light.color[group[0]][group[1]][role].value,
+      dark: built.dark.color[group[0]][group[1]][role].value,
+    }));
+  // "{color.pop.berry.subtle}" names the pop colour a category points at.
+  const series = Object.entries(source.color.category)
+    .filter(([key]) => !key.startsWith('$'))
+    .map(([index, group]) => ({
+      index,
+      name: /^\{color\.pop\.(\w+)\./.exec(group.subtle.$value)?.[1],
+    }));
+  return series.map(({ index, name }) => {
+    if (!name || !base.palette[name]) {
+      problems.push(`addressed: color.category.${index} is not a pop colour`);
+      return { index, name: String(name), steps: [], pop: [], category: [] };
+    }
+    return {
+      index: Number(index),
+      name,
+      steps: Object.entries(base.palette[name])
+        .filter(([step]) => !step.startsWith('$'))
+        .map(([step, token]) => ({
+          step,
+          variable: variable(['palette', name, step]),
+          value: token.$value,
+        })),
+      pop: roles(['pop', name]),
+      category: roles(['category', index]),
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -176,6 +237,7 @@ async function releasesPage(version) {
 
 async function main() {
   const tokens = await readTokens();
+  const addressed = { pop: await readAddressedPop() };
   const version = (await readJson(join(root, 'packages/styles/package.json')))
     .version;
   const releases = await releasesPage(version);
@@ -195,6 +257,7 @@ async function main() {
       typeof value === 'string' ? value : `${JSON.stringify(value, null, 2)}\n`
     );
   await write(join(dataDir, 'tokens.json'), tokens);
+  await write(join(dataDir, 'addressed.json'), addressed);
 
   // The lockup for dark backgrounds draws its word in `currentColor`, so it
   // has to be in the page, not in an <img>, to take the text colour.

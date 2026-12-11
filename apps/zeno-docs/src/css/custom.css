@@ -569,6 +569,117 @@ html[data-theme='dark'] .site-lockup--dark {
 }
 
 /* ---------------------------------------------------------------------------
+ * The Addressed pop colours. Every sample sits in an element with
+ * data-brand="addressed" and data-theme, so it reads that brand and theme.
+ * ------------------------------------------------------------------------ */
+
+/* Longer names than Zeno's own palette: "airmail blue". */
+.palette__row--named {
+  grid-template-columns: 6.5rem;
+}
+
+@media (max-width: 720px) {
+  .palette__row--named {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+/* A token name stays on one line; the table scrolls instead. */
+.pop-token {
+  white-space: nowrap;
+}
+
+/* The page of one theme, with a swatch on it. */
+.pop-ground {
+  background: var(--zeno-color-background-page);
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-default);
+  border-radius: var(--zeno-radius-md);
+  display: block;
+  padding: var(--zeno-spacing-1-5);
+}
+
+.pop-uses {
+  align-items: center;
+  background: var(--zeno-color-background-page);
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-default);
+  border-radius: var(--zeno-radius-md);
+  display: inline-flex;
+  gap: var(--zeno-spacing-3);
+  padding: var(--zeno-spacing-2) var(--zeno-spacing-3);
+  white-space: nowrap;
+}
+
+.pop-uses__tag {
+  border-radius: var(--zeno-radius-sm);
+  font-size: var(--zeno-font-size-xs);
+  font-weight: var(--zeno-font-weight-medium);
+  line-height: 1.5rem;
+  min-width: 6.5rem;
+  padding: 0 var(--zeno-spacing-2);
+  text-align: center;
+}
+
+.pop-uses__avatar {
+  border-radius: var(--zeno-radius-full);
+  flex: none;
+  font-size: var(--zeno-font-size-xs);
+  font-weight: var(--zeno-font-weight-semibold);
+  height: 1.75rem;
+  line-height: 1.75rem;
+  text-align: center;
+  width: 1.75rem;
+}
+
+.pop-uses__track {
+  border: var(--zeno-border-width-thin) solid;
+  border-radius: var(--zeno-radius-full);
+  display: block;
+  flex: none;
+  height: 0.625rem;
+  overflow: hidden;
+  width: 4.5rem;
+}
+
+.pop-uses__fill {
+  display: block;
+  height: 100%;
+}
+
+.pop-highlights {
+  display: grid;
+  gap: var(--zeno-spacing-4);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin-bottom: var(--ifm-leading);
+}
+
+.pop-highlight {
+  background: var(--zeno-color-background-page);
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-default);
+  border-radius: var(--zeno-radius-md);
+  display: block;
+  padding: var(--zeno-spacing-4);
+}
+
+.pop-highlight__card {
+  border: var(--zeno-border-width-thin) solid;
+  border-radius: var(--zeno-radius-xl);
+  display: grid;
+  gap: var(--zeno-spacing-1);
+  padding: var(--zeno-spacing-4);
+}
+
+.pop-highlight__figure {
+  font-size: var(--zeno-font-size-2xl);
+  font-weight: var(--zeno-font-weight-semibold);
+  line-height: 1.2;
+}
+
+.pop-highlight__note {
+  color: var(--zeno-color-text-primary);
+  font-size: var(--zeno-font-size-sm);
+}
+
+/* ---------------------------------------------------------------------------
  * Notices and source files
  * ------------------------------------------------------------------------ */
 
