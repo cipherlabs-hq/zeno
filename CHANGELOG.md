@@ -4,6 +4,12 @@ Every `@usezeno/*` package is released together and shares one version number, s
 one entry per release. It is written by `pnpm release:version`. Do not edit it by hand: add a
 changeset instead (`pnpm changeset`).
 
+## 0.4.0 (2026-12-11)
+
+### New
+
+- The Addressed theme has nine pop colours for tags, avatars, chart series and highlight cards: `palette.berry`, `plum`, `peacock`, `marigold`, `coral`, `fern`, `wisteria`, `airmailBlue` and `airmailRed`, with `color.pop.<name>` and the ordered series `color.category.1` to `.9` to use them, in CSS, Swift and Kotlin. Nothing on screen changes until a page uses one. (`@usezeno/tokens`)
+
 ## 0.3.0 (2026-12-05)
 
 ### New
