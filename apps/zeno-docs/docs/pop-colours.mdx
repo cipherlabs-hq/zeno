@@ -65,14 +65,15 @@ night.
 
 <CategorySeries />
 
-Each entry in the series has the same five tokens. These are the first
+Each entry in the series has the same six tokens. These are the first
 entry's:
 
 <PopTokens name="berry" series />
 
 | Token     | Use                                                 | Light    | Dark     |
 | --------- | --------------------------------------------------- | -------- | -------- |
-| `subtle`  | The tint behind a tag, an avatar or a card          | step 100 | step 900 |
+| `wash`    | The ground of a highlight card                      | step 50  | step 900 |
+| `subtle`  | The tint behind a tag or an avatar                  | step 100 | step 900 |
 | `text`    | Text on the tint, or on the page                    | step 700 | step 200 |
 | `solid`   | A filled shape: a chart bar, a dot, a filled avatar | step 600 | step 400 |
 | `onSolid` | Text and icons on the solid fill                    | white    | the page |
@@ -94,7 +95,7 @@ tells them apart.
 
 ## A colour by name
 
-`color.pop.<name>` has the same five tokens for one colour, for when the
+`color.pop.<name>` has the same six tokens for one colour, for when the
 colour itself is the point: a peacock highlight card, a marigold ribbon. The
 names are `berry`, `plum`, `peacock`, `marigold`, `coral`, `fern`,
 `wisteria`, `airmailBlue` and `airmailRed`. In CSS the two-word names are
@@ -102,8 +103,11 @@ hyphenated: `--zeno-color-pop-airmail-blue-solid`.
 
 <PopTokens name="peacock" />
 
-A highlight card uses `subtle` for its ground, `border` for its edge and
+A highlight card uses `wash` for its ground, `border` for its edge and
 `text` for the figure. The sentence under it stays in the text colour.
+`border` is the edge to use: it reaches 3:1 on the wash and on the page
+around it. A lighter step of the ramp does not, so it would be decoration
+only.
 
 <PopHighlight />
 
@@ -125,12 +129,13 @@ themselves: 500 in light and 400 at night.
 The contrast test checks these pairs for all nine colours, under both their
 names, in light and at night:
 
-| Pair                                                | At least |
-| --------------------------------------------------- | -------- |
-| `text` on `subtle`, the page, a surface and paper   | 4.5:1    |
-| `onSolid` on `solid`                                | 4.5:1    |
-| `solid` on `subtle`, the page, a surface and paper  | 3:1      |
-| `border` on `subtle`, the page, a surface and paper | 3:1      |
+| Pair                                                        | At least |
+| ----------------------------------------------------------- | -------- |
+| `text` on `wash`, `subtle`, the page, a surface and paper   | 4.5:1    |
+| `onSolid` on `solid`                                        | 4.5:1    |
+| The text colour on `wash`                                   | 4.5:1    |
+| `solid` on `wash`, `subtle`, the page, a surface and paper  | 3:1      |
+| `border` on `wash`, `subtle`, the page, a surface and paper | 3:1      |
 
 Other pairs are not promised. Text in one pop colour on the tint of another
 is not checked, and neither is a ramp step you pick yourself.

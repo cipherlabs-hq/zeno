@@ -268,6 +268,9 @@
     "pop": {
       "$description": "Pop colours: for sorting and celebrating (tags, avatars, chart series, highlight cards, confetti). Never a button, link, focus ring or status.",
       "berry": {
+        "wash": {
+          "$value": "{palette.berry.50}"
+        },
         "subtle": {
           "$value": "{palette.berry.100}"
         },
@@ -285,6 +288,9 @@
         }
       },
       "plum": {
+        "wash": {
+          "$value": "{palette.plum.50}"
+        },
         "subtle": {
           "$value": "{palette.plum.100}"
         },
@@ -302,6 +308,9 @@
         }
       },
       "peacock": {
+        "wash": {
+          "$value": "{palette.peacock.50}"
+        },
         "subtle": {
           "$value": "{palette.peacock.100}"
         },
@@ -319,6 +328,9 @@
         }
       },
       "marigold": {
+        "wash": {
+          "$value": "{palette.marigold.50}"
+        },
         "subtle": {
           "$value": "{palette.marigold.100}"
         },
@@ -336,6 +348,9 @@
         }
       },
       "coral": {
+        "wash": {
+          "$value": "{palette.coral.50}"
+        },
         "subtle": {
           "$value": "{palette.coral.100}"
         },
@@ -353,6 +368,9 @@
         }
       },
       "fern": {
+        "wash": {
+          "$value": "{palette.fern.50}"
+        },
         "subtle": {
           "$value": "{palette.fern.100}"
         },
@@ -370,6 +388,9 @@
         }
       },
       "wisteria": {
+        "wash": {
+          "$value": "{palette.wisteria.50}"
+        },
         "subtle": {
           "$value": "{palette.wisteria.100}"
         },
@@ -387,6 +408,9 @@
         }
       },
       "airmailBlue": {
+        "wash": {
+          "$value": "{palette.airmailBlue.50}"
+        },
         "subtle": {
           "$value": "{palette.airmailBlue.100}"
         },
@@ -404,6 +428,9 @@
         }
       },
       "airmailRed": {
+        "wash": {
+          "$value": "{palette.airmailRed.50}"
+        },
         "subtle": {
           "$value": "{palette.airmailRed.100}"
         },
@@ -424,6 +451,9 @@
     "category": {
       "$description": "The pop colours as an ordered series, for groups and chart series. Use them in order, 1 first, so the same group keeps its colour. 1 to 4 (berry, plum, peacock, marigold) are the default set.",
       "1": {
+        "wash": {
+          "$value": "{color.pop.berry.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.berry.subtle}"
         },
@@ -441,6 +471,9 @@
         }
       },
       "2": {
+        "wash": {
+          "$value": "{color.pop.plum.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.plum.subtle}"
         },
@@ -458,6 +491,9 @@
         }
       },
       "3": {
+        "wash": {
+          "$value": "{color.pop.peacock.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.peacock.subtle}"
         },
@@ -475,6 +511,9 @@
         }
       },
       "4": {
+        "wash": {
+          "$value": "{color.pop.marigold.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.marigold.subtle}"
         },
@@ -492,6 +531,9 @@
         }
       },
       "5": {
+        "wash": {
+          "$value": "{color.pop.coral.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.coral.subtle}"
         },
@@ -509,6 +551,9 @@
         }
       },
       "6": {
+        "wash": {
+          "$value": "{color.pop.fern.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.fern.subtle}"
         },
@@ -526,6 +571,9 @@
         }
       },
       "7": {
+        "wash": {
+          "$value": "{color.pop.wisteria.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.wisteria.subtle}"
         },
@@ -543,6 +591,9 @@
         }
       },
       "8": {
+        "wash": {
+          "$value": "{color.pop.airmailBlue.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.airmailBlue.subtle}"
         },
@@ -560,6 +611,9 @@
         }
       },
       "9": {
+        "wash": {
+          "$value": "{color.pop.airmailRed.wash}"
+        },
         "subtle": {
           "$value": "{color.pop.airmailRed.subtle}"
         },

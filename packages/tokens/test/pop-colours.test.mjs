@@ -22,7 +22,7 @@ const built = await json('../dist/themes/addressed.json');
 const css = await text('../dist/themes/addressed.css');
 const zenoCss = await text('../dist/css/tokens.css');
 
-const ROLES = ['subtle', 'border', 'solid', 'onSolid', 'text'];
+const ROLES = ['wash', 'subtle', 'border', 'solid', 'onSolid', 'text'];
 const kebab = name => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 const steps = family =>
   Object.keys(source.base.palette[family]).filter(key => !key.startsWith('$'));
@@ -41,7 +41,7 @@ test('each pop colour is a ramp with the same steps as rose', () => {
   }
 });
 
-test('light and dark give every pop colour and category the same five tokens', () => {
+test('light and dark give every pop colour and category the same six tokens', () => {
   for (const theme of ['light', 'dark']) {
     assert.deepEqual(Object.keys(built[theme].color.pop), POP, theme);
     assert.deepEqual(

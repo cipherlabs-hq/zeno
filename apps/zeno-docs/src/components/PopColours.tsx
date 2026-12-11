@@ -14,7 +14,7 @@ const words = (name: string): string =>
 
 const use = (variable: string): string => `var(${variable})`;
 
-/** The variables of one colour by role: subtle, border, solid, onSolid, text. */
+/** The variables of one colour by role: wash, subtle, border, solid, onSolid, text. */
 function byRole(roles: Role[]): Record<string, string> {
   return Object.fromEntries(roles.map(role => [role.role, use(role.variable)]));
 }
@@ -172,7 +172,7 @@ function Chip({ theme, role }: { theme: Theme; role: Role }): ReactNode {
 }
 
 /**
- * The five tokens of one pop colour, in both themes. With `series`, the same
+ * The six tokens of one pop colour, in both themes. With `series`, the same
  * colour under its `color.category` name.
  */
 export function PopTokens({
@@ -225,7 +225,7 @@ export function PopHighlight(): ReactNode {
         <Addressed key={theme} theme={theme} className="pop-highlight">
           <span
             className="pop-highlight__card"
-            style={{ background: c.subtle, borderColor: c.border }}
+            style={{ background: c.wash, borderColor: c.border }}
           >
             <span className="pop-highlight__figure" style={{ color: c.text }}>
               100 replies

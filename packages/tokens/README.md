@@ -82,6 +82,7 @@ avatars, chart series, highlight cards and confetti. They are `berry`, `plum`,
 | Token                         | CSS                                   | Light             | Dark              |
 | ----------------------------- | ------------------------------------- | ----------------- | ----------------- |
 | `palette.<name>.50` to `.950` | `--zeno-palette-<name>-600`           | the ramp          | the same          |
+| `color.pop.<name>.wash`       | `--zeno-color-pop-<name>-wash`        | step 50           | step 900          |
 | `color.pop.<name>.subtle`     | `--zeno-color-pop-<name>-subtle`      | step 100          | step 900          |
 | `color.pop.<name>.text`       | `--zeno-color-pop-<name>-text`        | step 700          | step 200          |
 | `color.pop.<name>.solid`      | `--zeno-color-pop-<name>-solid`       | step 600          | step 400          |
@@ -97,6 +98,11 @@ In Swift and Kotlin each is one name on `Colors`: `popBerrySubtle`,
 peacock, marigold, then coral, fern, wisteria, airmail blue and airmail red.
 Give the first group `1`, the second `2`, and so on, so a group keeps its
 colour everywhere. The first four are the default set.
+
+`wash` is the ground of a highlight card, lighter than `subtle` in the light
+theme. A card is `wash` with a `border` edge, `text` for its figure and the
+ordinary text colour for its sentence. `border` is the edge that reaches 3:1
+on the wash and on the page.
 
 The rules, which the tests hold where they can:
 

@@ -186,18 +186,27 @@ function addPop(group, label) {
     }
   };
   push(TEXT, 'label on the solid fill', token('onSolid'), [token('solid')]);
-  push(TEXT, 'coloured text, as in a tag or an avatar', token('text'), [
+  push(TEXT, 'coloured text, as in a tag, an avatar or a card', token('text'), [
+    token('wash'),
     token('subtle'),
     ...grounds,
     'color.background.subtle',
   ]);
+  push(TEXT, 'body text on a highlight card', 'color.text.primary', [
+    token('wash'),
+  ]);
   push(UI, 'solid fill as a shape, as in a chart bar', token('solid'), [
+    token('wash'),
     token('subtle'),
     ...grounds,
     'color.background.subtle',
     'color.background.muted',
   ]);
-  push(UI, 'outline', token('border'), [token('subtle'), ...grounds]);
+  push(UI, 'outline, and the edge of a highlight card', token('border'), [
+    token('wash'),
+    token('subtle'),
+    ...grounds,
+  ]);
 }
 
 for (const name of POP) addPop(`color.pop.${name}`, `pop ${name}`);
