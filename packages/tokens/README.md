@@ -50,10 +50,13 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
 ```
 
 - A brand theme (`src/tokens/themes/<brand>/base.json`, `light.json`,
-  `dark.json`) overrides Zeno tokens and may add palette families. The build
-  (`build-themes.mjs`) stops if it sets any other name Zeno does not define,
-  and the contrast test runs every pair against the brand too.
+  `dark.json`) overrides Zeno tokens and may add palette families, and
+  decorative colours of its own under `color.pop` and `color.category`. The
+  build (`build-themes.mjs`) stops if it sets any other name Zeno does not
+  define, and the contrast test runs every pair against the brand too.
   `dist/themes/<brand>.json` holds its resolved light and dark colours.
+- The Addressed theme has nine pop colours: see
+  [Addressed pop colours](#addressed-pop-colours).
 - `data-register="app"` is the dense tool register, at Linear's density in
   IBM Plex Sans: a 13px body on a 19.5px line at -0.01em, 12px details on a
   16px line (`--zeno-font-size-detail`), weights 400, 510 and 590, tabular
@@ -68,6 +71,45 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
   `max-w-*`, `font-*`) always win; import the file as it is, unlayered.
 - The font files are in a separate package, `@usezeno/fonts`, so this one
   stays small. The font family tokens stay here.
+
+## Addressed pop colours
+
+The Addressed theme adds nine colours for sorting and celebrating: tags,
+avatars, chart series, highlight cards and confetti. They are `berry`, `plum`,
+`peacock`, `marigold`, `coral`, `fern`, `wisteria`, `airmailBlue` and
+`airmailRed`. Only the Addressed theme has them; Zeno's own theme does not.
+
+| Token                         | CSS                                   | Light             | Dark              |
+| ----------------------------- | ------------------------------------- | ----------------- | ----------------- |
+| `palette.<name>.50` to `.950` | `--zeno-palette-<name>-600`           | the ramp          | the same          |
+| `color.pop.<name>.subtle`     | `--zeno-color-pop-<name>-subtle`      | step 100          | step 900          |
+| `color.pop.<name>.text`       | `--zeno-color-pop-<name>-text`        | step 700          | step 200          |
+| `color.pop.<name>.solid`      | `--zeno-color-pop-<name>-solid`       | step 600          | step 400          |
+| `color.pop.<name>.onSolid`    | `--zeno-color-pop-<name>-on-solid`    | white             | the page          |
+| `color.pop.<name>.border`     | `--zeno-color-pop-<name>-border`      | step 600          | step 500          |
+| `color.category.1` to `.9`    | `--zeno-color-category-1-subtle`, ... | as its pop colour | as its pop colour |
+
+In CSS a two-word name is hyphenated: `--zeno-color-pop-airmail-blue-solid`.
+In Swift and Kotlin each is one name on `Colors`: `popBerrySubtle`,
+`category1Solid`, and `Palette.airmailBlue600`.
+
+`color.category.1` to `.9` are the same colours in a fixed order: berry, plum,
+peacock, marigold, then coral, fern, wisteria, airmail blue and airmail red.
+Give the first group `1`, the second `2`, and so on, so a group keeps its
+colour everywhere. The first four are the default set.
+
+The rules, which the tests hold where they can:
+
+- The accent (rose) is the colour of everything that can be pressed. A pop
+  colour is never a button, a link or a focus ring, so they have no hover or
+  pressed tokens.
+- Status stays with `success`, `warning`, `danger` and `info`.
+- Never colour alone: a tag has its label, a chart series has its name.
+- About 60% paper and white, 30% ink and accent, 10% pop.
+
+They are not in `tailwind.css`. That file maps Zeno's own tokens, which every
+page has, and these exist only under `data-brand="addressed"`. With Tailwind,
+read the variable: `bg-(--zeno-color-category-1-subtle)`.
 
 ## Native apps: SwiftUI and Jetpack Compose
 
@@ -226,7 +268,8 @@ Each of the six colour families (`accent`, `neutral`, `success`, `warning`,
 WCAG 2.2 AA in both themes: 4.5:1 for text, and 3:1 for control boundaries,
 focus rings and filled shapes. A change that takes a listed pair below its
 minimum fails the test. Add a pair to that file when a component starts to
-rely on a new combination.
+rely on a new combination. `brandPairs` in the same file holds the pairs a
+brand promises for tokens of its own, such as the Addressed pop colours.
 
 The check covers the token pairs it lists. It does not look at how a component
 uses them, so a component that lowers the opacity of its text can still fail.

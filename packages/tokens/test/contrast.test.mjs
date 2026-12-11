@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { composite, contrast, parseColor } from './color.mjs';
-import { pairs, TEXT, UI } from './contrast-pairs.mjs';
+import { brandPairs, pairs, TEXT, UI } from './contrast-pairs.mjs';
 
 const read = async path =>
   JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
 // Zeno's own themes, and each brand theme fully resolved: a brand must keep
-// every promise Zeno makes.
+// every promise Zeno makes, and the ones it makes for tokens of its own.
 const sets = {
   zeno: await read('../dist/tokens.json'),
   addressed: await read('../dist/themes/addressed.json'),
@@ -55,7 +55,10 @@ for (const [set, built] of Object.entries(sets)) {
       ['large text and UI boundaries 3:1', UI],
     ]) {
       test(`${set} ${theme} theme: ${label}`, () => {
-        const checked = pairs.filter(pair => pair.min === min);
+        // Zeno's pairs, and the ones this brand adds for its own tokens.
+        const checked = [...pairs, ...(brandPairs[set] ?? [])].filter(
+          pair => pair.min === min
+        );
         assert.ok(checked.length > 0);
         const results = checked.map(pair => ({
           pair,

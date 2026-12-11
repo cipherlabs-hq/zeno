@@ -7,9 +7,10 @@
 //
 // A brand lives in src/tokens/themes/<brand>/: base.json (palette steps and
 // theme-independent overrides such as radius), light.json and dark.json
-// (colour and shadow overrides). A brand may add palette families, but every
-// other token it sets must already exist in Zeno: the build stops otherwise,
-// so a brand can never invent a name a component does not read.
+// (colour and shadow overrides). A brand may add palette families, and the
+// decorative colour groups in BRAND_COLOR_GROUPS, which the Zeno stylesheet
+// never reads. Every other token it sets must already exist in Zeno: the
+// build stops otherwise, so a brand can never invent a name a part reads.
 
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -19,6 +20,14 @@ import StyleDictionary from 'style-dictionary';
 const root = dirname(fileURLToPath(import.meta.url));
 const PREFIX = 'zeno';
 const THEMES = ['light', 'dark'];
+
+// Groups under `color` that a brand may add and Zeno does not define:
+// colours for decoration and sorting (tags, avatars, chart series), not for
+// controls or status. No Zeno part reads them, so a page without the brand
+// loses nothing. Light and dark must define the same names.
+const BRAND_COLOR_GROUPS = ['pop', 'category'];
+const isBrandColor = path =>
+  BRAND_COLOR_GROUPS.some(group => path.startsWith(`color.${group}.`));
 
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 
@@ -149,12 +158,23 @@ async function buildBrand(brand) {
     const unknown = [
       ...tokenPaths(overrides[theme]),
       ...tokenPaths({ ...brandBase, palette: {} }),
-    ].filter(path => !zeno.has(path) || !known.has(path));
+    ].filter(
+      path => !isBrandColor(path) && (!zeno.has(path) || !known.has(path))
+    );
     if (unknown.length > 0) {
       throw new Error(
         `${brand} (${theme}) sets tokens Zeno does not define: ${unknown.join(', ')}`
       );
     }
+  }
+  const own = theme => tokenPaths(overrides[theme]).filter(isBrandColor);
+  if (own('light').join() !== own('dark').join()) {
+    const [light, dark] = [new Set(own('light')), new Set(own('dark'))];
+    const uneven = [...light.symmetricDifference(dark)];
+    throw new Error(
+      `${brand}: light and dark must define the same ${BRAND_COLOR_GROUPS.map(group => `color.${group}`).join(' and ')} tokens, in the same order` +
+        (uneven.length > 0 ? `. Only in one: ${uneven.join(', ')}` : '')
+    );
   }
 
   const resolved = {};
