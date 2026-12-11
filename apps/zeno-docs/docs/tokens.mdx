@@ -162,14 +162,17 @@ any colour you override against the text and backgrounds it appears with.
 ## Brand themes
 
 A brand theme is a second stylesheet that overrides Zeno's colour, shadow and
-radius tokens, and can add palette families of its own. It cannot invent other
-token names: the build stops if it sets a token Zeno does not define, so
-every element keeps working under it. Each brand is tested against the same
-contrast pairs as Zeno, in light and dark.
+radius tokens. It can add palette families of its own, and decorative colours
+under `color.pop` and `color.category`, which no part of the stylesheet
+reads. It cannot invent other token names: the build stops if it sets a token
+Zeno does not define, so every part keeps working under it. Each brand is
+tested against the same contrast pairs as Zeno, in light and dark.
 
 `@usezeno/tokens` ships one, `addressed`: the Addressed dusty rose, a warm
 ink in place of black, one hairline per theme, paper surfaces, a brick for
-danger and square-ish corners (controls 6px, cards 4px).
+danger and square-ish corners (controls 6px, cards 4px). It also has nine
+colours for tags, avatars and charts: see
+[Addressed pop colours](/pop-colours).
 
 ```js
 import '@usezeno/tokens/css';

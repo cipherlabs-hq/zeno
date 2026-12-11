@@ -31,9 +31,12 @@ const config: Config = {
         blog: false,
         theme: {
           // The Zeno tokens and stylesheet first, then the mapping onto the
-          // site theme.
+          // site theme. The Addressed theme only applies inside
+          // data-brand="addressed", which the pop colours page uses for its
+          // samples.
           customCss: [
             require.resolve('@usezeno/tokens/css'),
+            require.resolve('@usezeno/tokens/themes/addressed.css'),
             require.resolve('@usezeno/styles/css'),
             './src/css/custom.css',
           ],

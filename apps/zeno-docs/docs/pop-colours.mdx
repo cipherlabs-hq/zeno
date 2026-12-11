@@ -1,0 +1,159 @@
+---
+title: Addressed pop colours
+sidebar_label: Pop colours
+description: Nine colours in the Addressed theme for sorting and celebrating, the tokens that use them, and the rules for where they go.
+slug: /pop-colours
+---
+
+import {
+  CategorySeries,
+  PopHighlight,
+  PopPalette,
+  PopTokens,
+} from '@site/src/components/PopColours';
+
+# Addressed pop colours
+
+The Addressed theme has nine colours beside its dusty rose: berry, plum,
+peacock, marigold, coral, fern, wisteria, airmail blue and airmail red. They
+are for sorting things and for celebrating: a tag for each group of guests,
+an avatar, a series in a chart, a highlight card, confetti.
+
+They belong to the Addressed theme. Zeno's own theme does not have them, and
+no part of the Zeno stylesheet reads them, so nothing changes on a page until
+it uses one. The samples on this page are drawn with the tokens, inside
+`data-brand="addressed"`.
+
+```js
+import '@usezeno/tokens/css';
+import '@usezeno/tokens/themes/addressed.css';
+```
+
+```html
+<html data-brand="addressed"></html>
+```
+
+## How to use them
+
+- **Rose is for everything that can be pressed.** Buttons, links, the focus
+  ring and the selected item stay the accent colour. A pop colour is never a
+  button, a link or a focus ring. That is why they have no hover or pressed
+  tokens.
+- **Status keeps its own colours.** Use `success`, `warning`, `danger` and
+  `info` for what happened or what is wrong. Fern is not success and airmail
+  red is not danger.
+- **Pop colours sort and celebrate.** Tags for groups, avatars, chart series,
+  highlight cards and confetti.
+- **Use the series in order.** Give the first group `color.category.1`, the
+  second `color.category.2`, and so on. The same group then has the same
+  colour in the list, in the chart and on the seating plan.
+- **Keep them to about a tenth of the view.** About 60% paper and white, 30%
+  ink and rose, 10% pop. One highlight card on a view, not four.
+- **Never colour alone.** A tag has its label, a chart series has its name in
+  a legend or beside the bar, and an avatar has its initials. People who
+  cannot tell two of the colours apart lose nothing.
+
+## The series
+
+`color.category.1` to `color.category.9` are the nine colours in a fixed
+order. The first four are the default set: berry, plum, peacock, marigold.
+Most views need no more. The other five are for a chart with more series and
+for special moments.
+
+Each row shows a tag, an avatar and a chart bar, in the light theme and at
+night.
+
+<CategorySeries />
+
+Each entry in the series has the same five tokens. These are the first
+entry's:
+
+<PopTokens name="berry" series />
+
+| Token     | Use                                                 | Light    | Dark     |
+| --------- | --------------------------------------------------- | -------- | -------- |
+| `subtle`  | The tint behind a tag, an avatar or a card          | step 100 | step 900 |
+| `text`    | Text on the tint, or on the page                    | step 700 | step 200 |
+| `solid`   | A filled shape: a chart bar, a dot, a filled avatar | step 600 | step 400 |
+| `onSolid` | Text and icons on the solid fill                    | white    | the page |
+| `border`  | An outline around the tint                          | step 600 | step 500 |
+
+```css
+.group-tag[data-group='1'] {
+  background: var(--zeno-color-category-1-subtle);
+  color: var(--zeno-color-category-1-text);
+}
+
+.chart-bar[data-series='1'] {
+  background: var(--zeno-color-category-1-solid);
+}
+```
+
+When a view has more groups than colours, start again at 1. The label still
+tells them apart.
+
+## A colour by name
+
+`color.pop.<name>` has the same five tokens for one colour, for when the
+colour itself is the point: a peacock highlight card, a marigold ribbon. The
+names are `berry`, `plum`, `peacock`, `marigold`, `coral`, `fern`,
+`wisteria`, `airmailBlue` and `airmailRed`. In CSS the two-word names are
+hyphenated: `--zeno-color-pop-airmail-blue-solid`.
+
+<PopTokens name="peacock" />
+
+A highlight card uses `subtle` for its ground, `border` for its edge and
+`text` for the figure. The sentence under it stays in the text colour.
+
+<PopHighlight />
+
+To sort things, use the series, not a name. The series is what keeps one
+group one colour.
+
+## The ramps
+
+Each colour is a ramp of 11 steps, with the same lightness at each step as
+the rose ramp, so a step of one can stand in for the same step of another.
+The ramps are the same in both themes. Use the theme tokens above where one
+fits, so your colours follow the theme. Confetti is the place for the steps
+themselves: 500 in light and 400 at night.
+
+<PopPalette />
+
+## Contrast
+
+The contrast test checks these pairs for all nine colours, under both their
+names, in light and at night:
+
+| Pair                                                | At least |
+| --------------------------------------------------- | -------- |
+| `text` on `subtle`, the page, a surface and paper   | 4.5:1    |
+| `onSolid` on `solid`                                | 4.5:1    |
+| `solid` on `subtle`, the page, a surface and paper  | 3:1      |
+| `border` on `subtle`, the page, a surface and paper | 3:1      |
+
+Other pairs are not promised. Text in one pop colour on the tint of another
+is not checked, and neither is a ramp step you pick yourself.
+
+## Native apps
+
+The Addressed Swift and Kotlin files carry the same tokens, as one name each
+on `Colors`, and the ramps on `Palette`:
+
+```swift
+Text("Family")
+    .foregroundStyle(Zeno.color.category1Text)
+    .background(Zeno.color.category1Subtle)
+```
+
+```kotlin
+val colors = if (isSystemInDarkTheme()) Zeno.Dark else Zeno.Light
+Text("Family", color = colors.category1Text, modifier = Modifier.background(colors.category1Subtle))
+```
+
+## Tailwind
+
+The pop colours are not in `@usezeno/tokens/tailwind.css`. That file maps
+Zeno's own tokens, which every page has, and these exist only inside
+`data-brand="addressed"`. Read the variable in the class:
+`bg-(--zeno-color-category-1-subtle)`.
