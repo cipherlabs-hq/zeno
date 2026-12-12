@@ -170,7 +170,7 @@ tested against the same contrast pairs as Zeno, in light and dark.
 
 `@usezeno/tokens` ships one, `addressed`: the Addressed dusty rose, a warm
 ink in place of black, one hairline per theme, paper surfaces, a brick for
-danger and square-ish corners (controls 6px, cards 4px). It also has nine
+danger and square-ish corners (controls 6px, cards 4px). It also has six
 colours for tags, avatars and charts: see
 [Addressed pop colours](/pop-colours).
 
@@ -571,7 +571,9 @@ Kotlin file for Jetpack Compose, one pair per theme:
 
 Each file holds one type, `Zeno`, with the values this page shows: the
 colours in light and dark, the palette steps, spacing, radius, type, sizes,
-control heights, border widths, the focus ring, opacity and motion.
+control heights, border widths, the focus ring, opacity and motion. A brand's
+own colour groups, such as the [Addressed pop colours](/pop-colours), are in
+types of their own beside `Colors`.
 
 ```swift
 Text("Saved")
@@ -637,6 +639,10 @@ light and dark pairs:
 Each name becomes one identifier (`monogramSageBg`), written after Zeno's
 colours in the order given. A name that is already a Zeno colour stops the
 build.
+
+`Colors` can hold 124 colours, Zeno's 83 and yours together. A Kotlin class
+with more compiles, and then the JVM cannot load it, so the generator stops
+before writing one.
 
 ### What is left out
 

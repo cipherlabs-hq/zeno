@@ -266,47 +266,7 @@
       }
     },
     "pop": {
-      "$description": "Pop colours: for sorting and celebrating (tags, avatars, chart series, highlight cards, confetti). Never a button, link, focus ring or status.",
-      "berry": {
-        "wash": {
-          "$value": "{palette.berry.900}"
-        },
-        "subtle": {
-          "$value": "{palette.berry.900}"
-        },
-        "border": {
-          "$value": "{palette.berry.500}"
-        },
-        "solid": {
-          "$value": "{palette.berry.400}"
-        },
-        "onSolid": {
-          "$value": "{palette.warm.950}"
-        },
-        "text": {
-          "$value": "{palette.berry.200}"
-        }
-      },
-      "plum": {
-        "wash": {
-          "$value": "{palette.plum.900}"
-        },
-        "subtle": {
-          "$value": "{palette.plum.900}"
-        },
-        "border": {
-          "$value": "{palette.plum.500}"
-        },
-        "solid": {
-          "$value": "{palette.plum.400}"
-        },
-        "onSolid": {
-          "$value": "{palette.warm.950}"
-        },
-        "text": {
-          "$value": "{palette.plum.200}"
-        }
-      },
+      "$description": "Pop colours: for sorting and celebrating (tags, avatars, chart series, highlight cards, confetti). Never a button, link, focus ring or status. peacock, plum, wisteria and airmailBlue are the series; marigold and fern are held outside it, for use with care.",
       "peacock": {
         "wash": {
           "$value": "{palette.peacock.900}"
@@ -327,64 +287,24 @@
           "$value": "{palette.peacock.200}"
         }
       },
-      "marigold": {
+      "plum": {
         "wash": {
-          "$value": "{palette.marigold.900}"
+          "$value": "{palette.plum.900}"
         },
         "subtle": {
-          "$value": "{palette.marigold.900}"
+          "$value": "{palette.plum.900}"
         },
         "border": {
-          "$value": "{palette.marigold.500}"
+          "$value": "{palette.plum.500}"
         },
         "solid": {
-          "$value": "{palette.marigold.400}"
+          "$value": "{palette.plum.400}"
         },
         "onSolid": {
           "$value": "{palette.warm.950}"
         },
         "text": {
-          "$value": "{palette.marigold.200}"
-        }
-      },
-      "coral": {
-        "wash": {
-          "$value": "{palette.coral.900}"
-        },
-        "subtle": {
-          "$value": "{palette.coral.900}"
-        },
-        "border": {
-          "$value": "{palette.coral.500}"
-        },
-        "solid": {
-          "$value": "{palette.coral.400}"
-        },
-        "onSolid": {
-          "$value": "{palette.warm.950}"
-        },
-        "text": {
-          "$value": "{palette.coral.200}"
-        }
-      },
-      "fern": {
-        "wash": {
-          "$value": "{palette.fern.900}"
-        },
-        "subtle": {
-          "$value": "{palette.fern.900}"
-        },
-        "border": {
-          "$value": "{palette.fern.500}"
-        },
-        "solid": {
-          "$value": "{palette.fern.400}"
-        },
-        "onSolid": {
-          "$value": "{palette.warm.950}"
-        },
-        "text": {
-          "$value": "{palette.fern.200}"
+          "$value": "{palette.plum.200}"
         }
       },
       "wisteria": {
@@ -427,47 +347,67 @@
           "$value": "{palette.airmailBlue.200}"
         }
       },
-      "airmailRed": {
+      "marigold": {
         "wash": {
-          "$value": "{palette.airmailRed.900}"
+          "$value": "{palette.marigold.900}"
         },
         "subtle": {
-          "$value": "{palette.airmailRed.900}"
+          "$value": "{palette.marigold.900}"
         },
         "border": {
-          "$value": "{palette.airmailRed.500}"
+          "$value": "{palette.marigold.500}"
         },
         "solid": {
-          "$value": "{palette.airmailRed.400}"
+          "$value": "{palette.marigold.400}"
         },
         "onSolid": {
           "$value": "{palette.warm.950}"
         },
         "text": {
-          "$value": "{palette.airmailRed.200}"
+          "$value": "{palette.marigold.200}"
+        }
+      },
+      "fern": {
+        "wash": {
+          "$value": "{palette.fern.900}"
+        },
+        "subtle": {
+          "$value": "{palette.fern.900}"
+        },
+        "border": {
+          "$value": "{palette.fern.500}"
+        },
+        "solid": {
+          "$value": "{palette.fern.400}"
+        },
+        "onSolid": {
+          "$value": "{palette.warm.950}"
+        },
+        "text": {
+          "$value": "{palette.fern.200}"
         }
       }
     },
     "category": {
-      "$description": "The pop colours as an ordered series, for groups and chart series. Use them in order, 1 first, so the same group keeps its colour. 1 to 4 (berry, plum, peacock, marigold) are the default set.",
+      "$description": "The pop colours as an ordered series, for groups and chart series: peacock, plum, wisteria, airmailBlue. Use them in order, 1 first, so the same group keeps its colour.",
       "1": {
         "wash": {
-          "$value": "{color.pop.berry.wash}"
+          "$value": "{color.pop.peacock.wash}"
         },
         "subtle": {
-          "$value": "{color.pop.berry.subtle}"
+          "$value": "{color.pop.peacock.subtle}"
         },
         "border": {
-          "$value": "{color.pop.berry.border}"
+          "$value": "{color.pop.peacock.border}"
         },
         "solid": {
-          "$value": "{color.pop.berry.solid}"
+          "$value": "{color.pop.peacock.solid}"
         },
         "onSolid": {
-          "$value": "{color.pop.berry.onSolid}"
+          "$value": "{color.pop.peacock.onSolid}"
         },
         "text": {
-          "$value": "{color.pop.berry.text}"
+          "$value": "{color.pop.peacock.text}"
         }
       },
       "2": {
@@ -492,86 +432,6 @@
       },
       "3": {
         "wash": {
-          "$value": "{color.pop.peacock.wash}"
-        },
-        "subtle": {
-          "$value": "{color.pop.peacock.subtle}"
-        },
-        "border": {
-          "$value": "{color.pop.peacock.border}"
-        },
-        "solid": {
-          "$value": "{color.pop.peacock.solid}"
-        },
-        "onSolid": {
-          "$value": "{color.pop.peacock.onSolid}"
-        },
-        "text": {
-          "$value": "{color.pop.peacock.text}"
-        }
-      },
-      "4": {
-        "wash": {
-          "$value": "{color.pop.marigold.wash}"
-        },
-        "subtle": {
-          "$value": "{color.pop.marigold.subtle}"
-        },
-        "border": {
-          "$value": "{color.pop.marigold.border}"
-        },
-        "solid": {
-          "$value": "{color.pop.marigold.solid}"
-        },
-        "onSolid": {
-          "$value": "{color.pop.marigold.onSolid}"
-        },
-        "text": {
-          "$value": "{color.pop.marigold.text}"
-        }
-      },
-      "5": {
-        "wash": {
-          "$value": "{color.pop.coral.wash}"
-        },
-        "subtle": {
-          "$value": "{color.pop.coral.subtle}"
-        },
-        "border": {
-          "$value": "{color.pop.coral.border}"
-        },
-        "solid": {
-          "$value": "{color.pop.coral.solid}"
-        },
-        "onSolid": {
-          "$value": "{color.pop.coral.onSolid}"
-        },
-        "text": {
-          "$value": "{color.pop.coral.text}"
-        }
-      },
-      "6": {
-        "wash": {
-          "$value": "{color.pop.fern.wash}"
-        },
-        "subtle": {
-          "$value": "{color.pop.fern.subtle}"
-        },
-        "border": {
-          "$value": "{color.pop.fern.border}"
-        },
-        "solid": {
-          "$value": "{color.pop.fern.solid}"
-        },
-        "onSolid": {
-          "$value": "{color.pop.fern.onSolid}"
-        },
-        "text": {
-          "$value": "{color.pop.fern.text}"
-        }
-      },
-      "7": {
-        "wash": {
           "$value": "{color.pop.wisteria.wash}"
         },
         "subtle": {
@@ -590,7 +450,7 @@
           "$value": "{color.pop.wisteria.text}"
         }
       },
-      "8": {
+      "4": {
         "wash": {
           "$value": "{color.pop.airmailBlue.wash}"
         },
@@ -608,26 +468,6 @@
         },
         "text": {
           "$value": "{color.pop.airmailBlue.text}"
-        }
-      },
-      "9": {
-        "wash": {
-          "$value": "{color.pop.airmailRed.wash}"
-        },
-        "subtle": {
-          "$value": "{color.pop.airmailRed.subtle}"
-        },
-        "border": {
-          "$value": "{color.pop.airmailRed.border}"
-        },
-        "solid": {
-          "$value": "{color.pop.airmailRed.solid}"
-        },
-        "onSolid": {
-          "$value": "{color.pop.airmailRed.onSolid}"
-        },
-        "text": {
-          "$value": "{color.pop.airmailRed.text}"
         }
       }
     }

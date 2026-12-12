@@ -80,7 +80,7 @@ async function readTokens() {
 
 /**
  * The Addressed theme's pop colours: each ramp, its theme tokens in light and
- * dark, and its place in the category series. Read from the brand's source
+ * dark, and its place in the category series if it has one. Read from the brand's source
  * and its built theme, so the page shows what the package ships.
  */
 async function readAddressedPop() {
@@ -110,32 +110,40 @@ async function readAddressedPop() {
       light: built.light.color[group[0]][group[1]][role].value,
       dark: built.dark.color[group[0]][group[1]][role].value,
     }));
-  // "{color.pop.berry.subtle}" names the pop colour a category points at.
-  const series = Object.entries(source.color.category)
-    .filter(([key]) => !key.startsWith('$'))
-    .map(([index, group]) => ({
-      index,
-      name: /^\{color\.pop\.(\w+)\./.exec(group.subtle.$value)?.[1],
-    }));
-  return series.map(({ index, name }) => {
-    if (!name || !base.palette[name]) {
+  // "{color.pop.peacock.subtle}" names the pop colour a place in the series
+  // points at. A pop colour with no place is held outside the series.
+  const place = new Map();
+  for (const [index, group] of Object.entries(source.color.category)) {
+    if (index.startsWith('$')) continue;
+    const name = /^\{color\.pop\.(\w+)\./.exec(group.subtle.$value)?.[1];
+    if (!name || !source.color.pop[name]) {
       problems.push(`addressed: color.category.${index} is not a pop colour`);
-      return { index, name: String(name), steps: [], pop: [], category: [] };
+    } else {
+      place.set(name, index);
     }
-    return {
-      index: Number(index),
-      name,
-      steps: Object.entries(base.palette[name])
-        .filter(([step]) => !step.startsWith('$'))
-        .map(([step, token]) => ({
-          step,
-          variable: variable(['palette', name, step]),
-          value: token.$value,
-        })),
-      pop: roles(['pop', name]),
-      category: roles(['category', index]),
-    };
-  });
+  }
+  return Object.keys(source.color.pop)
+    .filter(name => !name.startsWith('$'))
+    .map(name => {
+      if (!base.palette[name]) {
+        problems.push(`addressed: color.pop.${name} has no palette.${name}`);
+        return { index: null, name, steps: [], pop: [], category: [] };
+      }
+      const index = place.get(name);
+      return {
+        index: index ? Number(index) : null,
+        name,
+        steps: Object.entries(base.palette[name])
+          .filter(([step]) => !step.startsWith('$'))
+          .map(([step, token]) => ({
+            step,
+            variable: variable(['palette', name, step]),
+            value: token.$value,
+          })),
+        pop: roles(['pop', name]),
+        category: index ? roles(['category', index]) : [],
+      };
+    });
 }
 
 // ---------------------------------------------------------------------------

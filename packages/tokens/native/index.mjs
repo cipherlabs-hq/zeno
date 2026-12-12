@@ -201,6 +201,18 @@ export function ident(segments) {
   return RESERVED.has(joined) ? `\`${joined}\`` : joined;
 }
 
+/**
+ * A name inside a brand's colour group. `color.category.1.subtle` cannot be
+ * `1Subtle`, so a name that starts with a digit takes the group's first
+ * letter: `c1Subtle`.
+ */
+const groupIdent = (group, segments) => {
+  const name = ident(segments);
+  return name.startsWith('_')
+    ? group.charAt(0).toLowerCase() + name.slice(1)
+    : name;
+};
+
 /** Spacing step "0-5" becomes "s0_5", "4" becomes "s4". */
 const spacingIdent = step => `s${String(step).replace('-', '_')}`;
 
@@ -302,22 +314,53 @@ export function nativeTokenModel({
     ).map(token => ({ ...token, value: override(token) }));
   const tail = (token, from) => token.path.slice(from);
 
-  const [light, dark] = ['light', 'dark'].map(mode =>
-    flatten(theme[mode].color).map(t => ({
-      name: ident(t.path),
-      css: `color.${t.path.join('.')}`,
-      rgba: parseColor(t.value),
-    }))
+  // A colour group Zeno does not have (the Addressed `color.pop` and
+  // `color.category`) is the brand's own. Each becomes a type of its own
+  // beside `Colors`, which keeps Zeno's shape in every theme: a JVM method
+  // takes at most 255 argument slots, and one type with every colour of a
+  // brand would pass that.
+  const ownGroups = Object.keys(theme.light.color).filter(
+    group => !group.startsWith('$') && !(group in tokens.light.color)
   );
-  if (light.map(c => c.name).join() !== dark.map(c => c.name).join()) {
-    throw new Error(`${label}: light and dark define different colour tokens`);
-  }
-  const semantic = light.map((l, i) => ({
-    name: l.name,
-    css: l.css,
-    light: l.rgba,
-    dark: dark[i].rgba,
-  }));
+  const themed = (group, name) => {
+    const [light, dark] = ['light', 'dark'].map(mode =>
+      flatten(theme[mode].color)
+        .filter(t =>
+          group ? t.path[0] === group : !ownGroups.includes(t.path[0])
+        )
+        .map(t => ({
+          name: name(t.path),
+          css: `color.${t.path.join('.')}`,
+          rgba: parseColor(t.value),
+        }))
+    );
+    if (light.map(c => c.name).join() !== dark.map(c => c.name).join()) {
+      throw new Error(
+        `${label}: light and dark define different colour tokens`
+      );
+    }
+    return light.map((l, i) => ({
+      name: l.name,
+      css: l.css,
+      light: l.rgba,
+      dark: dark[i].rgba,
+    }));
+  };
+  const semantic = themed(null, ident);
+  const groups = ownGroups.map(group => {
+    const type = capitalize(ident([group]));
+    if (!TYPE_NAME.test(type) || RESERVED_TYPES.has(type)) {
+      throw new Error(
+        `${label}: color.${group} cannot be a type named ${type} in the native files`
+      );
+    }
+    return {
+      name: ident([group]),
+      type,
+      css: `color.${group}`,
+      colors: themed(group, path => groupIdent(group, path.slice(1))),
+    };
+  });
 
   const extra = extraColorList(extraColors);
   const seen = new Set(semantic.map(c => c.name));
@@ -404,6 +447,7 @@ export function nativeTokenModel({
     version,
     brand: brand ?? null,
     semantic,
+    groups,
     extra,
     palette,
     spacing,
@@ -429,6 +473,55 @@ export function nativeTokenModel({
 // Shared wording
 
 const TYPE_NAME = /^[A-Z][A-Za-z0-9]*$/;
+
+/** The types both files already have: a brand's colour group cannot take one. */
+const RESERVED_TYPES = new Set([
+  'Colors',
+  'Light',
+  'Dark',
+  'Color',
+  'Palette',
+  'Spacing',
+  'Radius',
+  'FontSize',
+  'FontWeight',
+  'Weight',
+  'LineHeight',
+  'LetterSpacing',
+  'FontFamily',
+  'Size',
+  'ControlHeight',
+  'BorderWidth',
+  'FocusRing',
+  'Opacity',
+  'Motion',
+]);
+
+/** The most argument slots a JVM method can have, `this` included. */
+export const JVM_MAX_SLOTS = 255;
+
+/**
+ * The slots the widest method of a Kotlin data class of `count` colours
+ * takes. A Compose `Color` is a `long` on the JVM: two slots. The widest
+ * method is the synthetic `copy$default`: the instance, every colour, one
+ * `int` of flags per 32 colours, and one more object.
+ */
+export const kotlinColorSlots = count =>
+  1 + 2 * count + Math.ceil(count / 32) + 1;
+
+/**
+ * Stops before writing a Kotlin class the JVM cannot load. kotlinc compiles
+ * such a class without a word; it fails when the application loads it.
+ */
+function checkKotlinColors(typeName, count, hint) {
+  const slots = kotlinColorSlots(count);
+  if (slots > JVM_MAX_SLOTS) {
+    throw new Error(
+      `Kotlin: ${typeName} would have ${count} colours, which is ${slots} argument slots. ` +
+        `A JVM method takes at most ${JVM_MAX_SLOTS}, so the class could not be loaded. ${hint}`
+    );
+  }
+}
 const KOTLIN_PACKAGE = /^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$/;
 
 function typeNameOf(value, option) {
@@ -446,6 +539,9 @@ const summaryOf = m =>
   m.brand
     ? `The ${capitalize(m.brand)} brand on Zeno's tokens: the same values the web reads from \`--zeno-*\`.`
     : "Zeno's tokens: the same values the web reads from `--zeno-*`.";
+
+const groupOf = (m, group) =>
+  `The ${capitalize(m.brand ?? ZENO_THEME)} theme's own \`${group.css}.*\` colours`;
 
 const coloursOf = m =>
   m.extra.length > 0
@@ -533,7 +629,30 @@ ${all.map(c => `        ${c.name}: ${swiftRGBA(c.dark)}`).join(',\n')}
     static let color = Colors(
 ${all.map(c => `        ${c.name}: dynamic(light: light.${c.name}, dark: dark.${c.name})`).join(',\n')}
     )
-`;
+${m.groups
+  .map(
+    g => `
+    /// ${groupOf(m, g)}, one theme at a time.
+    /// \`${type}.${g.name}Light\`, \`${type}.${g.name}Dark\`, or \`${type}.${g.name}\` for the one that follows the appearance.
+    struct ${g.type}: Sendable {
+${g.colors.map(c => `        /// ${c.css}\n        let ${c.name}: SwiftUI.Color`).join('\n')}
+    }
+
+    static let ${g.name}Light = ${g.type}(
+${g.colors.map(c => `        ${c.name}: ${swiftRGBA(c.light)}`).join(',\n')}
+    )
+
+    static let ${g.name}Dark = ${g.type}(
+${g.colors.map(c => `        ${c.name}: ${swiftRGBA(c.dark)}`).join(',\n')}
+    )
+
+    /// Every \`${g.css}.*\` colour following the appearance (light or dark).
+    static let ${g.name} = ${g.type}(
+${g.colors.map(c => `        ${c.name}: dynamic(light: ${g.name}Light.${c.name}, dark: ${g.name}Dark.${c.name})`).join(',\n')}
+    )
+`
+  )
+  .join('')}`;
 
   const palette = `
     /// Palette steps (\`palette.*\`): fixed values, the same in light and dark. Prefer \`${type}.color\`;
@@ -673,6 +792,20 @@ export function renderKotlin(m, options = {}) {
     throw new Error(`"${packageName}" is not a Kotlin package name`);
   }
   const all = [...m.semantic, ...m.extra];
+  checkKotlinColors(
+    `${type}.Colors`,
+    all.length,
+    m.extra.length > 0
+      ? `Pass fewer extraColors (${m.extra.length} now), or keep them in a type of your own.`
+      : 'Move a colour group into a type of its own.'
+  );
+  for (const g of m.groups) {
+    checkKotlinColors(
+      `${type}.${g.type}`,
+      g.colors.length,
+      `Split ${g.css} into smaller groups.`
+    );
+  }
   const comment = headerOf(options.header, [
     `Zeno design tokens for Jetpack Compose. Generated by @usezeno/tokens ${m.version} (${sourceOf(m)}).`,
     'Do not edit: change the token in Zeno, then generate this file again.',
@@ -711,7 +844,28 @@ ${all.map(c => `        ${c.name} = ${kotlinColor(c.light)},`).join('\n')}
     val Dark = Colors(
 ${all.map(c => `        ${c.name} = ${kotlinColor(c.dark)},`).join('\n')}
     )
+${m.groups
+  .map(
+    g => `
+    /**
+     * ${groupOf(m, g)}, one theme at a time:
+     * [${g.type}Light] and [${g.type}Dark]. Pick one for the current theme.
+     */
+    @Immutable
+    data class ${g.type}(
+${g.colors.map(c => `        /** ${c.css} */\n        val ${c.name}: Color,`).join('\n')}
+    )
 
+    val ${g.type}Light = ${g.type}(
+${g.colors.map(c => `        ${c.name} = ${kotlinColor(c.light)},`).join('\n')}
+    )
+
+    val ${g.type}Dark = ${g.type}(
+${g.colors.map(c => `        ${c.name} = ${kotlinColor(c.dark)},`).join('\n')}
+    )
+`
+  )
+  .join('')}
     /**
      * Palette steps (\`palette.*\`): fixed values, the same in light and dark. Prefer the semantic
      * colours; a step is for something printed, like a stamp, that keeps its colour on a dark screen.

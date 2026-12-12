@@ -38,7 +38,19 @@ export interface NativeTokenModel {
   version: string;
   /** The brand theme, or null for Zeno's own theme. */
   brand: string | null;
+  /** Zeno's `color.*` tokens, with the theme's values: the `Colors` type. */
   semantic: NativeThemedColor[];
+  /**
+   * The colour groups only this brand has, such as `color.pop`. Each is a
+   * type of its own beside `Colors`: `Pop`, with `PopLight` and `PopDark`
+   * in Kotlin, and `popLight`, `popDark` and `pop` in Swift.
+   */
+  groups: {
+    name: string;
+    type: string;
+    css: string;
+    colors: NativeThemedColor[];
+  }[];
   extra: NativeThemedColor[];
   palette: { name: string; css: string; rgba: NativeColor }[];
   spacing: { name: string; step: string; px: number }[];
@@ -103,6 +115,16 @@ export interface WriteNativeTokenResult extends NativeTokenFiles {
 }
 
 /** The themes that can be generated: "zeno", then every brand theme. */
+/** The most argument slots a JVM method can have, `this` included: 255. */
+export declare const JVM_MAX_SLOTS: 255;
+
+/**
+ * The argument slots the widest method of a Kotlin data class of `count`
+ * colours takes. `renderKotlin` throws when a type would pass
+ * `JVM_MAX_SLOTS`, because the JVM could not load it.
+ */
+export declare function kotlinColorSlots(count: number): number;
+
 export declare function listNativeThemes(): string[];
 
 /** Reads this package's built tokens for a theme and builds the model. */
