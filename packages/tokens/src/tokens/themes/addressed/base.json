@@ -1,44 +1,44 @@
 {
   "palette": {
     "$type": "color",
-    "rose": {
-      "$description": "Addressed dusty rose. 600 (#a65a65) is the brand colour.",
+    "bordeaux": {
+      "$description": "Bordeaux, the Addressed action colour. 600 (#6e1f2e) is the brand colour: buttons, links, the focus ring and the selected item.",
       "50": {
-        "$value": "#fcf6f7"
+        "$value": "#fbf5f3"
       },
       "100": {
-        "$value": "#f6e3e6"
+        "$value": "#f4e6e3"
       },
       "200": {
-        "$value": "#ebc7ce"
+        "$value": "#e6c7c6"
       },
       "300": {
-        "$value": "#dfaab4"
+        "$value": "#d3a1a5"
       },
       "400": {
-        "$value": "#d48d99"
+        "$value": "#b8737c"
       },
       "500": {
-        "$value": "#c57b85"
+        "$value": "#94404f"
       },
       "600": {
-        "$value": "#a65a65"
+        "$value": "#6e1f2e"
       },
       "700": {
-        "$value": "#914652"
+        "$value": "#5b1826"
       },
       "800": {
-        "$value": "#78303c"
+        "$value": "#47121e"
       },
       "900": {
-        "$value": "#611d28"
+        "$value": "#340c16"
       },
       "950": {
-        "$value": "#3d0b12"
+        "$value": "#20060c"
       }
     },
     "warm": {
-      "$description": "Warm neutrals toward the Addressed ink (#2b2326). Each step has the luminance of the matching Zeno gray, so contrast between steps carries over.",
+      "$description": "Warm neutrals. Each step has the luminance of the matching Zeno gray, so contrast between steps carries over. ink and paper are the Addressed ink (#221418) and its ivory ground.",
       "0": {
         "$value": "#ffffff"
       },
@@ -88,12 +88,12 @@
         "$value": "#1a1617"
       },
       "ink": {
-        "$value": "#2b2326",
+        "$value": "#221418",
         "$description": "The Addressed ink: text, inverse surfaces and the shadow tint."
       },
       "paper": {
-        "$value": "#fbf7f4",
-        "$description": "Addressed paper."
+        "$value": "#f7f2ea",
+        "$description": "Addressed ivory: the page ground."
       }
     },
     "sage": {
@@ -241,7 +241,7 @@
       }
     },
     "peacock": {
-      "$description": "Pop colour 1 of the series: a peacock teal. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour 1 of the series: a peacock teal. For sorting and celebrating, not for controls or status. Eleven steps on one lightness scale, so a step of one colour can stand in for the same step of another.",
       "50": {
         "$value": "#f0fafa"
       },
@@ -277,7 +277,7 @@
       }
     },
     "plum": {
-      "$description": "Pop colour 2 of the series: a red-violet plum. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour 2 of the series: a red-violet plum. For sorting and celebrating, not for controls or status. Eleven steps on one lightness scale, so a step of one colour can stand in for the same step of another.",
       "50": {
         "$value": "#fdf5fd"
       },
@@ -313,7 +313,7 @@
       }
     },
     "wisteria": {
-      "$description": "Pop colour 3 of the series: a wisteria violet. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour 3 of the series: a wisteria violet. For sorting and celebrating, not for controls or status. Eleven steps on one lightness scale, so a step of one colour can stand in for the same step of another.",
       "50": {
         "$value": "#f8f6ff"
       },
@@ -349,7 +349,7 @@
       }
     },
     "airmailBlue": {
-      "$description": "Pop colour 4 of the series: the blue of an airmail envelope border. Decoration only; never an interactive colour. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour 4 of the series: the blue of an airmail envelope border. Decoration only; never an interactive colour. For sorting and celebrating, not for controls or status. Eleven steps on one lightness scale, so a step of one colour can stand in for the same step of another.",
       "50": {
         "$value": "#f4f8fe"
       },
@@ -385,7 +385,7 @@
       }
     },
     "marigold": {
-      "$description": "Pop colour, held outside the series: a marigold gold. Use with care, and never beside gold numbers. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour, held outside the series: a marigold gold. Use with care, and never beside color.figure.text or the guests area tint. For sorting and celebrating, not for controls or status. Eleven steps on one lightness scale, so a step of one colour can stand in for the same step of another.",
       "50": {
         "$value": "#fef7ed"
       },
@@ -421,7 +421,7 @@
       }
     },
     "fern": {
-      "$description": "Pop colour, held outside the series: a fern green, brighter than sage. Use with care, and never beside a sage tint or success. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour, held outside the series: a fern green, brighter than sage. Use with care, and never beside the site area tint or success. For sorting and celebrating, not for controls or status. Eleven steps on one lightness scale, so a step of one colour can stand in for the same step of another.",
       "50": {
         "$value": "#f2faf4"
       },
@@ -476,15 +476,13 @@
   "font": {
     "family": {
       "$type": "fontFamily",
+      "sans": {
+        "$value": ["futura-pt", "Jost", "system-ui", "sans-serif"],
+        "$description": "One face for Addressed: Futura PT, then Jost. Zeno ships neither. On the web, load Futura PT from your own Adobe Fonts kit and self-host Jost as the fallback; native apps bundle Jost."
+      },
       "serif": {
-        "$value": [
-          "Newsreader",
-          "Georgia",
-          "Cambria",
-          "Times New Roman",
-          "serif"
-        ],
-        "$description": "Newsreader, by owner decision. Load @usezeno/fonts/newsreader.css (and newsreader-italic.css where names or one-word emphasis need it)."
+        "$value": "{font.family.sans}",
+        "$description": "Addressed has no serif: the display slot uses the one face in every register."
       }
     }
   }

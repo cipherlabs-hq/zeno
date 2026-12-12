@@ -162,17 +162,18 @@ any colour you override against the text and backgrounds it appears with.
 ## Brand themes
 
 A brand theme is a second stylesheet that overrides Zeno's colour, shadow and
-radius tokens. It can add palette families of its own, and decorative colours
-under `color.pop` and `color.category`, which no part of the stylesheet
-reads. It cannot invent other token names: the build stops if it sets a token
+radius tokens. It can add palette families of its own, and colours of its own
+in a few named groups (`color.pop`, `color.category`, `color.figure`,
+`color.support` and `color.group`), which no part of the stylesheet reads. It cannot invent other token names: the build stops if it sets a token
 Zeno does not define, so every part keeps working under it. Each brand is
 tested against the same contrast pairs as Zeno, in light and dark.
 
-`@usezeno/tokens` ships one, `addressed`: the Addressed dusty rose, a warm
-ink in place of black, one hairline per theme, paper surfaces, a brick for
-danger and square-ish corners (controls 6px, cards 4px). It also has six
-colours for tags, avatars and charts: see
-[Addressed pop colours](/pop-colours).
+`@usezeno/tokens` ships one, `addressed`: bordeaux for everything that can
+be pressed, champagne gold for numbers, an ivory page under white sheets, a
+warm ink in place of black, a brick for danger, one face (Futura PT, then
+Jost) and square-ish corners (controls 6px, cards 4px). Its colours and
+their rules are on the [Addressed theme](/addressed) page, and its six
+colours for tags, avatars and charts on [Pop colours](/pop-colours).
 
 ```js
 import '@usezeno/tokens/css';
@@ -276,11 +277,12 @@ element:
 <body data-brand="addressed" data-register="editorial" data-theme="dark"></body>
 ```
 
-Headlines stay in the display serif (Newsreader in the Addressed brand), the
-background is the dark paper (`--zeno-color-background-paper`: warm
-near-black `#1f1a1c` in Addressed, not pure black, which reads better beside
-photography), text is light ink with greys for secondary and tertiary text,
-and the brand accent (rose in Addressed) is the only colour. Guest pages keep
+Headlines stay in the display slot (the brand's one face in Addressed, which
+has no serif), the background is the dark paper
+(`--zeno-color-background-paper`: warm near-black `#1a1115` in Addressed, not
+pure black, which reads better beside photography), text is light ink with
+greys for secondary and tertiary text, and the brand accent (bordeaux in
+Addressed) is the only colour. Guest pages keep
 `data-theme="light"`.
 
 The contrast test checks the editorial pairs on paper in every theme and
@@ -301,7 +303,7 @@ CDN, and `@usezeno/tokens` stays small.
 | -------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `@usezeno/fonts/css`                   | IBM Plex Sans (variable, 100 to 700) and Plex Mono 400 and 500, Latin and Latin Extended |
 | `@usezeno/fonts/ibm-plex-serif.css`    | IBM Plex Serif 300, 400 and 400 italic                                                   |
-| `@usezeno/fonts/newsreader.css`        | Newsreader roman, variable weight and optical size, Latin only (the Addressed serif)     |
+| `@usezeno/fonts/newsreader.css`        | Newsreader roman, variable weight and optical size, Latin only                           |
 | `@usezeno/fonts/newsreader-italic.css` | Newsreader italic, on its own, for pages that need it                                    |
 
 Every face uses `font-display: swap` and a `unicode-range`, so a browser

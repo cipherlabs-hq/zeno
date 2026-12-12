@@ -22,10 +22,11 @@ const PREFIX = 'zeno';
 const THEMES = ['light', 'dark'];
 
 // Groups under `color` that a brand may add and Zeno does not define:
-// colours for decoration and sorting (tags, avatars, chart series), not for
-// controls or status. No Zeno part reads them, so a page without the brand
+// colours for decoration and sorting (tags, avatars, chart series, the tint
+// of an area, a colour for numbers, a supporting tint), not for controls or
+// status. No Zeno part reads them, so a page without the brand
 // loses nothing. Light and dark must define the same names.
-const BRAND_COLOR_GROUPS = ['pop', 'category'];
+const BRAND_COLOR_GROUPS = ['pop', 'category', 'figure', 'support', 'group'];
 const isBrandColor = path =>
   BRAND_COLOR_GROUPS.some(group => path.startsWith(`color.${group}.`));
 
