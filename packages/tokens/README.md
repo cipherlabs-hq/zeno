@@ -55,7 +55,7 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
   build (`build-themes.mjs`) stops if it sets any other name Zeno does not
   define, and the contrast test runs every pair against the brand too.
   `dist/themes/<brand>.json` holds its resolved light and dark colours.
-- The Addressed theme has nine pop colours: see
+- The Addressed theme has six pop colours: see
   [Addressed pop colours](#addressed-pop-colours).
 - `data-register="app"` is the dense tool register, at Linear's density in
   IBM Plex Sans: a 13px body on a 19.5px line at -0.01em, 12px details on a
@@ -74,10 +74,11 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
 
 ## Addressed pop colours
 
-The Addressed theme adds nine colours for sorting and celebrating: tags,
-avatars, chart series, highlight cards and confetti. They are `berry`, `plum`,
-`peacock`, `marigold`, `coral`, `fern`, `wisteria`, `airmailBlue` and
-`airmailRed`. Only the Addressed theme has them; Zeno's own theme does not.
+The Addressed theme adds six colours for sorting and celebrating: tags,
+avatars, chart series, highlight cards and confetti. Four are a series, in
+this order: `peacock`, `plum`, `wisteria`, `airmailBlue`. Two are held
+outside it, for use with care: `marigold` and `fern`. Only the Addressed
+theme has them; Zeno's own theme does not.
 
 | Token                         | CSS                                   | Light             | Dark              |
 | ----------------------------- | ------------------------------------- | ----------------- | ----------------- |
@@ -88,7 +89,7 @@ avatars, chart series, highlight cards and confetti. They are `berry`, `plum`,
 | `color.pop.<name>.solid`      | `--zeno-color-pop-<name>-solid`       | step 600          | step 400          |
 | `color.pop.<name>.onSolid`    | `--zeno-color-pop-<name>-on-solid`    | white             | the page          |
 | `color.pop.<name>.border`     | `--zeno-color-pop-<name>-border`      | step 600          | step 500          |
-| `color.category.1` to `.9`    | `--zeno-color-category-1-subtle`, ... | as its pop colour | as its pop colour |
+| `color.category.1` to `.4`    | `--zeno-color-category-1-subtle`, ... | as its pop colour | as its pop colour |
 
 In CSS a two-word name is hyphenated: `--zeno-color-pop-airmail-blue-solid`.
 In Swift and Kotlin they are in two types of their own, `Pop` and `Category`,
@@ -96,19 +97,22 @@ beside `Colors`:
 
 |              | Swift                                | Kotlin                               |
 | ------------ | ------------------------------------ | ------------------------------------ |
-| A pop colour | `Zeno.pop.berrySubtle`               | `Zeno.PopLight.berrySubtle`          |
+| A pop colour | `Zeno.pop.peacockSubtle`             | `Zeno.PopLight.peacockSubtle`        |
 | One theme    | `Zeno.popLight`, `Zeno.popDark`      | `Zeno.PopLight`, `Zeno.PopDark`      |
 | The series   | `Zeno.category.c1Subtle`             | `Zeno.CategoryLight.c1Subtle`        |
 | One theme    | `Zeno.categoryLight`, `categoryDark` | `Zeno.CategoryLight`, `CategoryDark` |
 | A ramp step  | `Zeno.Palette.airmailBlue600`        | `Zeno.Palette.airmailBlue600`        |
 
 `Zeno.pop` and `Zeno.category` follow the appearance, as `Zeno.color` does. In
-the series a name starts with `c` and the number: `c1Wash` to `c9Text`.
+the series a name starts with `c` and the number: `c1Wash` to `c4Text`.
 
-`color.category.1` to `.9` are the same colours in a fixed order: berry, plum,
-peacock, marigold, then coral, fern, wisteria, airmail blue and airmail red.
-Give the first group `1`, the second `2`, and so on, so a group keeps its
-colour everywhere. The first four are the default set.
+`color.category.1` to `.4` are the series: peacock, plum, wisteria, airmail
+blue. Give the first group `1`, the second `2`, and so on, so a group keeps
+its colour everywhere. With more than four groups, start again at 1.
+
+`marigold` and `fern` have ramps and `color.pop` tokens and no place in the
+series. Marigold never goes beside gold numbers or another gold. Fern never
+goes beside a sage tint or `success`.
 
 `wash` is the ground of a highlight card, lighter than `subtle` in the light
 theme. A card is `wash` with a `border` edge, `text` for its figure and the
@@ -117,12 +121,20 @@ on the wash and on the page.
 
 The rules, which the tests hold where they can:
 
-- The accent (rose) is the colour of everything that can be pressed. A pop
-  colour is never a button, a link or a focus ring, so they have no hover or
+- The brand's action colour is for everything that can be pressed. No pop
+  colour is ever a button, a link or a focus ring, so they have no hover or
   pressed tokens.
 - Status stays with `success`, `warning`, `danger` and `info`.
+- Pop colours sort and celebrate. Use the series in order.
+- A little goes far: most of a view is paper, white, ink and the accent.
 - Never colour alone: a tag has its label, a chart series has its name.
-- About 60% paper and white, 30% ink and accent, 10% pop.
+
+A brand's own tints for its areas or sections (Addressed has four) are
+separate from these, and are not Zeno tokens.
+
+Version 0.4.0 also had `berry`, `coral` and `airmailRed`, and a series of
+nine in another order. Those three colours and `color.category.5` to `.9`
+were removed.
 
 They are not in `tailwind.css`. That file maps Zeno's own tokens, which every
 page has, and these exist only under `data-brand="addressed"`. With Tailwind,

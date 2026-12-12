@@ -240,80 +240,8 @@
         "$value": "#141c25"
       }
     },
-    "berry": {
-      "$description": "Pop colour 1 of the default four: a bright berry pink. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
-      "50": {
-        "$value": "#fef5f8"
-      },
-      "100": {
-        "$value": "#fedfe8"
-      },
-      "200": {
-        "$value": "#fdbdd1"
-      },
-      "300": {
-        "$value": "#f998ba"
-      },
-      "400": {
-        "$value": "#f273a4"
-      },
-      "500": {
-        "$value": "#e75893"
-      },
-      "600": {
-        "$value": "#c33574"
-      },
-      "700": {
-        "$value": "#a62661"
-      },
-      "800": {
-        "$value": "#84184b"
-      },
-      "900": {
-        "$value": "#651038"
-      },
-      "950": {
-        "$value": "#3e0520"
-      }
-    },
-    "plum": {
-      "$description": "Pop colour 2 of the default four: a red-violet plum. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
-      "50": {
-        "$value": "#fdf5fd"
-      },
-      "100": {
-        "$value": "#f4e1f5"
-      },
-      "200": {
-        "$value": "#e8c4e9"
-      },
-      "300": {
-        "$value": "#d8a1da"
-      },
-      "400": {
-        "$value": "#ca83ce"
-      },
-      "500": {
-        "$value": "#bd6dc2"
-      },
-      "600": {
-        "$value": "#9c4da1"
-      },
-      "700": {
-        "$value": "#843d88"
-      },
-      "800": {
-        "$value": "#6a306e"
-      },
-      "900": {
-        "$value": "#512354"
-      },
-      "950": {
-        "$value": "#301132"
-      }
-    },
     "peacock": {
-      "$description": "Pop colour 3 of the default four: a peacock teal. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour 1 of the series: a peacock teal. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
       "50": {
         "$value": "#f0fafa"
       },
@@ -348,116 +276,44 @@
         "$value": "#002628"
       }
     },
-    "marigold": {
-      "$description": "Pop colour 4 of the default four: a marigold gold. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+    "plum": {
+      "$description": "Pop colour 2 of the series: a red-violet plum. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
       "50": {
-        "$value": "#fef7ed"
+        "$value": "#fdf5fd"
       },
       "100": {
-        "$value": "#f5e6d1"
+        "$value": "#f4e1f5"
       },
       "200": {
-        "$value": "#e9cda4"
+        "$value": "#e8c4e9"
       },
       "300": {
-        "$value": "#e7bc78"
+        "$value": "#d8a1da"
       },
       "400": {
-        "$value": "#dba23e"
+        "$value": "#ca83ce"
       },
       "500": {
-        "$value": "#cd8f03"
+        "$value": "#bd6dc2"
       },
       "600": {
-        "$value": "#9b6b00"
+        "$value": "#9c4da1"
       },
       "700": {
-        "$value": "#7d5601"
+        "$value": "#843d88"
       },
       "800": {
-        "$value": "#654400"
+        "$value": "#6a306e"
       },
       "900": {
-        "$value": "#4c3300"
+        "$value": "#512354"
       },
       "950": {
-        "$value": "#2d1c00"
-      }
-    },
-    "coral": {
-      "$description": "Pop colour: a warm coral. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
-      "50": {
-        "$value": "#fff5f3"
-      },
-      "100": {
-        "$value": "#ffe1da"
-      },
-      "200": {
-        "$value": "#fcc2b6"
-      },
-      "300": {
-        "$value": "#ffa694"
-      },
-      "400": {
-        "$value": "#f8846e"
-      },
-      "500": {
-        "$value": "#ed6c55"
-      },
-      "600": {
-        "$value": "#c94b35"
-      },
-      "700": {
-        "$value": "#a73623"
-      },
-      "800": {
-        "$value": "#842516"
-      },
-      "900": {
-        "$value": "#651b0e"
-      },
-      "950": {
-        "$value": "#3e0c05"
-      }
-    },
-    "fern": {
-      "$description": "Pop colour: a fern green, brighter than sage. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
-      "50": {
-        "$value": "#f2faf4"
-      },
-      "100": {
-        "$value": "#ddeedf"
-      },
-      "200": {
-        "$value": "#bbdcc1"
-      },
-      "300": {
-        "$value": "#96c9a0"
-      },
-      "400": {
-        "$value": "#72b781"
-      },
-      "500": {
-        "$value": "#57a86b"
-      },
-      "600": {
-        "$value": "#33844a"
-      },
-      "700": {
-        "$value": "#1f6b37"
-      },
-      "800": {
-        "$value": "#1a592e"
-      },
-      "900": {
-        "$value": "#124321"
-      },
-      "950": {
-        "$value": "#062710"
+        "$value": "#301132"
       }
     },
     "wisteria": {
-      "$description": "Pop colour: a wisteria violet. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour 3 of the series: a wisteria violet. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
       "50": {
         "$value": "#f8f6ff"
       },
@@ -493,7 +349,7 @@
       }
     },
     "airmailBlue": {
-      "$description": "Pop colour: the blue of an airmail envelope border. Decoration only; never an interactive colour. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "$description": "Pop colour 4 of the series: the blue of an airmail envelope border. Decoration only; never an interactive colour. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
       "50": {
         "$value": "#f4f8fe"
       },
@@ -528,40 +384,76 @@
         "$value": "#042041"
       }
     },
-    "airmailRed": {
-      "$description": "Pop colour: the red of an airmail envelope border. Decoration only; never danger. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+    "marigold": {
+      "$description": "Pop colour, held outside the series: a marigold gold. Use with care, and never beside gold numbers. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
       "50": {
-        "$value": "#fef6f5"
+        "$value": "#fef7ed"
       },
       "100": {
-        "$value": "#ffe0dd"
+        "$value": "#f5e6d1"
       },
       "200": {
-        "$value": "#ffc0ba"
+        "$value": "#e9cda4"
       },
       "300": {
-        "$value": "#fd968e"
+        "$value": "#e7bc78"
       },
       "400": {
-        "$value": "#f8706a"
+        "$value": "#dba23e"
       },
       "500": {
-        "$value": "#ee5451"
+        "$value": "#cd8f03"
       },
       "600": {
-        "$value": "#c82f33"
+        "$value": "#9b6b00"
       },
       "700": {
-        "$value": "#ab1f25"
+        "$value": "#7d5601"
       },
       "800": {
-        "$value": "#8b151b"
+        "$value": "#654400"
       },
       "900": {
-        "$value": "#6b0e13"
+        "$value": "#4c3300"
       },
       "950": {
-        "$value": "#420407"
+        "$value": "#2d1c00"
+      }
+    },
+    "fern": {
+      "$description": "Pop colour, held outside the series: a fern green, brighter than sage. Use with care, and never beside a sage tint or success. For sorting and celebrating, not for controls or status. Same lightness steps as rose.",
+      "50": {
+        "$value": "#f2faf4"
+      },
+      "100": {
+        "$value": "#ddeedf"
+      },
+      "200": {
+        "$value": "#bbdcc1"
+      },
+      "300": {
+        "$value": "#96c9a0"
+      },
+      "400": {
+        "$value": "#72b781"
+      },
+      "500": {
+        "$value": "#57a86b"
+      },
+      "600": {
+        "$value": "#33844a"
+      },
+      "700": {
+        "$value": "#1f6b37"
+      },
+      "800": {
+        "$value": "#1a592e"
+      },
+      "900": {
+        "$value": "#124321"
+      },
+      "950": {
+        "$value": "#062710"
       }
     }
   },

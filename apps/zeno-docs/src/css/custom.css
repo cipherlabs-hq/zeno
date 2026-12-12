@@ -584,11 +584,6 @@ html[data-theme='dark'] .site-lockup--dark {
   }
 }
 
-/* A token name stays on one line; the table scrolls instead. */
-.pop-token {
-  white-space: nowrap;
-}
-
 /* The page of one theme, with a swatch on it. */
 .pop-ground {
   background: var(--zeno-color-background-page);

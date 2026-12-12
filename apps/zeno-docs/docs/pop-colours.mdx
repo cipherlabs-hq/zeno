@@ -1,7 +1,7 @@
 ---
 title: Addressed pop colours
 sidebar_label: Pop colours
-description: Nine colours in the Addressed theme for sorting and celebrating, the tokens that use them, and the rules for where they go.
+description: Six colours in the Addressed theme for sorting and celebrating, the tokens that use them, and the rules for where they go.
 slug: /pop-colours
 ---
 
@@ -14,10 +14,13 @@ import {
 
 # Addressed pop colours
 
-The Addressed theme has nine colours beside its dusty rose: berry, plum,
-peacock, marigold, coral, fern, wisteria, airmail blue and airmail red. They
-are for sorting things and for celebrating: a tag for each group of guests,
-an avatar, a series in a chart, a highlight card, confetti.
+The Addressed theme has six colours beside its brand colour: peacock, plum,
+wisteria, airmail blue, marigold and fern. They are for sorting things and
+for celebrating: a tag for each group of guests, an avatar, a series in a
+chart, a highlight card, confetti.
+
+Four of them make a series, in a fixed order. The other two, marigold and
+fern, are held outside it: see [Held colours](#held-colours).
 
 They belong to the Addressed theme. Zeno's own theme does not have them, and
 no part of the Zeno stylesheet reads them, so nothing changes on a page until
@@ -35,30 +38,32 @@ import '@usezeno/tokens/themes/addressed.css';
 
 ## How to use them
 
-- **Rose is for everything that can be pressed.** Buttons, links, the focus
-  ring and the selected item stay the accent colour. A pop colour is never a
-  button, a link or a focus ring. That is why they have no hover or pressed
-  tokens.
+- **The brand's action colour is for everything that can be pressed.**
+  Buttons, links, the focus ring and the selected item stay the accent
+  colour. No pop colour is ever a button, a link or a focus ring. That is
+  why they have no hover or pressed tokens.
 - **Status keeps its own colours.** Use `success`, `warning`, `danger` and
-  `info` for what happened or what is wrong. Fern is not success and airmail
-  red is not danger.
+  `info` for what happened or what is wrong. Fern is not success.
 - **Pop colours sort and celebrate.** Tags for groups, avatars, chart series,
-  highlight cards and confetti.
+  highlight cards and confetti, inside a view.
 - **Use the series in order.** Give the first group `color.category.1`, the
   second `color.category.2`, and so on. The same group then has the same
   colour in the list, in the chart and on the seating plan.
-- **Keep them to about a tenth of the view.** About 60% paper and white, 30%
-  ink and rose, 10% pop. One highlight card on a view, not four.
+- **A little goes far.** Most of a view is paper, white, ink and the accent.
+  One highlight card on a view, not four.
 - **Never colour alone.** A tag has its label, a chart series has its name in
   a legend or beside the bar, and an avatar has its initials. People who
   cannot tell two of the colours apart lose nothing.
 
+A brand's own tints for its areas or sections are a separate thing. Addressed
+has four, one for each area of the app, and they are not Zeno tokens. A pop
+colour does not stand in for one of them, and they are not part of the
+series.
+
 ## The series
 
-`color.category.1` to `color.category.9` are the nine colours in a fixed
-order. The first four are the default set: berry, plum, peacock, marigold.
-Most views need no more. The other five are for a chart with more series and
-for special moments.
+`color.category.1` to `color.category.4` are four colours in a fixed order:
+peacock, plum, wisteria, airmail blue.
 
 Each row shows a tag, an avatar and a chart bar, in the light theme and at
 night.
@@ -68,7 +73,7 @@ night.
 Each entry in the series has the same six tokens. These are the first
 entry's:
 
-<PopTokens name="berry" series />
+<PopTokens name="peacock" series />
 
 | Token     | Use                                                 | Light    | Dark     |
 | --------- | --------------------------------------------------- | -------- | -------- |
@@ -90,16 +95,16 @@ entry's:
 }
 ```
 
-When a view has more groups than colours, start again at 1. The label still
+When a view has more than four groups, start again at 1. The label still
 tells them apart.
 
 ## A colour by name
 
 `color.pop.<name>` has the same six tokens for one colour, for when the
-colour itself is the point: a peacock highlight card, a marigold ribbon. The
-names are `berry`, `plum`, `peacock`, `marigold`, `coral`, `fern`,
-`wisteria`, `airmailBlue` and `airmailRed`. In CSS the two-word names are
-hyphenated: `--zeno-color-pop-airmail-blue-solid`.
+colour itself is the point: a peacock highlight card, a wisteria ribbon. The
+names are `peacock`, `plum`, `wisteria`, `airmailBlue`, `marigold` and
+`fern`. In CSS the two-word name is hyphenated:
+`--zeno-color-pop-airmail-blue-solid`.
 
 <PopTokens name="peacock" />
 
@@ -114,10 +119,24 @@ only.
 To sort things, use the series, not a name. The series is what keeps one
 group one colour.
 
+## Held colours
+
+Marigold and fern have ramps and `color.pop.marigold` and `color.pop.fern`,
+and no place in the series. Use them with care:
+
+- **Marigold** sits close to a gold. Never put it beside gold numbers or any
+  other gold the brand uses, where it reads as the same colour done wrong.
+- **Fern** sits close to sage. Never put it beside a sage tint, such as the
+  tint of a group or section, or beside `success`.
+
+Reach for one when a moment needs its own colour and none of the four will
+do, such as a single illustration or one highlight card.
+
 ## The ramps
 
 Each colour is a ramp of 11 steps, with the same lightness at each step as
-the rose ramp, so a step of one can stand in for the same step of another.
+the theme's rose ramp, so a step of one can stand in for the same step of
+another.
 The ramps are the same in both themes. Use the theme tokens above where one
 fits, so your colours follow the theme. Confetti is the place for the steps
 themselves: 500 in light and 400 at night.
@@ -126,7 +145,7 @@ themselves: 500 in light and 400 at night.
 
 ## Contrast
 
-The contrast test checks these pairs for all nine colours, under both their
+The contrast test checks these pairs for all six colours, under both their
 names, in light and at night:
 
 | Pair                                                        | At least |
@@ -147,15 +166,15 @@ their own, `Pop` and `Category`, beside `Colors`. The ramps are on `Palette`.
 
 |              | Swift                                     | Kotlin                                    |
 | ------------ | ----------------------------------------- | ----------------------------------------- |
-| A pop colour | `Zeno.pop.berrySubtle`                    | `Zeno.PopLight.berrySubtle`               |
+| A pop colour | `Zeno.pop.peacockSubtle`                  | `Zeno.PopLight.peacockSubtle`             |
 | One theme    | `Zeno.popLight`, `Zeno.popDark`           | `Zeno.PopLight`, `Zeno.PopDark`           |
 | The series   | `Zeno.category.c1Subtle`                  | `Zeno.CategoryLight.c1Subtle`             |
 | One theme    | `Zeno.categoryLight`, `Zeno.categoryDark` | `Zeno.CategoryLight`, `Zeno.CategoryDark` |
-| A ramp step  | `Zeno.Palette.berry600`                   | `Zeno.Palette.berry600`                   |
+| A ramp step  | `Zeno.Palette.peacock600`                 | `Zeno.Palette.peacock600`                 |
 
 In Swift, `Zeno.pop` and `Zeno.category` follow the appearance, as
 `Zeno.color` does. In the series a name starts with `c` and the number:
-`c1Wash`, `c1Subtle`, up to `c9Text`.
+`c1Wash`, `c1Subtle`, up to `c4Text`.
 
 ```swift
 Text("Family")
@@ -170,8 +189,17 @@ Text("Family", color = category.c1Text, modifier = Modifier.background(category.
 
 They are not in `Colors` because a Kotlin class can hold only so many
 colours before the JVM refuses to load it. In version 0.4.0 they were in
-`Colors` (`popBerrySubtle`, `category1Subtle`), and the Kotlin file for the
-Addressed theme could not be loaded. Use 0.4.1 or later.
+`Colors` (`popPeacockSubtle`, `category1Subtle`), and the Kotlin file for the
+Addressed theme could not be loaded. Use 0.5.0 or later.
+
+## Changed since 0.4.0
+
+Version 0.4.0 had nine colours and a series of nine. Three colours were
+removed: `berry`, `coral` and `airmailRed`, with their ramps and their
+`color.pop` tokens. Beside a deep red brand colour they read as a second
+brand colour or as an error. The series is now four, in a new order, and
+`color.category.5` to `.9` were removed. `color.category.1` to `.4` point at
+different colours than they did in 0.4.0.
 
 ## Tailwind
 

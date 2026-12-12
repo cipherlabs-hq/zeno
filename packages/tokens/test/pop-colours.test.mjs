@@ -1,5 +1,6 @@
-// The Addressed pop colours: nine palette families, `color.pop.<name>` to use
-// one by name and `color.category.1` to `.9` to use them in a fixed order.
+// The Addressed pop colours: six palette families, `color.pop.<name>` to use
+// one by name, and `color.category.1` to `.4` to use four of them in a fixed
+// order. Two more are held outside the series, and three were retired.
 // Checks that every output carries them, that the order holds, and that no
 // control or status colour ever points at one. Their contrast is checked with
 // the other pairs, in contrast.test.mjs.
@@ -8,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { generateNativeTokens } from '../native/index.mjs';
-import { POP } from './contrast-pairs.mjs';
+import { HELD, POP, RETIRED, SERIES } from './contrast-pairs.mjs';
 
 const text = path => readFile(new URL(path, import.meta.url), 'utf8');
 const json = async path => JSON.parse(await text(path));
@@ -28,7 +29,7 @@ const steps = family =>
   Object.keys(source.base.palette[family]).filter(key => !key.startsWith('$'));
 
 test('each pop colour is a ramp with the same steps as rose', () => {
-  assert.equal(POP.length, 9);
+  assert.equal(POP.length, 6);
   for (const name of POP) {
     assert.deepEqual(steps(name), steps('rose'), name);
     for (const step of steps(name)) {
@@ -46,7 +47,7 @@ test('light and dark give every pop colour and category the same six tokens', ()
     assert.deepEqual(Object.keys(built[theme].color.pop), POP, theme);
     assert.deepEqual(
       Object.keys(built[theme].color.category),
-      POP.map((_, index) => String(index + 1)),
+      SERIES.map((_, index) => String(index + 1)),
       theme
     );
     for (const group of [
@@ -59,10 +60,16 @@ test('light and dark give every pop colour and category the same six tokens', ()
 });
 
 test('the category series is the pop colours in their fixed order', () => {
-  // berry, plum, peacock and marigold are the default four, in that order.
-  assert.deepEqual(POP.slice(0, 4), ['berry', 'plum', 'peacock', 'marigold']);
+  assert.deepEqual(SERIES, ['peacock', 'plum', 'wisteria', 'airmailBlue']);
+  // Held colours are pop colours, and never part of the series.
+  assert.deepEqual(HELD, ['marigold', 'fern']);
   for (const theme of ['light', 'dark']) {
-    POP.forEach((name, index) => {
+    assert.doesNotMatch(
+      JSON.stringify(source[theme].color.category),
+      new RegExp(`color\\.pop\\.(${HELD.join('|')})\\.`),
+      theme
+    );
+    SERIES.forEach((name, index) => {
       for (const role of ROLES) {
         assert.equal(
           source[theme].color.category[index + 1][role].$value,
@@ -81,7 +88,7 @@ test('the category series is the pop colours in their fixed order', () => {
 test('the brand stylesheet declares every pop variable, in light and in dark', () => {
   const groups = [
     ...POP.map(name => `pop-${kebab(name)}`),
-    ...POP.map((_, index) => `category-${index + 1}`),
+    ...SERIES.map((_, index) => `category-${index + 1}`),
   ];
   for (const group of groups) {
     for (const role of ROLES) {
@@ -106,7 +113,25 @@ test('the brand stylesheet declares every pop variable, in light and in dark', (
 
 test("Zeno's own tokens do not have them: they belong to the brand", () => {
   assert.doesNotMatch(zenoCss, /--zeno-color-(pop|category)-/);
-  assert.doesNotMatch(zenoCss, /--zeno-palette-(berry|airmail)/);
+  assert.doesNotMatch(zenoCss, /--zeno-palette-(peacock|airmail)/);
+});
+
+test('the retired colours and the series past four are gone from every output', () => {
+  const { swift, kotlin } = generateNativeTokens({ brand: 'addressed' });
+  for (const name of RETIRED) {
+    assert.equal(source.base.palette[name], undefined, name);
+    for (const theme of ['light', 'dark']) {
+      assert.equal(built[theme].color.pop[name], undefined, name);
+    }
+    assert.ok(!css.includes(`-${kebab(name)}-`), `CSS: ${name}`);
+    assert.ok(!swift.includes(` ${name}`), `Swift: ${name}`);
+    assert.ok(!kotlin.includes(` ${name}`), `Kotlin: ${name}`);
+  }
+  for (const index of [5, 6, 7, 8, 9]) {
+    assert.ok(!css.includes(`--zeno-color-category-${index}-`), `${index}`);
+    assert.ok(!swift.includes(` c${index}`), `Swift: c${index}`);
+    assert.ok(!kotlin.includes(` c${index}`), `Kotlin: c${index}`);
+  }
 });
 
 test('no control or status colour points at a pop colour', () => {
@@ -146,14 +171,19 @@ test('the Swift and Kotlin files carry them, in types of their own', () => {
 
   const named = group => new Map(group.colors.map(c => [c.name, c]));
   const upper = name => name.charAt(0).toUpperCase() + name.slice(1);
-  POP.forEach((name, index) => {
+  // 6 colours and 4 places in the series, 6 tokens each.
+  assert.equal(pop.colors.length, 36);
+  assert.equal(category.colors.length, 24);
+  POP.forEach(name => {
+    const index = SERIES.indexOf(name);
     for (const role of ROLES) {
-      // Zeno.PopLight.berrySubtle and Zeno.CategoryLight.c1Subtle.
+      // Zeno.PopLight.peacockSubtle and Zeno.CategoryLight.c1Subtle.
       const byName = named(pop).get(`${name}${upper(role)}`);
-      const inOrder = named(category).get(`c${index + 1}${upper(role)}`);
       assert.ok(byName, `pop ${name} ${role}`);
-      assert.ok(inOrder, `category ${index + 1} ${role}`);
       assert.equal(byName.css, `color.pop.${name}.${role}`);
+      if (index === -1) continue;
+      const inOrder = named(category).get(`c${index + 1}${upper(role)}`);
+      assert.ok(inOrder, `category ${index + 1} ${role}`);
       assert.equal(inOrder.css, `color.category.${index + 1}.${role}`);
       assert.deepEqual(inOrder.light, byName.light);
       assert.deepEqual(inOrder.dark, byName.dark);
@@ -183,7 +213,7 @@ test('the Swift and Kotlin files carry them, in types of their own', () => {
     'data class Category(',
     'val CategoryLight = Category(',
     'val CategoryDark = Category(',
-    'val airmailRed600 = Color(0xFFC82F33)',
+    'val airmailBlue600 = Color(0xFF2971C6)',
   ]) {
     assert.ok(kotlin.includes(name), `Kotlin: ${name}`);
   }

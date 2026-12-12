@@ -8,6 +8,10 @@ type Theme = 'light' | 'dark';
 
 const pops: Pop[] = addressed.pop;
 
+/** The colours with a place in the series, and that place. */
+type Placed = Pop & { index: number };
+const series = pops.filter((pop): pop is Placed => pop.index !== null);
+
 /** "airmailBlue" as "airmail blue". */
 const words = (name: string): string =>
   name.replace(/[A-Z]/g, letter => ` ${letter.toLowerCase()}`);
@@ -20,17 +24,7 @@ function byRole(roles: Role[]): Record<string, string> {
 }
 
 /** The names a wedding sorts its guests by, to have something to label. */
-const GROUPS = [
-  'Family',
-  'Friends',
-  'Wedding party',
-  'Work',
-  'Neighbours',
-  'School',
-  'Out of town',
-  'Plus ones',
-  'Vendors',
-];
+const GROUPS = ['Family', 'Friends', 'Wedding party', 'Work'];
 
 /**
  * A piece of the Addressed theme in one theme. data-brand and data-theme on
@@ -53,7 +47,7 @@ function Addressed({
   );
 }
 
-/** The nine ramps. They are the same in both themes. */
+/** The ramps. They are the same in both themes. */
 export function PopPalette(): ReactNode {
   return (
     <div className="palette" data-brand="addressed">
@@ -88,7 +82,7 @@ function Uses({
   label,
 }: {
   theme: Theme;
-  pop: Pop;
+  pop: Placed;
   label: string;
 }): ReactNode {
   const c = byRole(pop.category);
@@ -112,7 +106,7 @@ function Uses({
       >
         <span
           className="pop-uses__fill"
-          style={{ background: c.solid, width: `${90 - pop.index * 7}%` }}
+          style={{ background: c.solid, width: `${95 - pop.index * 15}%` }}
         />
       </span>
     </Addressed>
@@ -121,10 +115,10 @@ function Uses({
 
 /**
  * The category series in order, each drawn as a tag, an avatar and a chart
- * bar, in light and in dark. `count` shows only the first few.
+ * bar, in light and in dark.
  */
-export function CategorySeries({ count }: { count?: number }): ReactNode {
-  const rows = pops.slice(0, count ?? pops.length);
+export function CategorySeries(): ReactNode {
+  const rows = series;
   return (
     <ScrollTable label="color.category">
       <thead>
@@ -139,9 +133,7 @@ export function CategorySeries({ count }: { count?: number }): ReactNode {
         {rows.map(pop => (
           <tr key={pop.name}>
             <td>
-              <code className="pop-token">
-                --zeno-color-category-{pop.index}-*
-              </code>
+              <code>--zeno-color-category-{pop.index}-*</code>
             </td>
             <td>{words(pop.name)}</td>
             <td>
@@ -177,17 +169,20 @@ function Chip({ theme, role }: { theme: Theme; role: Role }): ReactNode {
  */
 export function PopTokens({
   name,
-  series = false,
+  series: inSeries = false,
 }: {
   name: string;
   series?: boolean;
 }): ReactNode {
   const pop = pops.find(candidate => candidate.name === name);
   if (!pop) throw new Error(`No pop colour "${name}"`);
-  const rows = series ? pop.category : pop.pop;
+  if (inSeries && pop.index === null) {
+    throw new Error(`"${name}" is not in the series`);
+  }
+  const rows = inSeries ? pop.category : pop.pop;
   return (
     <ScrollTable
-      label={series ? `color.category.${pop.index}` : `color.pop.${pop.name}`}
+      label={inSeries ? `color.category.${pop.index}` : `color.pop.${pop.name}`}
     >
       <thead>
         <tr>

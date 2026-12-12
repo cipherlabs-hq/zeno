@@ -155,20 +155,19 @@ for (const family of FAMILIES) {
 // Pairs a brand promises on top of Zeno's, for tokens only that brand has.
 // The Addressed pop colours sort and celebrate (tags, avatars, chart series,
 // highlight cards); they are never a control or a status. `color.category.N`
-// is the same nine in their fixed order, and is checked too, so a change to
-// the series cannot slip a failing colour in.
+// is the series in its fixed order, and is checked too, so a change to the
+// series cannot slip a failing colour in.
 
-export const POP = [
-  'berry',
-  'plum',
-  'peacock',
-  'marigold',
-  'coral',
-  'fern',
-  'wisteria',
-  'airmailBlue',
-  'airmailRed',
-];
+/** The series, in order: `color.category.1` to `.4`. */
+export const SERIES = ['peacock', 'plum', 'wisteria', 'airmailBlue'];
+
+/** Kept as `color.pop.<name>`, outside the series: use with care. */
+export const HELD = ['marigold', 'fern'];
+
+/** Removed after 0.4.0. Nothing may bring them back by accident. */
+export const RETIRED = ['berry', 'coral', 'airmailRed'];
+
+export const POP = [...SERIES, ...HELD];
 
 /** @type {Record<string, typeof pairs>} */
 export const brandPairs = { addressed: [] };
@@ -210,6 +209,6 @@ function addPop(group, label) {
 }
 
 for (const name of POP) addPop(`color.pop.${name}`, `pop ${name}`);
-POP.forEach((name, index) =>
+SERIES.forEach((name, index) =>
   addPop(`color.category.${index + 1}`, `category ${index + 1} (${name})`)
 );
