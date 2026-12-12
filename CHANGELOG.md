@@ -4,6 +4,12 @@ Every `@usezeno/*` package is released together and shares one version number, s
 one entry per release. It is written by `pnpm release:version`. Do not edit it by hand: add a
 changeset instead (`pnpm changeset`).
 
+## 0.6.0 (2026-12-12)
+
+### New
+
+- **The Addressed theme is now bordeaux and champagne.** Zeno's own theme, its CSS and its native files do not change. Under `data-brand="addressed"` the same token names carry new values: the accent, links, the focus ring and the selection are a wine red (`#6e1f2e`, at night `#e0a2ac`); the page is ivory (`#f7f2ea`, it was white) under white sheets, with a cream panel in `color.background.subtle`; the ink is `#221418`. New roles for the brand: `color.figure.text` (champagne gold, for numbers and details), `color.support.rose.100`, `.300` and `.500` (dusty rose as a supporting tint) and `color.group.<guests|send|site|day>.fill` and `.icon` (a tint for each of the app's four areas). In Swift and Kotlin these are types beside `Colors`: `Zeno.figure`, `Zeno.support` and `Zeno.group`, and `Zeno.FigureLight`, `Zeno.SupportLight` and `Zeno.GroupLight` with their `Dark` pairs. **Breaking for Addressed consumers:** `palette.rose` is removed, so read `palette.bordeaux` (`--zeno-palette-bordeaux-600`) for the brand ramp; and the font family is one face, `futura-pt` then `Jost`, with `font.family.serif` pointing at it in place of Newsreader. Zeno ships neither font: load Futura PT from your own Adobe Fonts kit and self-host Jost. `@usezeno/fonts` is unchanged and still has Newsreader. (`@usezeno/tokens`)
+
 ## 0.5.0 (2026-12-12)
 
 ### New
