@@ -1,6 +1,6 @@
 {
   "name": "@usezeno/styles",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "The Zeno stylesheet: the look of buttons, form controls, cards, tables, menus and dialogs for native HTML, by class, with no components and no JavaScript",
   "license": "MIT",
   "homepage": "https://zeno.thecipherlabs.com",
