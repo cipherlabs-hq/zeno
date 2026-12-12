@@ -91,8 +91,19 @@ avatars, chart series, highlight cards and confetti. They are `berry`, `plum`,
 | `color.category.1` to `.9`    | `--zeno-color-category-1-subtle`, ... | as its pop colour | as its pop colour |
 
 In CSS a two-word name is hyphenated: `--zeno-color-pop-airmail-blue-solid`.
-In Swift and Kotlin each is one name on `Colors`: `popBerrySubtle`,
-`category1Solid`, and `Palette.airmailBlue600`.
+In Swift and Kotlin they are in two types of their own, `Pop` and `Category`,
+beside `Colors`:
+
+|              | Swift                                | Kotlin                               |
+| ------------ | ------------------------------------ | ------------------------------------ |
+| A pop colour | `Zeno.pop.berrySubtle`               | `Zeno.PopLight.berrySubtle`          |
+| One theme    | `Zeno.popLight`, `Zeno.popDark`      | `Zeno.PopLight`, `Zeno.PopDark`      |
+| The series   | `Zeno.category.c1Subtle`             | `Zeno.CategoryLight.c1Subtle`        |
+| One theme    | `Zeno.categoryLight`, `categoryDark` | `Zeno.CategoryLight`, `CategoryDark` |
+| A ramp step  | `Zeno.Palette.airmailBlue600`        | `Zeno.Palette.airmailBlue600`        |
+
+`Zeno.pop` and `Zeno.category` follow the appearance, as `Zeno.color` does. In
+the series a name starts with `c` and the number: `c1Wash` to `c9Text`.
 
 `color.category.1` to `.9` are the same colours in a fixed order: berry, plum,
 peacock, marigold, then coral, fern, wisteria, airmail blue and airmail red.
@@ -134,6 +145,11 @@ Each file holds one type, `Zeno`, with the same values the stylesheet has:
 - `Colors`: every `color.*` token, as `Zeno.light`, `Zeno.dark` and
   `Zeno.color` (follows the appearance) in Swift, and `Zeno.Light` and
   `Zeno.Dark` in Kotlin.
+- A colour group only a brand has is a type of its own beside `Colors`, named
+  after the group: the Addressed `color.pop` and `color.category` are `Pop`
+  and `Category`, as `Zeno.popLight`, `Zeno.popDark` and `Zeno.pop` in Swift
+  and `Zeno.PopLight` and `Zeno.PopDark` in Kotlin. `Colors` has the same
+  names in every theme.
 - `Palette`: the palette steps. A brand file has the brand's families, the
   Zeno file has Zeno's.
 - `Spacing`, `Radius`, `FontSize` (with `FontSize.App` for the app register's
@@ -224,6 +240,11 @@ Each name is dotted and kebab-case, and becomes one identifier:
 `monogramSageBg`. Each value is `#rgb`, `#rrggbb` or `rgba(r, g, b, a)`, and
 both `light` and `dark` are required. They are written in the order given. A
 name that is already a Zeno colour stops the build.
+
+`Colors` can hold 124 colours, Zeno's and yours together. A JVM method takes
+at most 255 argument slots and a Compose `Color` is two, so a Kotlin data
+class with more compiles and then cannot be loaded. The generator stops
+before writing one. Zeno has 83, which leaves room for 41 of yours.
 
 ## Motion
 

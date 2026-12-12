@@ -1,0 +1,5 @@
+---
+'@usezeno/tokens': patch
+---
+
+Fix: the Kotlin file for the Addressed theme in 0.4.0 could not be loaded. `Zeno.Colors` had 191 colours, more than a JVM constructor can take, so an Android app failed with `ClassFormatError` when it first read a token. The pop colours are now in types of their own, in Kotlin and in Swift, and `Colors` has the same 83 names as Zeno's own theme again. Kotlin: `Zeno.PopLight.berrySubtle` and `Zeno.PopDark` (was `Zeno.Light.popBerrySubtle`), `Zeno.CategoryLight.c1Subtle` and `Zeno.CategoryDark` (was `Zeno.Light.category1Subtle`). Swift: `Zeno.pop.berrySubtle`, `Zeno.popLight`, `Zeno.popDark`, `Zeno.category.c1Subtle`, `Zeno.categoryLight`, `Zeno.categoryDark` (was `Zeno.color.popBerrySubtle` and `Zeno.color.category1Subtle`). The Swift names change with the Kotlin ones so both apps read the tokens the same way; rename them if you used 0.4.0's. The generator now stops with a message before it writes a Kotlin class the JVM cannot load: `Colors` holds at most 124 colours, Zeno's and your `extraColors` together. The CSS, the JSON and Zeno's own native files are unchanged.

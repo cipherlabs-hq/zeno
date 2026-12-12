@@ -127,28 +127,69 @@ test('no control or status colour points at a pop colour', () => {
   }
 });
 
-test('the Swift and Kotlin files carry them', () => {
+test('the Swift and Kotlin files carry them, in types of their own', () => {
   const { model, swift, kotlin } = generateNativeTokens({ brand: 'addressed' });
-  const colours = new Map(model.semantic.map(c => [c.name, c]));
+  const [pop, category] = model.groups;
+  assert.deepEqual(
+    model.groups.map(group => [group.name, group.type]),
+    [
+      ['pop', 'Pop'],
+      ['category', 'Category'],
+    ]
+  );
+  // Zeno.Colors is Zeno's own list again, as it was before the pop colours.
+  assert.ok(!model.semantic.some(c => /^(pop|category)/.test(c.name)));
+  assert.equal(
+    model.semantic.length,
+    generateNativeTokens().model.semantic.length
+  );
+
+  const named = group => new Map(group.colors.map(c => [c.name, c]));
   const upper = name => name.charAt(0).toUpperCase() + name.slice(1);
   POP.forEach((name, index) => {
     for (const role of ROLES) {
-      const pop = colours.get(`pop${upper(name)}${upper(role)}`);
-      const category = colours.get(`category${index + 1}${upper(role)}`);
-      assert.ok(pop, `pop ${name} ${role}`);
-      assert.deepEqual(category.light, pop.light);
-      assert.deepEqual(category.dark, pop.dark);
-      assert.ok(swift.includes(`let ${pop.name}: SwiftUI.Color`));
-      assert.ok(kotlin.includes(`val ${category.name}: Color,`));
+      // Zeno.PopLight.berrySubtle and Zeno.CategoryLight.c1Subtle.
+      const byName = named(pop).get(`${name}${upper(role)}`);
+      const inOrder = named(category).get(`c${index + 1}${upper(role)}`);
+      assert.ok(byName, `pop ${name} ${role}`);
+      assert.ok(inOrder, `category ${index + 1} ${role}`);
+      assert.equal(byName.css, `color.pop.${name}.${role}`);
+      assert.equal(inOrder.css, `color.category.${index + 1}.${role}`);
+      assert.deepEqual(inOrder.light, byName.light);
+      assert.deepEqual(inOrder.dark, byName.dark);
     }
     assert.ok(
       model.palette.some(p => p.name === `${name}600`),
       name
     );
   });
-  assert.ok(swift.includes('static let airmailBlue600 = '));
-  assert.ok(kotlin.includes('val airmailRed600 = Color(0xFFC82F33)'));
+  for (const name of [
+    'struct Pop: Sendable {',
+    'static let popLight = Pop(',
+    'static let popDark = Pop(',
+    'static let pop = Pop(',
+    'struct Category: Sendable {',
+    'static let categoryLight = Category(',
+    'static let categoryDark = Category(',
+    'static let category = Category(',
+    'static let airmailBlue600 = ',
+  ]) {
+    assert.ok(swift.includes(name), `Swift: ${name}`);
+  }
+  for (const name of [
+    'data class Pop(',
+    'val PopLight = Pop(',
+    'val PopDark = Pop(',
+    'data class Category(',
+    'val CategoryLight = Category(',
+    'val CategoryDark = Category(',
+    'val airmailRed600 = Color(0xFFC82F33)',
+  ]) {
+    assert.ok(kotlin.includes(name), `Kotlin: ${name}`);
+  }
   // Zeno's own theme has none.
   const zeno = generateNativeTokens();
-  assert.ok(!zeno.model.semantic.some(c => /^(pop|category)/.test(c.name)));
+  assert.deepEqual(zeno.model.groups, []);
+  assert.doesNotMatch(zeno.kotlin, /class (Pop|Category)\(/);
+  assert.doesNotMatch(zeno.swift, /struct (Pop|Category)\b/);
 });

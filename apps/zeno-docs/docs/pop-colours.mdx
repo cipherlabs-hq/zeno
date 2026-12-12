@@ -142,19 +142,36 @@ is not checked, and neither is a ramp step you pick yourself.
 
 ## Native apps
 
-The Addressed Swift and Kotlin files carry the same tokens, as one name each
-on `Colors`, and the ramps on `Palette`:
+The Addressed Swift and Kotlin files carry the same tokens in two types of
+their own, `Pop` and `Category`, beside `Colors`. The ramps are on `Palette`.
+
+|              | Swift                                     | Kotlin                                    |
+| ------------ | ----------------------------------------- | ----------------------------------------- |
+| A pop colour | `Zeno.pop.berrySubtle`                    | `Zeno.PopLight.berrySubtle`               |
+| One theme    | `Zeno.popLight`, `Zeno.popDark`           | `Zeno.PopLight`, `Zeno.PopDark`           |
+| The series   | `Zeno.category.c1Subtle`                  | `Zeno.CategoryLight.c1Subtle`             |
+| One theme    | `Zeno.categoryLight`, `Zeno.categoryDark` | `Zeno.CategoryLight`, `Zeno.CategoryDark` |
+| A ramp step  | `Zeno.Palette.berry600`                   | `Zeno.Palette.berry600`                   |
+
+In Swift, `Zeno.pop` and `Zeno.category` follow the appearance, as
+`Zeno.color` does. In the series a name starts with `c` and the number:
+`c1Wash`, `c1Subtle`, up to `c9Text`.
 
 ```swift
 Text("Family")
-    .foregroundStyle(Zeno.color.category1Text)
-    .background(Zeno.color.category1Subtle)
+    .foregroundStyle(Zeno.category.c1Text)
+    .background(Zeno.category.c1Subtle)
 ```
 
 ```kotlin
-val colors = if (isSystemInDarkTheme()) Zeno.Dark else Zeno.Light
-Text("Family", color = colors.category1Text, modifier = Modifier.background(colors.category1Subtle))
+val category = if (isSystemInDarkTheme()) Zeno.CategoryDark else Zeno.CategoryLight
+Text("Family", color = category.c1Text, modifier = Modifier.background(category.c1Subtle))
 ```
+
+They are not in `Colors` because a Kotlin class can hold only so many
+colours before the JVM refuses to load it. In version 0.4.0 they were in
+`Colors` (`popBerrySubtle`, `category1Subtle`), and the Kotlin file for the
+Addressed theme could not be loaded. Use 0.4.1 or later.
 
 ## Tailwind
 

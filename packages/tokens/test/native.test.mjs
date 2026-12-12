@@ -20,8 +20,12 @@ import {
   appRegisterSizes,
   generateNativeTokens,
   ident,
+  JVM_MAX_SLOTS,
+  kotlinColorSlots,
   listNativeThemes,
   parseColor,
+  renderKotlin,
+  renderSwift,
   writeNativeTokens,
 } from '../native/index.mjs';
 
@@ -103,7 +107,11 @@ test('every package export for a native file is built', () => {
 
 for (const theme of ['zeno', ...brands]) {
   const { swift, kotlin, model } = generateNativeTokens({ brand: theme });
-  const light = colours(themeOf(theme).light.color);
+  // Zeno's own colour groups are in `Colors`. A group only the brand has
+  // (`color.pop`) is a type of its own, checked further down.
+  const own = name => !(name.split('.')[0] in tokens.light.color);
+  const everyLight = colours(themeOf(theme).light.color);
+  const light = everyLight.filter(([name]) => !own(name));
   const dark = new Map(colours(themeOf(theme).dark.color));
 
   test(`${theme}: the Swift file has the expected shape`, () => {
@@ -188,7 +196,12 @@ for (const theme of ['zeno', ...brands]) {
   test(`${theme}: every colour token is there, in light and in dark`, () => {
     assert.ok(light.length > 50);
     assert.equal(model.semantic.length, light.length);
-    assert.equal(dark.size, light.length);
+    assert.equal(
+      model.semantic.length +
+        model.groups.reduce((n, group) => n + group.colors.length, 0),
+      everyLight.length
+    );
+    assert.equal(dark.size, everyLight.length);
 
     const swiftLight = section(swift, 'static let light = Colors(', '\n    )');
     const swiftDark = section(swift, 'static let dark = Colors(', '\n    )');
@@ -224,6 +237,134 @@ for (const theme of ['zeno', ...brands]) {
         kotlinDark.includes(`        ${id} = Color(0x${alpha(d)}${hex(d)}),`),
         id
       );
+    }
+  });
+
+  test(`${theme}: a colour group of the brand's own is a type beside Colors`, () => {
+    const groups = [
+      ...new Set(
+        everyLight
+          .filter(([name]) => own(name))
+          .map(([name]) => name.split('.')[0])
+      ),
+    ];
+    assert.deepEqual(
+      model.groups.map(group => group.name),
+      groups
+    );
+    if (theme === 'zeno') assert.deepEqual(groups, []);
+    for (const group of model.groups) {
+      const { name, type } = group;
+      const swiftType = section(swift, `struct ${type}: Sendable {`, '\n    }');
+      const swiftLight = section(
+        swift,
+        `static let ${name}Light = ${type}(`,
+        '\n    )'
+      );
+      const swiftDark = section(
+        swift,
+        `static let ${name}Dark = ${type}(`,
+        '\n    )'
+      );
+      const swiftBoth = section(
+        swift,
+        `static let ${name} = ${type}(`,
+        '\n    )'
+      );
+      const kotlinType = section(kotlin, `data class ${type}(`, '\n    )');
+      const kotlinLight = section(
+        kotlin,
+        `val ${type}Light = ${type}(`,
+        '\n    )'
+      );
+      const kotlinDark = section(
+        kotlin,
+        `val ${type}Dark = ${type}(`,
+        '\n    )'
+      );
+      const colors = section(kotlin, 'data class Colors(', '\n    )');
+
+      const tokensOf = everyLight.filter(([token]) =>
+        token.startsWith(`${name}.`)
+      );
+      assert.equal(group.colors.length, tokensOf.length);
+      tokensOf.forEach(([token, lightValue], index) => {
+        const id = group.colors[index].name;
+        assert.match(id, /^[a-z][A-Za-z0-9]*$/, token);
+        const l = parseColor(lightValue);
+        const d = parseColor(dark.get(token));
+        assert.ok(
+          swiftType.includes(
+            `/// color.${token}\n        let ${id}: SwiftUI.Color`
+          ),
+          token
+        );
+        assert.ok(swiftLight.includes(`        ${id}: rgb(0x${hex(l)})`), id);
+        assert.ok(swiftDark.includes(`        ${id}: rgb(0x${hex(d)})`), id);
+        assert.ok(
+          swiftBoth.includes(
+            `        ${id}: dynamic(light: ${name}Light.${id}, dark: ${name}Dark.${id})`
+          ),
+          id
+        );
+        assert.ok(
+          kotlinType.includes(
+            `/** color.${token} */\n        val ${id}: Color,`
+          ),
+          token
+        );
+        assert.ok(
+          kotlinLight.includes(
+            `        ${id} = Color(0x${alpha(l)}${hex(l)}),`
+          ),
+          id
+        );
+        assert.ok(
+          kotlinDark.includes(`        ${id} = Color(0x${alpha(d)}${hex(d)}),`),
+          id
+        );
+        // Not in Colors as well: that is what made 0.4.0's class too wide.
+        assert.ok(!colors.includes(`color.${token} `), token);
+      });
+    }
+  });
+
+  test(`${theme}: the JVM can load every Kotlin type`, () => {
+    // A JVM method takes at most 255 argument slots: a Color (a long) or a
+    // Double is two, anything else one, and \`this\` one more. kotlinc
+    // compiles a wider class without a word, and the application then fails
+    // with ClassFormatError when it loads it. Zeno 0.4.0 shipped one.
+    const classes = [
+      ...kotlin.matchAll(/data class (\w+)\(\n([\s\S]*?)\n {4}\)/g),
+    ];
+    assert.ok(classes.length >= 1 + model.groups.length);
+    for (const [, name, body] of classes) {
+      const params = [...body.matchAll(/^\s+val \w+: (\w+),$/gm)].map(
+        m => m[1]
+      );
+      assert.ok(params.length > 0, name);
+      const wide = params.filter(type =>
+        ['Color', 'Long', 'Double'].includes(type)
+      ).length;
+      const constructor = 1 + params.length + wide;
+      // The synthetic copy$default is the widest method: the instance, every
+      // parameter, an int of flags per 32 of them, and one more object.
+      const widest = constructor + Math.ceil(params.length / 32) + 1;
+      assert.ok(
+        constructor <= 200,
+        `${theme}: ${name} has ${params.length} parameters, ${constructor} constructor slots; keep it at 200 or fewer`
+      );
+      assert.ok(
+        widest <= JVM_MAX_SLOTS,
+        `${theme}: ${name} needs ${widest} slots`
+      );
+      if (params.every(type => type === 'Color')) {
+        assert.equal(widest, kotlinColorSlots(params.length), name);
+      }
+    }
+    // Nothing else in the file takes a long list of arguments.
+    for (const [, name, args] of kotlin.matchAll(/fun (\w+)\(([^)]*)\)/g)) {
+      assert.ok(args.split(',').length < 20, name);
     }
   });
 
@@ -369,6 +510,75 @@ test('extraColors adds an application’s own colours after Zeno’s', () => {
   assert.equal(rest(swift), rest(plain.swift));
   assert.equal(rest(kotlin), rest(plain.kotlin));
 });
+
+test('the generator refuses a Kotlin type the JVM could not load', () => {
+  assert.equal(JVM_MAX_SLOTS, 255);
+  // 124 colours is the most one data class can hold; 125 is one too many.
+  assert.ok(kotlinColorSlots(124) <= JVM_MAX_SLOTS);
+  assert.ok(kotlinColorSlots(125) > JVM_MAX_SLOTS);
+
+  const { model } = generateNativeTokens({ brand: 'addressed' });
+  const colour = index => ({
+    name: `extra${index}`,
+    css: `extra.${index}`,
+    light: { r: 0, g: 0, b: 0, a: 1 },
+    dark: { r: 255, g: 255, b: 255, a: 1 },
+  });
+  const many = count => Array.from({ length: count }, (_, i) => colour(i));
+
+  const room = 124 - model.semantic.length;
+  assert.ok(room > 0);
+  assert.doesNotThrow(() => renderKotlin({ ...model, extra: many(room) }));
+  assert.throws(
+    () => renderKotlin({ ...model, extra: many(room + 1) }),
+    /Zeno\.Colors would have 125 colours.*at most 255.*could not be loaded.*extraColors/s
+  );
+  const wide = { ...model.groups[0], colors: many(125) };
+  assert.throws(
+    () => renderKotlin({ ...model, groups: [wide] }),
+    /Zeno\.Pop would have 125 colours.*Split color\.pop/s
+  );
+  // Swift has no such limit, and says nothing.
+  assert.doesNotThrow(() => renderSwift({ ...model, groups: [wide] }));
+});
+
+// The real thing, where a Kotlin compiler is installed: compile each
+// generated file against stand-ins for the Compose types and load every
+// class. Without \`kotlinc\` and \`java\` on the PATH this is skipped, and the
+// slot count above is the guard.
+const has = command =>
+  spawnSync(command, ['-version'], { stdio: 'ignore' }).status === 0;
+const canCompileKotlin = has('kotlinc') && has('java');
+
+test(
+  'kotlinc compiles every Kotlin file and the JVM loads every class in it',
+  {
+    skip: canCompileKotlin ? false : 'kotlinc and java are not both installed',
+  },
+  () => {
+    const fixtures = readdirSync(file('./fixtures'))
+      .filter(name => name.endsWith('.kt'))
+      .map(name => file(`./fixtures/${name}`));
+    for (const theme of ['zeno', ...brands]) {
+      const source = join(scratch, `${theme}-ZenoTokens.kt`);
+      const jar = join(scratch, `${theme}.jar`);
+      writeFileSync(source, generateNativeTokens({ brand: theme }).kotlin);
+      const compiled = spawnSync(
+        'kotlinc',
+        [...fixtures, source, '-include-runtime', '-nowarn', '-d', jar],
+        { encoding: 'utf8' }
+      );
+      assert.equal(compiled.status, 0, `${theme}: ${compiled.stderr}`);
+      const loaded = spawnSync(
+        'java',
+        ['-cp', jar, 'LoadTokensKt', 'zeno.tokens.Zeno'],
+        { encoding: 'utf8' }
+      );
+      assert.equal(loaded.status, 0, `${theme}: ${loaded.stderr}`);
+      assert.match(loaded.stdout, /loaded zeno\.tokens\.Zeno and \d+ types/);
+    }
+  }
+);
 
 test('extraColors refuses bad input', () => {
   const bad = extraColors => () => generateNativeTokens({ extraColors });
