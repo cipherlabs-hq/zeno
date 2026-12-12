@@ -55,6 +55,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
     'tokens',
+    'addressed',
     'pop-colours',
     'tailwind',
     'icons',
