@@ -383,7 +383,7 @@ test('a brand theme carries its palette and its overrides', () => {
   assert.ok(zeno.swift.includes("Zeno's own theme"));
 
   // The brand's palette families, not Zeno's.
-  assert.ok(brand.model.palette.some(p => p.name === 'rose600'));
+  assert.ok(brand.model.palette.some(p => p.name === 'bordeaux600'));
   assert.ok(!brand.model.palette.some(p => p.name === 'gray500'));
   assert.ok(zeno.model.palette.some(p => p.name === 'gray500'));
   assert.equal(
@@ -400,7 +400,9 @@ test('a brand theme carries its palette and its overrides', () => {
   assert.equal(radius(zeno.model, 'lg'), 8);
   assert.equal(radius(brand.model, 'lg'), parseInt(base.radius.lg.$value, 10));
   const serif = model => model.fontFamily.find(f => f.name === 'serif').stack;
-  assert.deepEqual(serif(brand.model), base.font.family.serif.$value);
+  // The Addressed serif points at its one face, and the model follows it.
+  assert.equal(base.font.family.serif.$value, '{font.family.sans}');
+  assert.deepEqual(serif(brand.model), base.font.family.sans.$value);
   assert.deepEqual(serif(zeno.model), tokens.base.font.family.serif.value);
 });
 

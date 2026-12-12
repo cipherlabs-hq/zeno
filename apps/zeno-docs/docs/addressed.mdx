@@ -1,0 +1,187 @@
+---
+title: Addressed theme
+sidebar_label: Addressed theme
+description: The Addressed brand theme, bordeaux and champagne, with the rules for where each colour goes.
+slug: /addressed
+---
+
+import {
+  AddressedTokens,
+  BordeauxRamp,
+  SchemeSample,
+} from '@site/src/components/AddressedTheme';
+
+# Addressed theme
+
+`addressed` is the brand theme `@usezeno/tokens` ships. Its scheme is
+bordeaux and champagne: a wine red for everything that can be pressed, a
+champagne gold for numbers, an ivory page under white sheets, and a warm
+near-black ink. The web app and both native apps read it from here.
+
+```js
+import '@usezeno/tokens/css';
+import '@usezeno/tokens/themes/addressed.css';
+```
+
+```html
+<html data-brand="addressed"></html>
+```
+
+The samples on this page are drawn with the tokens, inside
+`data-brand="addressed"`, in the light theme and at night.
+
+<SchemeSample />
+
+## The rules
+
+- **Wine is for pressing.** Buttons, links, the focus ring and the selected
+  item are bordeaux, and nothing else is. If it is wine, it can be pressed.
+- **Gold is for numbers.** Counts, totals and small details. Gold is never a
+  button or a link.
+- **Area tints are for the app's four areas.** Guests, send, site and the
+  day each have a tint for a tile and a colour for the icon on it. They say
+  where you are. They never act and they are not status.
+- **Rose is a supporting tint only.** Three steps of dusty rose stay for soft
+  fills and decoration. Rose is never a button, a link or body text.
+- **Pop colours sort and celebrate.** Tags, avatars and chart series inside a
+  view: see [Pop colours](/pop-colours).
+- **Status keeps its own colours.** `success`, `warning`, `danger` and `info`
+  are sage, ochre, brick and slate, as before.
+
+## Bordeaux: the action colour
+
+The accent family, links, the focus ring and the selection are bordeaux.
+These are Zeno's own tokens with the brand's values, so every part of the
+stylesheet follows.
+
+<AddressedTokens group="color.accent" />
+
+<AddressedTokens group="color.link" />
+
+<AddressedTokens group="color.focus" />
+
+The ramp behind them is `palette.bordeaux`. Step 600, `#6e1f2e`, is the
+brand colour. At night the action is a light wine, `#e0a2ac`, with dark text
+on it.
+
+<BordeauxRamp />
+
+## Grounds and ink
+
+The page is ivory and a sheet on it is white. A panel, the soft fill of a
+card or a tile with no colour of its own, is `background.subtle`. Use the
+fills to group things before you reach for a border.
+
+<AddressedTokens group="color.background" />
+
+<AddressedTokens group="color.text" />
+
+<AddressedTokens group="color.border" />
+
+In the light theme `text.tertiary` and `text.placeholder` have the same
+value as `text.secondary`. The scheme's third ink, `#978789`, is 3.07:1 on
+the page and 3.42:1 on a sheet, too faint to read, so there it is only
+`text.disabled`. At night the third ink reads well and is `text.tertiary`.
+
+## Gold: numbers and details
+
+`color.figure.text` is the champagne gold. It belongs to the Addressed
+theme; Zeno's own theme does not have it.
+
+<AddressedTokens group="color.figure" />
+
+As text, gold passes 4.5:1 on a white sheet (4.98:1) and on a panel
+(4.67:1). On the ivory page it is 4.47:1 in the light theme, just short, so
+on the page use it at 18px and up or as a drawn detail. At night it passes
+everywhere.
+
+## Rose: a supporting tint
+
+`color.support.rose` keeps three steps of dusty rose in the bordeaux family.
+
+| Step  | Use                                                                  |
+| ----- | -------------------------------------------------------------------- |
+| `100` | A soft fill: a gentle highlight, the send tile                       |
+| `300` | Decoration: a stripe beside bordeaux, a divider, a series in a chart |
+| `500` | An icon on the `100` tint, or display type of 24px and up            |
+
+<AddressedTokens group="color.support" />
+
+Step 500 is 3.03:1 on the 100 tint in the light theme: enough for an icon or
+large type, not for body text.
+
+## Area tints
+
+`color.group` has a `fill` and an `icon` for each of the app's four areas:
+`guests` (champagne), `send` (dusty rose), `site` (sage) and `day` (stone).
+The fill is the ground of a tile and the icon colour is the drawing on it.
+Text on a tile stays in the text colours.
+
+<AddressedTokens group="color.group" />
+
+These are not the [pop series](/pop-colours). An area tint says which part
+of the app a thing belongs to, and is the same everywhere. A pop colour
+sorts things inside one view.
+
+## Type
+
+Addressed has one face: Futura PT, then Jost.
+
+```css
+--zeno-font-family-sans: futura-pt, Jost, system-ui, sans-serif;
+--zeno-font-family-serif: var(--zeno-font-family-sans);
+```
+
+Zeno ships neither font. Futura PT comes from an Adobe Fonts kit, which a
+site loads itself, and `@usezeno/fonts` has no Jost. Load the kit and
+self-host Jost as the fallback; the native apps bundle Jost. There is no
+serif: the serif slot points at the same face, so headings in the editorial
+register use it too. `--zeno-font-family-mono` is unchanged.
+
+## Native apps
+
+`Zeno.Colors` in the Addressed Swift and Kotlin files has the bordeaux
+values under Zeno's own names: `accentSolid`, `backgroundPage`,
+`textPrimary`. The brand's own roles are types beside it, as the pop colours
+are.
+
+|              | Swift                                  | Kotlin                                          |
+| ------------ | -------------------------------------- | ----------------------------------------------- |
+| Gold         | `Zeno.figure.text`                     | `Zeno.FigureLight.text`, `Zeno.FigureDark.text` |
+| Rose         | `Zeno.support.rose100`                 | `Zeno.SupportLight.rose100`, `Zeno.SupportDark` |
+| An area tint | `Zeno.group.guestsFill`, `.guestsIcon` | `Zeno.GroupLight.guestsFill`, `Zeno.GroupDark`  |
+| A ramp step  | `Zeno.Palette.bordeaux600`             | `Zeno.Palette.bordeaux600`                      |
+
+In Swift, `Zeno.figure`, `Zeno.support` and `Zeno.group` follow the
+appearance, and each has a `Light` and a `Dark` beside it:
+`Zeno.groupLight`, `Zeno.groupDark`.
+
+## Contrast
+
+The contrast test runs every pair Zeno promises against this theme, in light
+and at night, and these for the brand's own roles:
+
+| Pair                                                          | At least |
+| ------------------------------------------------------------- | -------- |
+| `figure.text` on a surface and a panel                        | 4.5:1    |
+| `figure.text` on the page and on paper                        | 3:1      |
+| `support.rose.500` on `support.rose.100`, the page, a surface | 3:1      |
+| The text colours on `support.rose.100`                        | 4.5:1    |
+| An area's `icon` on its `fill`                                | 3:1      |
+| The text colours on an area's `fill`                          | 4.5:1    |
+
+## Changed since 0.5.0
+
+Until 0.5.0 the Addressed theme was dusty rose with Newsreader for display.
+
+- The accent, links, the focus ring and the selection are bordeaux.
+  `palette.rose` is removed; `palette.bordeaux` takes its place, and three
+  rose steps stay as `color.support.rose`.
+- The page is ivory (`#f7f2ea`). It was white. A sheet is still white.
+- The ink is `#221418`.
+- New roles: `color.figure.text`, `color.support.rose.*` and
+  `color.group.*`.
+- The font family is Futura PT, then Jost. The serif slot no longer names
+  Newsreader.
+
+Zeno's own theme did not change.

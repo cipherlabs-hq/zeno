@@ -674,6 +674,95 @@ html[data-theme='dark'] .site-lockup--dark {
   font-size: var(--zeno-font-size-sm);
 }
 
+/* The Addressed scheme at work: a sheet on the page, with the one action, a
+   link, gold numbers and the four area tiles. Text only: nothing here can be
+   pressed. */
+.scheme-samples {
+  display: grid;
+  gap: var(--zeno-spacing-4);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  margin-bottom: var(--ifm-leading);
+}
+
+.scheme-sample {
+  background: var(--zeno-color-background-page);
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-default);
+  border-radius: var(--zeno-radius-md);
+  color: var(--zeno-color-text-primary);
+  display: block;
+  padding: var(--zeno-spacing-4);
+}
+
+.scheme-sample__sheet {
+  background: var(--zeno-color-background-surface);
+  border-radius: var(--zeno-radius-md);
+  display: grid;
+  gap: var(--zeno-spacing-3);
+  padding: var(--zeno-spacing-4);
+}
+
+.scheme-sample__title {
+  font-size: var(--zeno-font-size-xl);
+  line-height: 1.2;
+}
+
+.scheme-sample__line {
+  color: var(--zeno-color-text-secondary);
+  font-size: var(--zeno-font-size-sm);
+}
+
+.scheme-sample__figure {
+  color: var(--zeno-color-figure-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--zeno-font-weight-semibold);
+}
+
+.scheme-sample__tiles {
+  display: grid;
+  gap: var(--zeno-spacing-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scheme-sample__tile {
+  align-items: center;
+  border-radius: var(--zeno-radius-md);
+  display: flex;
+  font-size: var(--zeno-font-size-sm);
+  gap: var(--zeno-spacing-2);
+  padding: var(--zeno-spacing-2) var(--zeno-spacing-3);
+  white-space: nowrap;
+}
+
+.scheme-sample__dot {
+  border-radius: var(--zeno-radius-full);
+  flex: none;
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.scheme-sample__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zeno-spacing-4);
+}
+
+.scheme-sample__button {
+  background: var(--zeno-color-accent-solid);
+  border-radius: var(--zeno-radius-full);
+  color: var(--zeno-color-accent-on-solid);
+  font-size: var(--zeno-font-size-sm);
+  font-weight: var(--zeno-font-weight-medium);
+  padding: var(--zeno-spacing-2) var(--zeno-spacing-4);
+  white-space: nowrap;
+}
+
+.scheme-sample__link {
+  color: var(--zeno-color-link-default);
+  font-size: var(--zeno-font-size-sm);
+  text-decoration: underline;
+}
+
 /* ---------------------------------------------------------------------------
  * Notices and source files
  * ------------------------------------------------------------------------ */

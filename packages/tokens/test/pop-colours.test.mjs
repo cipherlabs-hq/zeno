@@ -28,10 +28,10 @@ const kebab = name => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 const steps = family =>
   Object.keys(source.base.palette[family]).filter(key => !key.startsWith('$'));
 
-test('each pop colour is a ramp with the same steps as rose', () => {
+test('each pop colour is a ramp with the same steps as the brand ramp', () => {
   assert.equal(POP.length, 6);
   for (const name of POP) {
-    assert.deepEqual(steps(name), steps('rose'), name);
+    assert.deepEqual(steps(name), steps('bordeaux'), name);
     for (const step of steps(name)) {
       assert.match(
         source.base.palette[name][step].$value,
@@ -140,7 +140,11 @@ test('no control or status colour points at a pop colour', () => {
   );
   for (const theme of ['light', 'dark']) {
     for (const [group, tokens] of Object.entries(source[theme].color)) {
-      if (group.startsWith('$') || group === 'pop' || group === 'category') {
+      // The brand's own decorative groups are not controls or status.
+      if (
+        group.startsWith('$') ||
+        ['pop', 'category', 'figure', 'support', 'group'].includes(group)
+      ) {
         continue;
       }
       assert.doesNotMatch(
@@ -156,7 +160,7 @@ test('the Swift and Kotlin files carry them, in types of their own', () => {
   const { model, swift, kotlin } = generateNativeTokens({ brand: 'addressed' });
   const [pop, category] = model.groups;
   assert.deepEqual(
-    model.groups.map(group => [group.name, group.type]),
+    model.groups.slice(0, 2).map(group => [group.name, group.type]),
     [
       ['pop', 'Pop'],
       ['category', 'Category'],

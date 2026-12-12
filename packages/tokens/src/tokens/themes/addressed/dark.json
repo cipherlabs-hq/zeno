@@ -3,57 +3,57 @@
     "$type": "color",
     "background": {
       "page": {
-        "$value": "{palette.warm.950}"
+        "$value": "#140d10"
       },
       "surface": {
-        "$value": "{palette.warm.900}"
+        "$value": "#1c1317"
       },
       "paper": {
-        "$value": "{palette.warm.925}"
+        "$value": "#1a1115"
       },
       "subtle": {
-        "$value": "{palette.warm.850}"
+        "$value": "#241a1e"
       },
       "muted": {
-        "$value": "{palette.warm.800}"
+        "$value": "#2c2025"
       },
       "hover": {
-        "$value": "rgba(245, 240, 241, 0.06)"
+        "$value": "rgba(244, 234, 226, 0.06)"
       },
       "active": {
-        "$value": "rgba(245, 240, 241, 0.1)"
+        "$value": "rgba(244, 234, 226, 0.1)"
       },
       "selected": {
-        "$value": "#3a2328"
+        "$value": "#3a2228"
       },
       "disabled": {
-        "$value": "{palette.warm.850}"
+        "$value": "#241a1e"
       },
       "inverse": {
-        "$value": "#f5f0f1"
+        "$value": "#f4eae2"
       },
       "scrim": {
-        "$value": "rgba(10, 7, 8, 0.65)"
+        "$value": "rgba(10, 5, 7, 0.7)"
       }
     },
     "text": {
       "primary": {
-        "$value": "#f5f0f1"
+        "$value": "#f4eae2"
       },
       "secondary": {
-        "$value": "#d6cdd0"
+        "$value": "#d2c3bc"
       },
       "tertiary": {
-        "$value": "#b3a7aa"
+        "$value": "#9e8f8a"
       },
       "placeholder": {
-        "$value": "#b3a7aa"
+        "$value": "#9e8f8a"
       },
       "disabled": {
-        "$value": "#6f6468"
+        "$value": "#6b5a5e"
       },
       "inverse": {
-        "$value": "{palette.warm.ink}"
+        "$value": "#140d10"
       },
       "invalid": {
         "$value": "{palette.brick.300}"
@@ -61,78 +61,81 @@
     },
     "border": {
       "subtle": {
-        "$value": "{palette.warm.850}"
+        "$value": "#33262b"
       },
       "default": {
-        "$value": "#3d3437"
+        "$value": "#33262b"
       },
       "strong": {
-        "$value": "#4d4346"
+        "$value": "#4a3a40"
       },
       "control": {
-        "$value": "#7a6e72"
+        "$value": "#8a7a7e"
       },
       "controlHover": {
-        "$value": "#95898d"
+        "$value": "#a89a9c"
       },
       "disabled": {
-        "$value": "#3d3437"
+        "$value": "#33262b"
       },
       "invalid": {
         "$value": "{palette.brick.400}"
+      },
+      "hairline": {
+        "$value": "rgba(244, 234, 226, 0.08)"
       }
     },
     "focus": {
       "ring": {
-        "$value": "{palette.rose.500}"
+        "$value": "#e0a2ac"
       }
     },
     "link": {
       "default": {
-        "$value": "{palette.rose.300}"
+        "$value": "#e0a2ac"
       },
       "hover": {
-        "$value": "{palette.rose.200}"
+        "$value": "#ebbcc3"
       },
       "active": {
-        "$value": "{palette.rose.100}"
+        "$value": "#f2d2d7"
       },
       "visited": {
-        "$value": "{palette.rose.200}"
+        "$value": "#ebbcc3"
       }
     },
     "selection": {
       "background": {
-        "$value": "{palette.rose.900}"
+        "$value": "#3a2228"
       },
       "text": {
-        "$value": "#f5f0f1"
+        "$value": "#f4eae2"
       }
     },
     "accent": {
       "solid": {
-        "$value": "{palette.rose.500}"
+        "$value": "#e0a2ac"
       },
       "solidHover": {
-        "$value": "{palette.rose.400}"
+        "$value": "#ebbcc3"
       },
       "solidActive": {
-        "$value": "{palette.rose.300}"
+        "$value": "#f2d2d7"
       },
       "onSolid": {
-        "$value": "{palette.warm.950}"
+        "$value": "#1e0d12"
       },
       "subtle": {
-        "$value": "#2e1a1e"
+        "$value": "#3a2228"
       },
       "subtleHover": {
-        "$value": "#3d2228"
+        "$value": "#46292f"
       },
       "border": {
-        "$value": "{palette.rose.400}"
+        "$value": "#e0a2ac"
       },
       "text": {
-        "$value": "{palette.rose.300}"
+        "$value": "#e0a2ac"
       }
     },
     "neutral": {
@@ -140,25 +143,25 @@
         "$value": "#e6dedf"
       },
       "solidHover": {
-        "$value": "#f5f0f1"
+        "$value": "#f4eae2"
       },
       "solidActive": {
         "$value": "{palette.warm.0}"
       },
       "onSolid": {
-        "$value": "{palette.warm.950}"
+        "$value": "#140d10"
       },
       "subtle": {
-        "$value": "{palette.warm.850}"
+        "$value": "#241a1e"
       },
       "subtleHover": {
-        "$value": "{palette.warm.800}"
+        "$value": "#2c2025"
       },
       "border": {
-        "$value": "#7a6e72"
+        "$value": "#8a7a7e"
       },
       "text": {
-        "$value": "#d6cdd0"
+        "$value": "#d2c3bc"
       }
     },
     "success": {
@@ -468,6 +471,61 @@
         },
         "text": {
           "$value": "{color.pop.airmailBlue.text}"
+        }
+      }
+    },
+    "figure": {
+      "$description": "Champagne gold: numbers, counts and small details. Never an action. As text it needs a white surface or the panel; on the ivory page use it at 18px and up.",
+      "text": {
+        "$value": "#e1c48a"
+      }
+    },
+    "support": {
+      "$description": "Dusty rose, kept as a supporting tint in the bordeaux family: 100 for soft fills, 300 for decoration, 500 for an icon on a rose tint or display type of 24px and up. Never a button, a link or body text.",
+      "rose": {
+        "100": {
+          "$value": "#33202a"
+        },
+        "300": {
+          "$value": "#a86f7b"
+        },
+        "500": {
+          "$value": "#c98e99"
+        }
+      }
+    },
+    "group": {
+      "$description": "Tints for the Addressed app's four areas: guests (champagne), send (dusty rose), site (sage) and day (stone). fill is a tile's ground and icon the drawing on it. They sort and never act.",
+      "guests": {
+        "fill": {
+          "$value": "#2b2418"
+        },
+        "icon": {
+          "$value": "#e1c48a"
+        }
+      },
+      "send": {
+        "fill": {
+          "$value": "{color.support.rose.100}"
+        },
+        "icon": {
+          "$value": "#e8a6b1"
+        }
+      },
+      "site": {
+        "fill": {
+          "$value": "#1f2a22"
+        },
+        "icon": {
+          "$value": "#a9c7a6"
+        }
+      },
+      "day": {
+        "fill": {
+          "$value": "#2a2524"
+        },
+        "icon": {
+          "$value": "#cfc4c0"
         }
       }
     }

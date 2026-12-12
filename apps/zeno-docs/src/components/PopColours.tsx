@@ -31,7 +31,7 @@ const GROUPS = ['Family', 'Friends', 'Wedding party', 'Work'];
  * the same element make every token inside resolve for that brand and theme,
  * whatever the theme of the page is.
  */
-function Addressed({
+export function Addressed({
   theme,
   className,
   children,

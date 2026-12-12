@@ -212,3 +212,62 @@ for (const name of POP) addPop(`color.pop.${name}`, `pop ${name}`);
 SERIES.forEach((name, index) =>
   addPop(`color.category.${index + 1}`, `category ${index + 1} (${name})`)
 );
+
+// The Addressed scheme, bordeaux and champagne. Bordeaux is the action colour
+// and is covered by Zeno's own pairs (accent, links, the focus ring). These
+// are the roles only the brand has.
+
+const GROUNDS = [
+  'color.background.page',
+  'color.background.surface',
+  'color.background.subtle',
+];
+const brand = (min, why, fg, backgrounds) => {
+  for (const bg of backgrounds) {
+    brandPairs.addressed.push({ fg, bg, min, why });
+  }
+};
+
+// Champagne gold is for numbers and details. As text it is promised on the
+// white surface and on the panel (background.subtle). On the ivory page it
+// is 4.47:1 in the light theme, so there it is promised only as large text
+// (18px and up) and as a shape.
+brand(TEXT, 'gold numbers on a surface or a panel', 'color.figure.text', [
+  'color.background.surface',
+  'color.background.subtle',
+]);
+brand(
+  UI,
+  'gold numbers at 18px and up, or a gold detail',
+  'color.figure.text',
+  [...GROUNDS, 'color.background.paper']
+);
+
+// The supporting rose: 500 is an icon on the 100 tint or display type, 300 is
+// decoration and promises nothing.
+brand(UI, 'a rose icon on its tint', 'color.support.rose.500', [
+  'color.support.rose.100',
+]);
+brand(
+  UI,
+  'rose display type of 24px and up',
+  'color.support.rose.500',
+  GROUNDS
+);
+brand(TEXT, 'text on a rose tint', 'color.text.primary', [
+  'color.support.rose.100',
+]);
+brand(TEXT, 'grey text on a rose tint', 'color.text.secondary', [
+  'color.support.rose.100',
+]);
+
+/** The Addressed app's four areas, each with a tile fill and an icon. */
+export const AREAS = ['guests', 'send', 'site', 'day'];
+for (const area of AREAS) {
+  const fill = `color.group.${area}.fill`;
+  brand(UI, `${area}: the icon on its tile`, `color.group.${area}.icon`, [
+    fill,
+  ]);
+  brand(TEXT, `${area}: text on its tile`, 'color.text.primary', [fill]);
+  brand(TEXT, `${area}: grey text on its tile`, 'color.text.secondary', [fill]);
+}

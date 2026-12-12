@@ -3,7 +3,7 @@
     "$type": "color",
     "background": {
       "page": {
-        "$value": "{palette.warm.0}"
+        "$value": "{palette.warm.paper}"
       },
       "surface": {
         "$value": "{palette.warm.0}"
@@ -12,19 +12,19 @@
         "$value": "{palette.warm.paper}"
       },
       "subtle": {
-        "$value": "{palette.warm.150}"
+        "$value": "#fbf7f1"
       },
       "muted": {
         "$value": "{palette.warm.200}"
       },
       "hover": {
-        "$value": "rgba(43, 35, 38, 0.05)"
+        "$value": "rgba(34, 20, 24, 0.05)"
       },
       "active": {
-        "$value": "rgba(43, 35, 38, 0.09)"
+        "$value": "rgba(34, 20, 24, 0.07)"
       },
       "selected": {
-        "$value": "{palette.rose.50}"
+        "$value": "{palette.bordeaux.100}"
       },
       "disabled": {
         "$value": "{palette.warm.100}"
@@ -33,7 +33,7 @@
         "$value": "{palette.warm.ink}"
       },
       "scrim": {
-        "$value": "rgba(43, 35, 38, 0.45)"
+        "$value": "rgba(34, 20, 24, 0.4)"
       }
     },
     "text": {
@@ -41,16 +41,16 @@
         "$value": "{palette.warm.ink}"
       },
       "secondary": {
-        "$value": "{palette.warm.600}"
+        "$value": "#6a5a5e"
       },
       "tertiary": {
-        "$value": "{palette.warm.600}"
+        "$value": "#6a5a5e"
       },
       "placeholder": {
-        "$value": "{palette.warm.600}"
+        "$value": "#6a5a5e"
       },
       "disabled": {
-        "$value": "{palette.warm.400}"
+        "$value": "#978789"
       },
       "inverse": {
         "$value": "{palette.warm.50}"
@@ -61,10 +61,10 @@
     },
     "border": {
       "subtle": {
-        "$value": "{palette.warm.200}"
+        "$value": "#e8dfd3"
       },
       "default": {
-        "$value": "{palette.warm.250}"
+        "$value": "#e8dfd3"
       },
       "strong": {
         "$value": "{palette.warm.300}"
@@ -76,34 +76,37 @@
         "$value": "{palette.warm.600}"
       },
       "disabled": {
-        "$value": "{palette.warm.250}"
+        "$value": "#e8dfd3"
       },
       "invalid": {
         "$value": "{palette.brick.600}"
+      },
+      "hairline": {
+        "$value": "rgba(34, 20, 24, 0.08)"
       }
     },
     "focus": {
       "ring": {
-        "$value": "{palette.rose.600}"
+        "$value": "{palette.bordeaux.600}"
       }
     },
     "link": {
       "default": {
-        "$value": "{palette.rose.700}"
+        "$value": "{palette.bordeaux.600}"
       },
       "hover": {
-        "$value": "{palette.rose.800}"
+        "$value": "{palette.bordeaux.700}"
       },
       "active": {
-        "$value": "{palette.rose.900}"
+        "$value": "{palette.bordeaux.800}"
       },
       "visited": {
-        "$value": "{palette.rose.800}"
+        "$value": "{palette.bordeaux.700}"
       }
     },
     "selection": {
       "background": {
-        "$value": "{palette.rose.100}"
+        "$value": "{palette.bordeaux.100}"
       },
       "text": {
         "$value": "{palette.warm.ink}"
@@ -111,28 +114,28 @@
     },
     "accent": {
       "solid": {
-        "$value": "{palette.rose.600}"
+        "$value": "{palette.bordeaux.600}"
       },
       "solidHover": {
-        "$value": "{palette.rose.700}"
+        "$value": "{palette.bordeaux.700}"
       },
       "solidActive": {
-        "$value": "{palette.rose.800}"
+        "$value": "{palette.bordeaux.800}"
       },
       "onSolid": {
         "$value": "{palette.warm.0}"
       },
       "subtle": {
-        "$value": "{palette.rose.50}"
+        "$value": "{palette.bordeaux.100}"
       },
       "subtleHover": {
-        "$value": "{palette.rose.100}"
+        "$value": "{palette.bordeaux.200}"
       },
       "border": {
-        "$value": "{palette.rose.500}"
+        "$value": "{palette.bordeaux.500}"
       },
       "text": {
-        "$value": "{palette.rose.700}"
+        "$value": "{palette.bordeaux.600}"
       }
     },
     "neutral": {
@@ -158,7 +161,7 @@
         "$value": "{palette.warm.500}"
       },
       "text": {
-        "$value": "{palette.warm.600}"
+        "$value": "#6a5a5e"
       }
     },
     "success": {
@@ -470,31 +473,86 @@
           "$value": "{color.pop.airmailBlue.text}"
         }
       }
+    },
+    "figure": {
+      "$description": "Champagne gold: numbers, counts and small details. Never an action. As text it needs a white surface or the panel; on the ivory page use it at 18px and up.",
+      "text": {
+        "$value": "#8c6a2e"
+      }
+    },
+    "support": {
+      "$description": "Dusty rose, kept as a supporting tint in the bordeaux family: 100 for soft fills, 300 for decoration, 500 for an icon on a rose tint or display type of 24px and up. Never a button, a link or body text.",
+      "rose": {
+        "100": {
+          "$value": "#f3e3e5"
+        },
+        "300": {
+          "$value": "#d7a9b1"
+        },
+        "500": {
+          "$value": "#b5707e"
+        }
+      }
+    },
+    "group": {
+      "$description": "Tints for the Addressed app's four areas: guests (champagne), send (dusty rose), site (sage) and day (stone). fill is a tile's ground and icon the drawing on it. They sort and never act.",
+      "guests": {
+        "fill": {
+          "$value": "#f6eedd"
+        },
+        "icon": {
+          "$value": "#8c6a2e"
+        }
+      },
+      "send": {
+        "fill": {
+          "$value": "{color.support.rose.100}"
+        },
+        "icon": {
+          "$value": "#8e2f3f"
+        }
+      },
+      "site": {
+        "fill": {
+          "$value": "#e9eee6"
+        },
+        "icon": {
+          "$value": "#4f6b4e"
+        }
+      },
+      "day": {
+        "fill": {
+          "$value": "#eeeae5"
+        },
+        "icon": {
+          "$value": "#5d5452"
+        }
+      }
     }
   },
   "shadow": {
     "$type": "shadow",
     "$description": "Rules over shadows. What does float is lifted by two layers tinted with the ink, never one grey blur.",
     "xs": {
-      "$value": "0 1px 1px 0 rgba(43, 35, 38, 0.05)"
+      "$value": "0 1px 1px 0 rgba(34, 20, 24, 0.05)"
     },
     "sm": {
-      "$value": "0 1px 2px 0 rgba(43, 35, 38, 0.06), 0 1px 1px 0 rgba(43, 35, 38, 0.04)"
+      "$value": "0 1px 2px 0 rgba(34, 20, 24, 0.06), 0 1px 1px 0 rgba(34, 20, 24, 0.04)"
     },
     "md": {
-      "$value": "0 1px 2px 0 rgba(43, 35, 38, 0.06), 0 4px 12px -4px rgba(43, 35, 38, 0.1)"
+      "$value": "0 1px 2px 0 rgba(34, 20, 24, 0.06), 0 4px 12px -4px rgba(34, 20, 24, 0.1)"
     },
     "lg": {
-      "$value": "0 1px 2px 0 rgba(43, 35, 38, 0.06), 0 8px 24px -12px rgba(43, 35, 38, 0.18)"
+      "$value": "0 1px 2px 0 rgba(34, 20, 24, 0.06), 0 8px 24px -12px rgba(34, 20, 24, 0.18)"
     },
     "xl": {
-      "$value": "0 1px 3px 0 rgba(43, 35, 38, 0.08), 0 16px 32px -12px rgba(43, 35, 38, 0.22)"
+      "$value": "0 1px 3px 0 rgba(34, 20, 24, 0.08), 0 16px 32px -12px rgba(34, 20, 24, 0.22)"
     },
     "2xl": {
-      "$value": "0 2px 4px 0 rgba(43, 35, 38, 0.08), 0 28px 56px -16px rgba(43, 35, 38, 0.28)"
+      "$value": "0 2px 4px 0 rgba(34, 20, 24, 0.08), 0 28px 56px -16px rgba(34, 20, 24, 0.28)"
     },
     "inset": {
-      "$value": "inset 0 1px 2px 0 rgba(43, 35, 38, 0.06)"
+      "$value": "inset 0 1px 2px 0 rgba(34, 20, 24, 0.06)"
     }
   }
 }

@@ -46,16 +46,18 @@ import '@usezeno/tokens/css';
 import '@usezeno/tokens/themes/addressed.css'; // then data-brand="addressed"
 import '@usezeno/tokens/registers.css'; // data-register="app" or "editorial"
 import '@usezeno/fonts/css'; // IBM Plex Sans and Mono, self-hosted
-import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
+import '@usezeno/fonts/newsreader.css'; // a display serif, where a page needs one
 ```
 
 - A brand theme (`src/tokens/themes/<brand>/base.json`, `light.json`,
   `dark.json`) overrides Zeno tokens and may add palette families, and
-  decorative colours of its own under `color.pop` and `color.category`. The
+  colours of its own in the groups `build-themes.mjs` names (`color.pop`,
+  `color.category`, `color.figure`, `color.support`, `color.group`). The
   build (`build-themes.mjs`) stops if it sets any other name Zeno does not
   define, and the contrast test runs every pair against the brand too.
   `dist/themes/<brand>.json` holds its resolved light and dark colours.
-- The Addressed theme has six pop colours: see
+- The Addressed theme is bordeaux and champagne: see
+  [The Addressed theme](#the-addressed-theme). It has six pop colours: see
   [Addressed pop colours](#addressed-pop-colours).
 - `data-register="app"` is the dense tool register, at Linear's density in
   IBM Plex Sans: a 13px body on a 19.5px line at -0.01em, 12px details on a
@@ -71,6 +73,54 @@ import '@usezeno/fonts/newsreader.css'; // the Addressed display serif
   `max-w-*`, `font-*`) always win; import the file as it is, unlayered.
 - The font files are in a separate package, `@usezeno/fonts`, so this one
   stays small. The font family tokens stay here.
+
+## The Addressed theme
+
+Bordeaux and champagne, in light and dark. Zeno's own token names carry the
+brand's values, and three groups are the brand's own.
+
+| Role                      | Token                                                 | Light                           | Dark                            |
+| ------------------------- | ----------------------------------------------------- | ------------------------------- | ------------------------------- |
+| Action, links, focus ring | `color.accent.solid`, `link.default`, `focus.ring`    | `#6e1f2e`                       | `#e0a2ac`                       |
+| Action, hovered           | `color.accent.solidHover`                             | `#5b1826`                       | `#ebbcc3`                       |
+| Text on the action        | `color.accent.onSolid`                                | `#ffffff`                       | `#1e0d12`                       |
+| Selected                  | `color.background.selected`, `accent.subtle`          | `#f4e6e3`                       | `#3a2228`                       |
+| Page, sheet, panel        | `color.background.page`, `surface`, `subtle`          | `#f7f2ea`, `#ffffff`, `#fbf7f1` | `#140d10`, `#1c1317`, `#241a1e` |
+| Ink                       | `color.text.primary`, `secondary`                     | `#221418`, `#6a5a5e`            | `#f4eae2`, `#d2c3bc`            |
+| Rule                      | `color.border.subtle`, `default`                      | `#e8dfd3`                       | `#33262b`                       |
+| Gold, for numbers         | `color.figure.text`                                   | `#8c6a2e`                       | `#e1c48a`                       |
+| Supporting rose           | `color.support.rose.100`, `300`, `500`                | `#f3e3e5`, `#d7a9b1`, `#b5707e` | `#33202a`, `#a86f7b`, `#c98e99` |
+| Area tints                | `color.group.<guests, send, site, day>.fill`, `.icon` | a tile and its icon             | the same                        |
+| The ramp                  | `palette.bordeaux.50` to `.950`                       | 600 is `#6e1f2e`                | the same                        |
+
+The rules:
+
+- Wine is for pressing: buttons, links, the focus ring, the selected item.
+- Gold is for numbers and small details, never an action. As text it needs a
+  white sheet or a panel; on the ivory page it is 4.47:1, so there use it at
+  18px and up.
+- The area tints are for the app's four areas. They sort and never act.
+- Rose is a supporting tint only: never a button, a link or body text.
+- Pop colours sort and celebrate inside a view.
+
+The third ink of the scheme, `#978789`, is 3.07:1 on the light page, so in
+the light theme it is only `color.text.disabled`, and `text.tertiary` and
+`text.placeholder` take the second ink.
+
+The font family is one face: `futura-pt`, then `Jost`, then `system-ui`.
+Zeno ships neither font: load Futura PT from your own Adobe Fonts kit and
+self-host Jost. `font.family.serif` points at the same face.
+
+`palette.rose` was removed with the dusty rose scheme. Read
+`palette.bordeaux` for the brand ramp and `color.support.rose` for a rose
+tint.
+
+In Swift and Kotlin the brand's own groups are types beside `Colors`, as the
+pop colours are: `Zeno.figure.text`, `Zeno.support.rose100` and
+`Zeno.group.guestsFill` in Swift (with `figureLight`, `figureDark` and so
+on), and `Zeno.FigureLight.text`, `Zeno.SupportLight.rose100` and
+`Zeno.GroupLight.guestsFill` in Kotlin (with `FigureDark`, `SupportDark`,
+`GroupDark`).
 
 ## Addressed pop colours
 
@@ -111,8 +161,9 @@ blue. Give the first group `1`, the second `2`, and so on, so a group keeps
 its colour everywhere. With more than four groups, start again at 1.
 
 `marigold` and `fern` have ramps and `color.pop` tokens and no place in the
-series. Marigold never goes beside gold numbers or another gold. Fern never
-goes beside a sage tint or `success`.
+series. Marigold never goes beside gold numbers (`color.figure.text`) or the
+guests tint (`color.group.guests`). Fern never goes beside the site tint
+(`color.group.site`) or `success`.
 
 `wash` is the ground of a highlight card, lighter than `subtle` in the light
 theme. A card is `wash` with a `border` edge, `text` for its figure and the
@@ -129,8 +180,8 @@ The rules, which the tests hold where they can:
 - A little goes far: most of a view is paper, white, ink and the accent.
 - Never colour alone: a tag has its label, a chart series has its name.
 
-A brand's own tints for its areas or sections (Addressed has four) are
-separate from these, and are not Zeno tokens.
+A brand's own tints for its areas or sections are separate from these.
+Addressed has four, in `color.group`.
 
 Version 0.4.0 also had `berry`, `coral` and `airmailRed`, and a series of
 nine in another order. Those three colours and `color.category.5` to `.9`

@@ -146,6 +146,53 @@ async function readAddressedPop() {
     });
 }
 
+/**
+ * The Addressed theme's own colours: every `color.*` token in light and dark,
+ * and its brand ramp. The pop colours have their own reader, above.
+ */
+async function readAddressedTheme() {
+  const tokensDir = join(root, 'packages/tokens');
+  const base = await readJson(
+    join(tokensDir, 'src/tokens/themes/addressed/base.json')
+  );
+  const built = await readJson(join(tokensDir, 'dist/themes/addressed.json'));
+  const css = await readFile(
+    join(tokensDir, 'dist/themes/addressed.css'),
+    'utf8'
+  );
+  const dark = new Map(
+    flatten(built.dark.color, ['color']).map(token => [
+      token.path.join('.'),
+      token.value,
+    ])
+  );
+  const tokens = flatten(built.light.color, ['color'])
+    .filter(token => !['pop', 'category'].includes(token.path[1]))
+    .map(token => {
+      const name = token.path.join('.');
+      return {
+        name,
+        variable: cssName(token.path),
+        light: String(token.value),
+        dark: String(dark.get(name) ?? ''),
+      };
+    });
+  const ramp = Object.entries(base.palette.bordeaux ?? {})
+    .filter(([step]) => !step.startsWith('$'))
+    .map(([step, token]) => ({
+      step,
+      variable: cssName(['palette', 'bordeaux', step]),
+      value: token.$value,
+    }));
+  if (ramp.length === 0) problems.push('addressed: no palette.bordeaux');
+  for (const { variable } of ramp) {
+    if (!css.includes(`${variable}:`)) {
+      problems.push(`addressed: ${variable} is not in themes/addressed.css`);
+    }
+  }
+  return { tokens, ramp };
+}
+
 // ---------------------------------------------------------------------------
 // Releases
 // ---------------------------------------------------------------------------
@@ -245,7 +292,10 @@ async function releasesPage(version) {
 
 async function main() {
   const tokens = await readTokens();
-  const addressed = { pop: await readAddressedPop() };
+  const addressed = {
+    pop: await readAddressedPop(),
+    theme: await readAddressedTheme(),
+  };
   const version = (await readJson(join(root, 'packages/styles/package.json')))
     .version;
   const releases = await releasesPage(version);
