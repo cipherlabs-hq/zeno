@@ -107,7 +107,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `${brand.footLine}<br />Copyright © ${new Date().getFullYear()} Cipher Labs. Released under the MIT License.`,
+      copyright: `${brand.footLine}<br />Copyright © ${new Date().getFullYear()} Cipher Labs. Released under the MIT License.<br />Built with <img class="footer__omega" src="/img/omega-purple.svg" alt="Cipher Labs logo" width="16" height="16" /> by <a href="https://thecipherlabs.com">Cipher Labs</a>`,
     },
     prism: {
       theme: codeTheme,
