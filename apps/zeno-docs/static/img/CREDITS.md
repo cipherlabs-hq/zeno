@@ -29,3 +29,6 @@ a lighter coat (#5a554e) so it stands off the page. The favicon puts the head
 on a tan tile (#8a5a1c). They replaced the cartoon avatar, lockups and
 sticker (`zeno-avatar.svg`, `zeno-lockup.svg`, `zeno-lockup-on-dark.svg`,
 `zeno-mascot-sticker.svg`), which are deleted.
+
+`zeno-social-card.png` (1200 × 630) is the site's link-preview card, drawn
+from `scripts/social-card.html` with `zeno-mark.svg` and Jost. No photograph.

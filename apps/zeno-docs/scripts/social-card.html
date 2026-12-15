@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  The site-wide link-preview card, static/img/zeno-social-card.png (1200 x 630), set in the new
+  direction ("A, Editorial": charcoal #1c1d1f on #f6f6f4, tan #7b5230, Jost) ahead of the site
+  rebuild. Docusaurus names it in themeConfig.image.
+
+  To redraw it: run `pnpm install`, open this file in Chromium at a 1200 x 630 viewport, and
+  screenshot #card to static/img/zeno-social-card.png. For example, from the repo root:
+    node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('file://'+process.cwd()+'/apps/zeno-docs/scripts/social-card.html');await p.evaluate(()=>document.fonts.ready);await p.locator('#card').screenshot({path:'apps/zeno-docs/static/img/zeno-social-card.png'});await b.close()})()"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zeno link card</title>
+    <style>
+      @font-face {
+        font-family: 'Jost';
+        font-weight: 100 900;
+        font-display: block;
+        src: url('../../../packages/fonts/node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2')
+          format('woff2');
+      }
+
+      :root {
+        --page: #f6f6f4;
+        --ink: #1c1d1f;
+        --ink-2: #55575c;
+        --tan: #7b5230;
+        --rule: #dcdbd6;
+      }
+
+      html,
+      body {
+        margin: 0;
+        background: var(--page);
+      }
+
+      #card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--page);
+        color: var(--ink);
+        font-family: 'Jost', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .head {
+        position: absolute;
+        top: 56px;
+        left: 80px;
+        right: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 34px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      .lockup img {
+        width: 52px;
+        height: 52px;
+      }
+
+      .kind {
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--tan);
+      }
+
+      .body {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 176px;
+        bottom: 112px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 980px;
+        font-size: 84px;
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+      }
+
+      h1 code {
+        font-family: inherit;
+        font-weight: 500;
+        color: var(--tan);
+      }
+
+      .line {
+        margin: 28px 0 0;
+        font-size: 27px;
+        line-height: 1.35;
+        color: var(--ink-2);
+      }
+
+      .foot {
+        position: absolute;
+        left: 80px;
+        bottom: 52px;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--ink-2);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="card">
+      <header class="head">
+        <div class="lockup">
+          <img src="../static/img/zeno-mark.svg" alt="" />Zeno
+        </div>
+        <div class="kind">Design system</div>
+      </header>
+      <main class="body">
+        <h1>A button is a <code>&lt;button&gt;</code> with a class.</h1>
+        <p class="line">
+          Design tokens, fonts, icons and a stylesheet for native HTML.
+        </p>
+      </main>
+      <footer class="foot">zeno.thecipherlabs.com</footer>
+    </div>
+  </body>
+</html>
