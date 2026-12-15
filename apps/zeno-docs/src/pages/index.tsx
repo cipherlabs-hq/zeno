@@ -119,7 +119,7 @@ export default function Home(): ReactNode {
             className="home__mascot"
             alt="Zeno, the small black dog the project is named after"
             width={320}
-            height={476}
+            height={480}
             sources={{
               light: useBaseUrl(brand.mascot),
               dark: useBaseUrl(brand.mascotOnDark),

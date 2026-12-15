@@ -13,13 +13,12 @@ export const brand = {
   /** The dog beside the word "Zeno", for a light background. */
   lockup: 'img/zeno-lockup.svg',
   /**
-   * A photograph-like portrait of Zeno, on white. Used large, on a light
-   * background, where the home page multiplies it into the page colour.
-   * See static/img/CREDITS.md.
+   * A photograph-like portrait of Zeno on the light theme's page colour
+   * (#f9fafd), its edges already faded into it. See static/img/CREDITS.md.
    */
   mascot: 'img/zeno-mascot.webp',
-  /** The same portrait cut out with a white keyline, for a dark background. */
-  mascotOnDark: 'img/zeno-mascot-sticker.webp',
+  /** The same pose on the dark theme's page colour (#101215), lit for it. */
+  mascotOnDark: 'img/zeno-mascot-dark.webp',
   footLine: 'Zeno is named after a dog, a small black Yorkie poodle mix.',
 } as const;
 
