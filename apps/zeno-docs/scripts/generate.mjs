@@ -5,7 +5,6 @@
 //   src/generated/tokens.json  the token tables
 //   src/generated/addressed.json  the Addressed theme's pop colours
 //   src/generated/site.json    the version, and whether it is published
-//   src/generated/brand.json   the lockup that is put in the page
 //
 // It reads the token build, CHANGELOG.md and .changeset/. All of its output
 // is ignored by git.
@@ -317,18 +316,6 @@ async function main() {
   await write(join(dataDir, 'tokens.json'), tokens);
   await write(join(dataDir, 'addressed.json'), addressed);
 
-  // The lockup for dark backgrounds draws its word in `currentColor`, so it
-  // has to be in the page, not in an <img>, to take the text colour.
-  const lockup = await readFile(
-    join(app, 'static/img/zeno-lockup-on-dark.svg'),
-    'utf8'
-  );
-  await write(join(dataDir, 'brand.json'), {
-    lockupOnDark: lockup
-      .replace(/<\?xml[^>]*\?>/, '')
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .trim(),
-  });
   await write(join(dataDir, 'site.json'), {
     version,
     published: releases.hasReleases,

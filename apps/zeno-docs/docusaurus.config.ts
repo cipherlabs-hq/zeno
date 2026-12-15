@@ -8,7 +8,26 @@ const config: Config = {
   tagline: 'Design tokens, fonts, icons and a stylesheet for native HTML',
   url: links.site,
   baseUrl: '/',
-  favicon: brand.avatar,
+  favicon: brand.favicon,
+  // A PNG for browsers that skip SVG favicons, and the home-screen icon.
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/png',
+        sizes: '32x32',
+        href: '/img/favicon-32.png',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'apple-touch-icon',
+        href: '/img/apple-touch-icon.png',
+      },
+    },
+  ],
   trailingSlash: false,
   // The site is served from the root, so the warning banner for a wrong base
   // URL is not needed. Leaving it out also drops one inline script, which keeps
@@ -47,7 +66,7 @@ const config: Config = {
 
   themeConfig: {
     navbar: {
-      // The brand link is drawn by src/theme/Logo, from the lockup files.
+      // The brand link is drawn by src/theme/Logo: the mark and the word.
       title: brand.name,
       items: [
         { to: '/get-started', label: 'Get started', position: 'left' },
