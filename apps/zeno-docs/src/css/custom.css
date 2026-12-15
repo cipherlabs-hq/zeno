@@ -187,6 +187,14 @@ html[data-theme='dark'] .site-lockup--dark {
   margin-top: var(--zeno-spacing-6);
 }
 
+/* "Built with [omega] by Cipher Labs": the purple omega, in its own colour, at text height. */
+.footer__omega {
+  display: inline-block;
+  height: 1rem;
+  vertical-align: -0.2em;
+  width: 1rem;
+}
+
 /* ---------------------------------------------------------------------------
  * Tables: they scroll inside themselves, the page never scrolls sideways
  * ------------------------------------------------------------------------ */
