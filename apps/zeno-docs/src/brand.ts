@@ -3,15 +3,18 @@
  * favicon and the home page all read from here. To change the mark, replace
  * the files in static/img or point these paths at new ones.
  *
- * The word in the lockups is Baloo 2 Bold (SIL Open Font License), converted
- * to outlines. The site does not load that typeface.
+ * The mark is Zeno's head in two tones, a charcoal coat and a light face,
+ * drawn from his portrait (see static/img/CREDITS.md). The navigation bar
+ * sets the word "Zeno" beside it in the site's own type.
  */
 export const brand = {
   name: 'Zeno',
-  /** The head in a circle. Used small: the favicon. */
-  avatar: 'img/zeno-avatar.svg',
-  /** The dog beside the word "Zeno", for a light background. */
-  lockup: 'img/zeno-lockup.svg',
+  /** The head on a tan tile. Used small: the favicon. */
+  favicon: 'img/zeno-favicon.svg',
+  /** The head, for a light background. */
+  mark: 'img/zeno-mark.svg',
+  /** The head with a lighter coat, so it stands off a dark background. */
+  markOnDark: 'img/zeno-mark-on-dark.svg',
   /**
    * A photograph-like portrait of Zeno on the light theme's page colour
    * (#f9fafd), its edges already faded into it. See static/img/CREDITS.md.

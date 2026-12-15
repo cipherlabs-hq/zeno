@@ -3,16 +3,12 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import type { Props } from '@theme/Logo';
 import { type ReactNode } from 'react';
 import { brand } from '../../brand';
-import mark from '../../generated/brand.json';
 
 /**
- * The brand link in the navigation bar: the Zeno lockup, the dog beside the
- * word.
- *
- * The word in both lockup files is drawn in `currentColor`. As a plain image
- * that is black, which suits the light theme. On the dark theme the markup of
- * the file is put in the page itself, unchanged, so the word takes the text
- * colour. scripts/generate.mjs reads it from static/img.
+ * The brand link in the navigation bar: Zeno's head beside the word "Zeno".
+ * The head has a light and a dark file (the dark one's coat is lighter so it
+ * stands off the page); CSS shows the one that suits the theme. The word is
+ * text, in the site's type, so it takes the text colour.
  */
 export default function Logo({
   imageClassName,
@@ -21,19 +17,24 @@ export default function Logo({
 }: Props): ReactNode {
   return (
     <Link to={useBaseUrl('/')} {...rest} aria-label={`${brand.name}, home`}>
-      <span className={imageClassName}>
+      <span className={`${imageClassName ?? ''} site-brand`}>
         <img
-          className="site-lockup site-lockup--light"
-          src={useBaseUrl(brand.lockup)}
+          className="site-mark site-mark--light"
+          src={useBaseUrl(brand.mark)}
           alt=""
-          width={96}
+          width={32}
           height={32}
         />
-        <span
-          className="site-lockup site-lockup--dark"
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: mark.lockupOnDark }}
+        <img
+          className="site-mark site-mark--dark"
+          src={useBaseUrl(brand.markOnDark)}
+          alt=""
+          width={32}
+          height={32}
         />
+        <span className="site-wordmark" aria-hidden="true">
+          {brand.name}
+        </span>
       </span>
     </Link>
   );

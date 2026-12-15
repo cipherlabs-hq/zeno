@@ -1,7 +1,7 @@
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./apps/zeno-docs/static/img/zeno-mascot-sticker.svg">
-    <img src="./apps/zeno-docs/static/img/zeno-lockup.svg" alt="" height="64">
+    <source media="(prefers-color-scheme: dark)" srcset="./apps/zeno-docs/static/img/zeno-mark-on-dark.svg">
+    <img src="./apps/zeno-docs/static/img/zeno-mark.svg" alt="" height="64">
   </picture>
 </p>
 

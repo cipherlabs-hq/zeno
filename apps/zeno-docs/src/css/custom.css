@@ -160,25 +160,32 @@ kbd {
   margin-right: var(--zeno-spacing-6);
 }
 
-.site-lockup {
-  color: var(--zeno-color-text-primary);
+.site-brand {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--zeno-spacing-2);
+}
+
+.site-mark {
   display: block;
   height: 2rem;
-  width: 6rem;
+  width: 2rem;
 }
 
-.site-lockup > svg {
-  display: block;
-  height: 100%;
-  width: 100%;
+.site-wordmark {
+  color: var(--zeno-color-text-primary);
+  font-size: var(--zeno-font-size-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
-.site-lockup--dark,
-html[data-theme='dark'] .site-lockup--light {
+.site-mark--dark,
+html[data-theme='dark'] .site-mark--light {
   display: none;
 }
 
-html[data-theme='dark'] .site-lockup--dark {
+html[data-theme='dark'] .site-mark--dark {
   display: block;
 }
 
