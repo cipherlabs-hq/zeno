@@ -12,6 +12,7 @@ const read = async path =>
 const sets = {
   zeno: await read('../dist/tokens.json'),
   addressed: await read('../dist/themes/addressed.json'),
+  cipherlabs: await read('../dist/themes/cipherlabs.json'),
 };
 
 function lookup(built, theme, path) {

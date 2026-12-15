@@ -1,0 +1,52 @@
+{
+  "palette": {
+    "$type": "color",
+    "cream": {
+      "$description": "The Cipher Labs grounds: 50 is paper (a sheet), 100 the cream page, 200 the deeper cream of a panel, 300 a pressed or muted fill.",
+      "50": { "$value": "#fbf8f1" },
+      "100": { "$value": "#f6f0e4" },
+      "200": { "$value": "#ede4d3" },
+      "300": { "$value": "#eae1cf" }
+    },
+    "ink": {
+      "$description": "The Cipher Labs ink: 900 for text (15.3:1 on cream), 600 for secondary text (6.3:1), 500 for the boundary of a control (3.8:1 on cream, 3.4:1 on the deeper cream), 300 for disabled text.",
+      "300": { "$value": "#a49d90" },
+      "500": { "$value": "#7e7a73" },
+      "600": { "$value": "#5c574f" },
+      "800": { "$value": "#3a3630" },
+      "900": { "$value": "#1c1a17" }
+    },
+    "purple": {
+      "$description": "Royal purple, for actions only: buttons, links, the focus ring and the selected item. 700 (#45108a) is the brand colour.",
+      "700": { "$value": "#45108a" },
+      "800": { "$value": "#340a6b" },
+      "900": { "$value": "#27074f" }
+    },
+    "gold": {
+      "$description": "Old gold, for numbers, rules and line art, never an action. 300 (#c9a227) is decoration only (2.1:1 on cream); 500 draws lines and boxes (3:1); 700 is gold text at any size.",
+      "300": { "$value": "#c9a227" },
+      "500": { "$value": "#a8861c" },
+      "700": { "$value": "#7d6210" }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "futura-pt",
+          "Jost",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif"
+        ],
+        "$description": "Futura PT, then Jost. Zeno ships Jost (@usezeno/fonts/css); Futura PT comes from your own Adobe Fonts kit."
+      },
+      "serif": {
+        "$value": "{font.family.sans}",
+        "$description": "Cipher Labs has one face: the display slot uses the sans in every register."
+      }
+    }
+  }
+}

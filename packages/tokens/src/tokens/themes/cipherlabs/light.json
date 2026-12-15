@@ -1,0 +1,96 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "page": { "$value": "{palette.cream.100}" },
+      "surface": { "$value": "{palette.cream.50}" },
+      "paper": { "$value": "{palette.cream.100}" },
+      "subtle": { "$value": "{palette.cream.200}" },
+      "muted": { "$value": "{palette.cream.300}" },
+      "hover": { "$value": "rgba(28, 26, 23, 0.06)" },
+      "active": { "$value": "rgba(28, 26, 23, 0.1)" },
+      "selected": { "$value": "{palette.cream.200}" },
+      "disabled": { "$value": "{palette.cream.200}" },
+      "inverse": { "$value": "{palette.ink.900}" },
+      "scrim": { "$value": "rgba(28, 26, 23, 0.5)" }
+    },
+    "text": {
+      "primary": { "$value": "{palette.ink.900}" },
+      "secondary": { "$value": "{palette.ink.600}" },
+      "tertiary": { "$value": "{palette.ink.600}" },
+      "placeholder": { "$value": "{palette.ink.600}" },
+      "disabled": { "$value": "{palette.ink.300}" },
+      "inverse": { "$value": "{palette.cream.100}" },
+      "invalid": { "$value": "#9b1c1c" }
+    },
+    "border": {
+      "subtle": { "$value": "rgba(28, 26, 23, 0.12)" },
+      "default": { "$value": "rgba(28, 26, 23, 0.12)" },
+      "strong": { "$value": "rgba(28, 26, 23, 0.24)" },
+      "control": {
+        "$value": "{palette.ink.500}",
+        "$description": "Opaque, so it holds 3:1 on every ground: 3.8:1 on cream, 3.4:1 on the deeper cream."
+      },
+      "controlHover": { "$value": "{palette.ink.600}" },
+      "disabled": { "$value": "rgba(28, 26, 23, 0.12)" },
+      "invalid": { "$value": "#9b1c1c" },
+      "hairline": { "$value": "rgba(28, 26, 23, 0.08)" }
+    },
+    "focus": {
+      "ring": { "$value": "{palette.purple.700}" }
+    },
+    "link": {
+      "default": { "$value": "{palette.purple.700}" },
+      "hover": { "$value": "{palette.purple.800}" },
+      "active": { "$value": "{palette.purple.900}" },
+      "visited": { "$value": "{palette.purple.700}" }
+    },
+    "selection": {
+      "background": { "$value": "{palette.cream.300}" },
+      "text": { "$value": "{palette.ink.900}" }
+    },
+    "accent": {
+      "solid": { "$value": "{palette.purple.700}" },
+      "solidHover": { "$value": "{palette.purple.800}" },
+      "solidActive": { "$value": "{palette.purple.900}" },
+      "onSolid": { "$value": "{palette.cream.100}" },
+      "subtle": { "$value": "{palette.cream.200}" },
+      "subtleHover": { "$value": "{palette.cream.300}" },
+      "border": { "$value": "{palette.purple.700}" },
+      "text": { "$value": "{palette.purple.700}" }
+    },
+    "neutral": {
+      "solid": { "$value": "{palette.ink.900}" },
+      "solidHover": { "$value": "{palette.ink.800}" },
+      "solidActive": { "$value": "{palette.ink.900}" },
+      "onSolid": { "$value": "{palette.cream.100}" },
+      "subtle": { "$value": "{palette.cream.200}" },
+      "subtleHover": { "$value": "{palette.cream.300}" },
+      "border": { "$value": "{palette.ink.500}" },
+      "text": { "$value": "{palette.ink.600}" }
+    },
+    "success": {
+      "border": {
+        "$value": "{palette.green.600}",
+        "$description": "One step darker than Zeno's, so the outline holds 3:1 on cream."
+      }
+    },
+    "info": {
+      "border": {
+        "$value": "{palette.cyan.600}",
+        "$description": "One step darker than Zeno's, so the outline holds 3:1 on cream."
+      }
+    },
+    "figure": {
+      "$description": "Gold ink for numbers, folios and small details: 5.1:1 on cream, 4.6:1 on the deeper cream. Never an action.",
+      "text": { "$value": "{palette.gold.700}" }
+    },
+    "support": {
+      "$description": "Old gold for rules, the grid and line art. rule (#c9a227) is decoration only and promises nothing; line (#a8861c) is 3:1 on cream, for the boxes and arrows of a diagram.",
+      "gold": {
+        "rule": { "$value": "{palette.gold.300}" },
+        "line": { "$value": "{palette.gold.500}" }
+      }
+    }
+  }
+}

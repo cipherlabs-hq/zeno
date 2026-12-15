@@ -60,7 +60,7 @@ the detail.
 | ----------------- | ------------------------------------------------------------------------------------------------------- |
 | `@usezeno/tokens` | Design tokens: CSS custom properties with light and dark themes, registers, a JS and JSON export        |
 | `@usezeno/styles` | The stylesheet: compiled CSS for every part, one file per part, and the Sass helpers it is written with |
-| `@usezeno/fonts`  | Self-hosted IBM Plex and Newsreader: `@font-face` stylesheets and the woff2 files they name             |
+| `@usezeno/fonts`  | Self-hosted Jost, IBM Plex Mono and Newsreader: `@font-face` stylesheets and the woff2 files they name  |
 | `@usezeno/icons`  | The icon set: React components, a sprite and SVG files                                                  |
 | `@usezeno/docs`   | Documentation site, built with Docusaurus (not published)                                               |
 

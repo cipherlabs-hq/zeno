@@ -2,10 +2,10 @@
   "font": {
     "family": {
       "$type": "fontFamily",
-      "$description": "IBM Plex is named first. Import @usezeno/fonts/css to self-host it from your own bundle; without it the system stack is used.",
+      "$description": "Jost is named first for the sans, IBM Plex Mono for the mono. Import @usezeno/fonts/css to self-host both from your own bundle; without it the system stacks are used.",
       "sans": {
         "$value": [
-          "IBM Plex Sans",
+          "Jost",
           "system-ui",
           "-apple-system",
           "Segoe UI",
@@ -27,14 +27,8 @@
         ]
       },
       "serif": {
-        "$value": [
-          "IBM Plex Serif",
-          "Georgia",
-          "Cambria",
-          "Times New Roman",
-          "serif"
-        ],
-        "$description": "The serif a brand reads in. @usezeno/fonts/ibm-plex-serif.css loads Plex Serif; a brand theme may name another."
+        "$value": "{font.family.sans}",
+        "$description": "The serif a brand reads in. Zeno's default theme has one face, so it points at the sans and data-register=\"editorial\" sets its headings in Jost. A theme may name a serif: @usezeno/fonts/newsreader.css and ibm-plex-serif.css load two."
       },
       "display": {
         "$value": "{font.family.sans}",

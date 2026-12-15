@@ -44,8 +44,9 @@ system asks for dark. The `data-theme` attribute overrides that:
 ```js
 import '@usezeno/tokens/css';
 import '@usezeno/tokens/themes/addressed.css'; // then data-brand="addressed"
+// or '@usezeno/tokens/themes/cipherlabs.css', then data-brand="cipherlabs"
 import '@usezeno/tokens/registers.css'; // data-register="app" or "editorial"
-import '@usezeno/fonts/css'; // IBM Plex Sans and Mono, self-hosted
+import '@usezeno/fonts/css'; // Jost and IBM Plex Mono, self-hosted
 import '@usezeno/fonts/newsreader.css'; // a display serif, where a page needs one
 ```
 
@@ -55,12 +56,18 @@ import '@usezeno/fonts/newsreader.css'; // a display serif, where a page needs o
   `color.category`, `color.figure`, `color.support`, `color.group`). The
   build (`build-themes.mjs`) stops if it sets any other name Zeno does not
   define, and the contrast test runs every pair against the brand too.
-  `dist/themes/<brand>.json` holds its resolved light and dark colours.
+  `dist/themes/<brand>.json` holds its resolved light and dark colours. A
+  brand with no `dark.json` is light only: its stylesheet sets every colour
+  to the light value, and the operating system's dark setting does not reach
+  it.
 - The Addressed theme is bordeaux and champagne: see
   [The Addressed theme](#the-addressed-theme). It has six pop colours: see
   [Addressed pop colours](#addressed-pop-colours).
+- The Cipher Labs theme (`cipherlabs`) is light only: cream grounds, ink
+  `#1c1a17`, royal purple `#45108a` for actions only, old gold for numbers
+  (`color.figure.text`) and rules (`color.support.gold`), Futura PT then Jost.
 - `data-register="app"` is the dense tool register, at Linear's density in
-  IBM Plex Sans: a 13px body on a 19.5px line at -0.01em, 12px details on a
+  the sans: a 13px body on a 19.5px line at -0.01em, 12px details on a
   16px line (`--zeno-font-size-detail`), weights 400, 510 and 590, tabular
   numerals, 28px controls (24px compact) on the `--zeno-control-height-*`
   scale, and row heights for nav (28px), table rows (36px) and headers (32px)

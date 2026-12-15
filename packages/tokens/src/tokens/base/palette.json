@@ -1,8 +1,110 @@
 {
   "palette": {
     "$type": "color",
+    "charcoal": {
+      "$description": "Zeno's neutrals, from his coat: charcoal to silver with the faintest warm cast. The ramp of the default theme. Steps are named for where they sit, and some exist for one role: 500 (#8a8d91) is for icons in the light theme and tertiary text in the dark one, never body text on a light ground; 550 and 600 are the light and dark control boundaries.",
+      "0": {
+        "$value": "#ffffff"
+      },
+      "50": {
+        "$value": "#f6f6f4"
+      },
+      "75": {
+        "$value": "#eeeeec"
+      },
+      "100": {
+        "$value": "#ecebe8"
+      },
+      "200": {
+        "$value": "#e2e1dd"
+      },
+      "300": {
+        "$value": "#d0cfcb"
+      },
+      "400": {
+        "$value": "#b9bbbe"
+      },
+      "500": {
+        "$value": "#8a8d91"
+      },
+      "550": {
+        "$value": "#828387"
+      },
+      "600": {
+        "$value": "#6c6e72"
+      },
+      "650": {
+        "$value": "#66696d"
+      },
+      "700": {
+        "$value": "#53565a"
+      },
+      "800": {
+        "$value": "#3a3c3f"
+      },
+      "850": {
+        "$value": "#2c2d30"
+      },
+      "875": {
+        "$value": "#232427"
+      },
+      "900": {
+        "$value": "#1c1d1f"
+      },
+      "925": {
+        "$value": "#1a1b1d"
+      },
+      "950": {
+        "$value": "#121314"
+      },
+      "1000": {
+        "$value": "#000000"
+      }
+    },
+    "tan": {
+      "$description": "Zeno's tan, the accent of the default theme: buttons, links, the focus ring and the selected item. 600 (#7b5230) is the light accent and 300 (#d6ab7f) the dark one; 975 is the dark label on it.",
+      "50": {
+        "$value": "#f8f3ed"
+      },
+      "100": {
+        "$value": "#f1e8de"
+      },
+      "150": {
+        "$value": "#e9dccd"
+      },
+      "200": {
+        "$value": "#e4c19c"
+      },
+      "300": {
+        "$value": "#d6ab7f"
+      },
+      "400": {
+        "$value": "#b98b5e"
+      },
+      "500": {
+        "$value": "#9a6c42"
+      },
+      "600": {
+        "$value": "#7b5230"
+      },
+      "700": {
+        "$value": "#643f22"
+      },
+      "800": {
+        "$value": "#4e301a"
+      },
+      "900": {
+        "$value": "#3a2a1f"
+      },
+      "950": {
+        "$value": "#2e2620"
+      },
+      "975": {
+        "$value": "#1c1410"
+      }
+    },
     "gray": {
-      "$description": "Neutral ramp with a slight cool cast. 0 is white, 1000 is black.",
+      "$description": "The cool neutral ramp of Zeno up to 0.6. The default theme reads palette.charcoal now; gray stays for themes and code that name it. 0 is white, 1000 is black.",
       "0": {
         "$value": "#ffffff"
       },
@@ -47,7 +149,7 @@
       }
     },
     "blue": {
-      "$description": "The single accent hue of the default theme.",
+      "$description": "The accent of Zeno up to 0.6. The default theme reads palette.tan now; blue stays for themes and code that name it.",
       "50": {
         "$value": "#f2f7fe"
       },

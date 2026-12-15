@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
+  existsSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -368,9 +369,17 @@ for (const theme of ['zeno', ...brands]) {
     }
   });
 
-  test(`${theme}: light and dark are different themes`, () => {
+  // A brand with no dark.json is light only, and its dark colours are its
+  // light ones.
+  const lightOnly =
+    theme !== 'zeno' &&
+    !existsSync(
+      new URL(`../src/tokens/themes/${theme}/dark.json`, import.meta.url)
+    );
+  test(`${theme}: light and dark are ${lightOnly ? 'the same, light only' : 'different themes'}`, () => {
     const page = model.semantic.find(c => c.name === 'backgroundPage');
-    assert.notDeepEqual(page.light, page.dark);
+    if (lightOnly) assert.deepEqual(page.light, page.dark);
+    else assert.notDeepEqual(page.light, page.dark);
   });
 }
 
