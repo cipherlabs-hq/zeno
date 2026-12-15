@@ -66,6 +66,24 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // The link-preview card (og:image and twitter:image on every page), drawn
+    // from scripts/social-card.html in the new direction ahead of the rebuild.
+    image: 'img/zeno-social-card.png',
+    metadata: [
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:type', content: 'image/png' },
+      {
+        property: 'og:image:alt',
+        content:
+          'Zeno link card reading “A button is a <button> with a class.”, with the line “Design tokens, fonts, icons and a stylesheet for native HTML.” beneath it.',
+      },
+      {
+        name: 'twitter:image:alt',
+        content:
+          'Zeno link card reading “A button is a <button> with a class.”, with the line “Design tokens, fonts, icons and a stylesheet for native HTML.” beneath it.',
+      },
+    ],
     navbar: {
       // The brand link is drawn by src/theme/Logo: the mark and the word.
       title: brand.name,
