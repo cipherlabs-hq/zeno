@@ -168,7 +168,14 @@ in a few named groups (`color.pop`, `color.category`, `color.figure`,
 Zeno does not define, so every part keeps working under it. Each brand is
 tested against the same contrast pairs as Zeno, in light and dark.
 
-`@usezeno/tokens` ships one, `addressed`: bordeaux for everything that can
+`@usezeno/tokens` ships two.
+
+| Theme        | Stylesheet                              | Light and dark | What it is                                                                                                                      |
+| ------------ | --------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `addressed`  | `@usezeno/tokens/themes/addressed.css`  | both           | Bordeaux and champagne, Futura PT then Jost, controls 6px and cards 4px                                                         |
+| `cipherlabs` | `@usezeno/tokens/themes/cipherlabs.css` | light only     | Cream grounds, near-black ink, royal purple for actions only, old gold for numbers and rules, Futura PT then Jost, 6px controls |
+
+`addressed` is bordeaux for everything that can
 be pressed, champagne gold for numbers, an ivory page under white sheets, a
 warm ink in place of black, a brick for danger, one face (Futura PT, then
 Jost) and square-ish corners (controls 6px, cards 4px). Its colours and
@@ -188,6 +195,24 @@ import '@usezeno/tokens/themes/addressed.css';
 and dark rules as the tokens: the operating system decides, and `data-theme`
 on `<html>`, on the branded element or inside it forces one theme.
 
+`cipherlabs` is the theme of thecipherlabs.com: a cream page
+(`#f6f0e4`) under paper sheets (`#fbf8f1`) with deeper cream panels
+(`#ede4d3`), ink `#1c1a17` and `#5c574f`, royal purple `#45108a` for
+buttons, links, the focus ring and the selected item and for nothing else,
+and old gold for numbers (`color.figure.text`, `#7d6210`) and for rules and
+line art (`color.support.gold`). It is light only, like the site: it has no
+`dark.json`, so its stylesheet sets every colour to its light value and the
+operating system's dark setting does not reach it.
+
+```js
+import '@usezeno/tokens/css';
+import '@usezeno/tokens/themes/cipherlabs.css';
+```
+
+```html
+<html data-brand="cipherlabs"></html>
+```
+
 ## Registers
 
 A register changes type, not colour, so it works under any brand and either
@@ -197,10 +222,10 @@ theme. Load the stylesheet, then set `data-register` on a page or a section:
 import '@usezeno/tokens/registers.css';
 ```
 
-| Markup                      | For                       | What changes                                                                                                                                                                                                                                        |
-| --------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data-register="app"`       | the tool: dense views     | Linear's density in IBM Plex Sans: a 13px body on 19.5px at -0.01em, 12px details on 16px, weights 400/510/590, tabular numerals, 28px controls (24px compact), 28px nav rows, 36px table rows, 32px headers; on touch 44px targets and 16px fields |
-| `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; the paper colour as the background                                                                                                    |
+| Markup                      | For                       | What changes                                                                                                                                                                                                                                   |
+| --------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-register="app"`       | the tool: dense views     | Linear's density in the sans: a 13px body on 19.5px at -0.01em, 12px details on 16px, weights 400/510/590, tabular numerals, 28px controls (24px compact), 28px nav rows, 36px table rows, 32px headers; on touch 44px targets and 16px fields |
+| `data-register="editorial"` | guest and marketing pages | `h1` to `h3` use the display slot at normal tracking and 1.05 line height; running text keeps a 65ch measure; the paper colour as the background                                                                                               |
 
 The registers' rules that style elements (the register's font and size,
 headings, the 65ch measure, the paper colour) are in the `base` cascade
@@ -210,13 +235,13 @@ you import the file. With Tailwind v4 they join its `base` layer, before
 a heading wins. The `--zeno-*` variables a register sets are not layered, so a
 register on `<html>` overrides the token defaults there.
 
-The app register follows Linear's density, in IBM Plex Sans:
+The app register follows Linear's density, in the sans:
 
 - Body text is 13px on a 19.5px line (`--zeno-font-size-md`, line height 1.5)
   at -0.01em. Details (labels, timestamps, badges, table headers, helper text)
   are 12px on a 16px line: `--zeno-font-size-detail` and
   `--zeno-font-line-height-detail`.
-- Weights sit on Plex Sans's variable axis: 400 for body,
+- Weights sit on the sans's variable axis (Jost's by default): 400 for body,
   `--zeno-font-weight-medium` 510 and `--zeno-font-weight-semibold` 590. Load
   the variable face (`@usezeno/fonts/css`) for those in-between weights.
 - Numerals are tabular.
@@ -294,17 +319,21 @@ page that wants a paper grain lays its own over it.
 
 ## Fonts
 
-The font tokens name IBM Plex Sans, IBM Plex Mono and IBM Plex Serif first,
-followed by system fonts. The files are in a separate package,
+The font tokens name Jost and IBM Plex Mono first, followed by system
+fonts. Zeno's default theme has one face: the serif token points at the
+sans, so the editorial register sets its headings in Jost too. A theme that
+wants a serif names one, and `@usezeno/fonts` carries two. Up to 0.6 the
+sans was IBM Plex Sans; its files are still in `@usezeno/fonts`. The files are in a separate package,
 `@usezeno/fonts`, so your own build serves them; nothing comes from a font
 CDN, and `@usezeno/tokens` stays small.
 
-| Import                                 | Loads                                                                                    |
-| -------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `@usezeno/fonts/css`                   | IBM Plex Sans (variable, 100 to 700) and Plex Mono 400 and 500, Latin and Latin Extended |
-| `@usezeno/fonts/ibm-plex-serif.css`    | IBM Plex Serif 300, 400 and 400 italic                                                   |
-| `@usezeno/fonts/newsreader.css`        | Newsreader roman, variable weight and optical size, Latin only                           |
-| `@usezeno/fonts/newsreader-italic.css` | Newsreader italic, on its own, for pages that need it                                    |
+| Import                                 | Loads                                                                                             |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `@usezeno/fonts/css`                   | Jost (variable, 100 to 900, roman and italic) and Plex Mono 400 and 500, Latin and Latin Extended |
+| `@usezeno/fonts/ibm-plex-sans.css`     | IBM Plex Sans (variable, 100 to 700), the default sans up to 0.6                                  |
+| `@usezeno/fonts/ibm-plex-serif.css`    | IBM Plex Serif 300, 400 and 400 italic                                                            |
+| `@usezeno/fonts/newsreader.css`        | Newsreader roman, variable weight and optical size, Latin only                                    |
+| `@usezeno/fonts/newsreader-italic.css` | Newsreader italic, on its own, for pages that need it                                             |
 
 Every face uses `font-display: swap` and a `unicode-range`, so a browser
 downloads a subset only when the page uses its characters. Bundlers that
@@ -314,7 +343,8 @@ handle CSS `url()` (Vite, webpack, Parcel) copy the files into your build.
 body text, labels or tables. It is the sans by default and in the app
 register. The editorial register sets it to `--zeno-font-family-serif` on the
 element that carries `data-register="editorial"`, so the serif reaches only
-what is inside that register.
+what is inside that register. In Zeno's default theme the serif is the sans,
+so the slot changes nothing until a theme names a serif.
 
 Read the slot where it is used: `font-family: var(--zeno-font-family-display)`.
 A variable of your own defined at `:root` as

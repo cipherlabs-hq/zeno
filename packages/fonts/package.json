@@ -1,7 +1,7 @@
 {
   "name": "@usezeno/fonts",
   "version": "0.6.0",
-  "description": "Self-hosted IBM Plex and Newsreader for Zeno: @font-face stylesheets and the woff2 files they name, from Fontsource",
+  "description": "Self-hosted Jost, IBM Plex and Newsreader for Zeno: @font-face stylesheets and the woff2 files they name, from Fontsource",
   "license": "(MIT AND OFL-1.1)",
   "homepage": "https://zeno.thecipherlabs.com",
   "repository": {
@@ -14,6 +14,7 @@
   },
   "keywords": [
     "fonts",
+    "jost",
     "ibm-plex",
     "newsreader",
     "self-hosted",
@@ -28,6 +29,10 @@
     "./css": {
       "types": "./dist/fonts.css.d.ts",
       "default": "./dist/fonts.css"
+    },
+    "./ibm-plex-sans.css": {
+      "types": "./dist/ibm-plex-sans.css.d.ts",
+      "default": "./dist/ibm-plex-sans.css"
     },
     "./ibm-plex-serif.css": {
       "types": "./dist/ibm-plex-serif.css.d.ts",
@@ -56,6 +61,7 @@
   },
   "devDependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
+    "@fontsource-variable/jost": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-serif": "^5.3.0"

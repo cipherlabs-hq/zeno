@@ -3,20 +3,20 @@
     "$type": "color",
     "background": {
       "page": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.charcoal.950}"
       },
       "surface": {
-        "$value": "{palette.gray.900}"
+        "$value": "{palette.charcoal.925}"
       },
       "paper": {
-        "$value": "{palette.gray.950}",
+        "$value": "{palette.charcoal.950}",
         "$description": "Stationery: the background of editorial and guest-facing pages. A brand theme gives it a warm tint."
       },
       "subtle": {
-        "$value": "{palette.gray.850}"
+        "$value": "{palette.charcoal.875}"
       },
       "muted": {
-        "$value": "{palette.gray.800}"
+        "$value": "{palette.charcoal.850}"
       },
       "hover": {
         "$value": "rgba(255, 255, 255, 0.08)"
@@ -25,13 +25,13 @@
         "$value": "rgba(255, 255, 255, 0.12)"
       },
       "selected": {
-        "$value": "{palette.blue.950}"
+        "$value": "{palette.tan.950}"
       },
       "disabled": {
-        "$value": "{palette.gray.850}"
+        "$value": "{palette.charcoal.875}"
       },
       "inverse": {
-        "$value": "{palette.gray.100}"
+        "$value": "{palette.charcoal.75}"
       },
       "scrim": {
         "$value": "rgba(0, 0, 0, 0.65)"
@@ -39,22 +39,22 @@
     },
     "text": {
       "primary": {
-        "$value": "{palette.gray.50}"
+        "$value": "{palette.charcoal.75}"
       },
       "secondary": {
-        "$value": "{palette.gray.300}"
+        "$value": "{palette.charcoal.400}"
       },
       "tertiary": {
-        "$value": "{palette.gray.400}"
+        "$value": "{palette.charcoal.500}"
       },
       "placeholder": {
-        "$value": "{palette.gray.400}"
+        "$value": "{palette.charcoal.500}"
       },
       "disabled": {
-        "$value": "{palette.gray.600}"
+        "$value": "{palette.charcoal.700}"
       },
       "inverse": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.charcoal.950}"
       },
       "invalid": {
         "$value": "{palette.red.300}"
@@ -62,22 +62,22 @@
     },
     "border": {
       "subtle": {
-        "$value": "{palette.gray.800}"
+        "$value": "{palette.charcoal.850}"
       },
       "default": {
-        "$value": "{palette.gray.700}"
+        "$value": "{palette.charcoal.800}"
       },
       "strong": {
-        "$value": "{palette.gray.600}"
+        "$value": "{palette.charcoal.700}"
       },
       "control": {
-        "$value": "{palette.gray.500}"
+        "$value": "{palette.charcoal.600}"
       },
       "controlHover": {
-        "$value": "{palette.gray.400}"
+        "$value": "{palette.charcoal.500}"
       },
       "disabled": {
-        "$value": "{palette.gray.700}"
+        "$value": "{palette.charcoal.800}"
       },
       "invalid": {
         "$value": "{palette.red.400}"
@@ -97,18 +97,18 @@
     },
     "focus": {
       "ring": {
-        "$value": "{palette.blue.400}"
+        "$value": "{palette.tan.300}"
       }
     },
     "link": {
       "default": {
-        "$value": "{palette.blue.300}"
+        "$value": "{palette.tan.300}"
       },
       "hover": {
-        "$value": "{palette.blue.200}"
+        "$value": "{palette.tan.200}"
       },
       "active": {
-        "$value": "{palette.blue.100}"
+        "$value": "{palette.tan.100}"
       },
       "visited": {
         "$value": "{palette.violet.300}"
@@ -116,62 +116,62 @@
     },
     "selection": {
       "background": {
-        "$value": "{palette.blue.800}"
+        "$value": "{palette.tan.800}"
       },
       "text": {
-        "$value": "{palette.gray.0}"
+        "$value": "{palette.charcoal.0}"
       }
     },
     "accent": {
       "solid": {
-        "$value": "{palette.blue.400}"
+        "$value": "{palette.tan.300}"
       },
       "solidHover": {
-        "$value": "{palette.blue.300}"
+        "$value": "{palette.tan.200}"
       },
       "solidActive": {
-        "$value": "{palette.blue.200}"
+        "$value": "{palette.tan.100}"
       },
       "onSolid": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.tan.975}"
       },
       "subtle": {
-        "$value": "{palette.blue.950}"
+        "$value": "{palette.tan.950}"
       },
       "subtleHover": {
-        "$value": "{palette.blue.900}"
+        "$value": "{palette.tan.900}"
       },
       "border": {
-        "$value": "{palette.blue.500}"
+        "$value": "{palette.tan.500}"
       },
       "text": {
-        "$value": "{palette.blue.300}"
+        "$value": "{palette.tan.300}"
       }
     },
     "neutral": {
       "solid": {
-        "$value": "{palette.gray.200}"
+        "$value": "{palette.charcoal.200}"
       },
       "solidHover": {
-        "$value": "{palette.gray.100}"
+        "$value": "{palette.charcoal.100}"
       },
       "solidActive": {
-        "$value": "{palette.gray.0}"
+        "$value": "{palette.charcoal.0}"
       },
       "onSolid": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.charcoal.950}"
       },
       "subtle": {
-        "$value": "{palette.gray.850}"
+        "$value": "{palette.charcoal.875}"
       },
       "subtleHover": {
-        "$value": "{palette.gray.800}"
+        "$value": "{palette.charcoal.850}"
       },
       "border": {
-        "$value": "{palette.gray.500}"
+        "$value": "{palette.charcoal.600}"
       },
       "text": {
-        "$value": "{palette.gray.300}"
+        "$value": "{palette.charcoal.400}"
       }
     },
     "success": {
@@ -185,7 +185,7 @@
         "$value": "{palette.green.200}"
       },
       "onSolid": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.charcoal.950}"
       },
       "subtle": {
         "$value": "{palette.green.950}"
@@ -211,7 +211,7 @@
         "$value": "{palette.amber.200}"
       },
       "onSolid": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.charcoal.950}"
       },
       "subtle": {
         "$value": "{palette.amber.950}"
@@ -237,7 +237,7 @@
         "$value": "{palette.red.200}"
       },
       "onSolid": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.charcoal.950}"
       },
       "subtle": {
         "$value": "{palette.red.950}"
@@ -263,7 +263,7 @@
         "$value": "{palette.cyan.200}"
       },
       "onSolid": {
-        "$value": "{palette.gray.950}"
+        "$value": "{palette.charcoal.950}"
       },
       "subtle": {
         "$value": "{palette.cyan.950}"

@@ -1,7 +1,8 @@
-// Copies the IBM Plex and Newsreader files Zeno self-hosts out of Fontsource
-// and writes the stylesheets that load them.
+// Copies the Jost, IBM Plex and Newsreader files Zeno self-hosts out of
+// Fontsource and writes the stylesheets that load them.
 //
-//   dist/fonts.css               IBM Plex Sans (variable) and Plex Mono 400/500
+//   dist/fonts.css               Jost (variable) and IBM Plex Mono 400/500: the default faces
+//   dist/ibm-plex-sans.css       IBM Plex Sans (variable), the default sans up to 0.6
 //   dist/ibm-plex-serif.css      Plex Serif 300, 400 and 400 italic
 //   dist/newsreader.css          Newsreader, roman, opsz + wght axes, Latin only
 //   dist/newsreader-italic.css   Newsreader italic, Latin only, on its own
@@ -34,17 +35,17 @@ const OUTPUTS = [
     file: 'fonts.css',
     urlPrefix: './files/',
     summary:
-      'IBM Plex Sans (variable weight 100 to 700) and IBM Plex Mono 400 and 500, Latin and Latin Extended.',
-    family: { 'IBM Plex Sans Variable': 'IBM Plex Sans' },
+      'Jost (variable weight 100 to 900, roman and italic) and IBM Plex Mono 400 and 500, Latin and Latin Extended. The default faces.',
+    family: { 'Jost Variable': 'Jost' },
     sources: [
       {
-        pkg: '@fontsource-variable/ibm-plex-sans',
+        pkg: '@fontsource-variable/jost',
         css: ['wght.css', 'wght-italic.css'],
         keep: [
-          'ibm-plex-sans-latin-wght-normal',
-          'ibm-plex-sans-latin-ext-wght-normal',
-          'ibm-plex-sans-latin-wght-italic',
-          'ibm-plex-sans-latin-ext-wght-italic',
+          'jost-latin-wght-normal',
+          'jost-latin-ext-wght-normal',
+          'jost-latin-wght-italic',
+          'jost-latin-ext-wght-italic',
         ],
       },
       {
@@ -60,10 +61,29 @@ const OUTPUTS = [
     ],
   },
   {
+    file: 'ibm-plex-sans.css',
+    urlPrefix: './files/',
+    summary:
+      'IBM Plex Sans (variable weight 100 to 700, roman and italic), Latin and Latin Extended. The default sans up to Zeno 0.6; load it if your theme still names it.',
+    family: { 'IBM Plex Sans Variable': 'IBM Plex Sans' },
+    sources: [
+      {
+        pkg: '@fontsource-variable/ibm-plex-sans',
+        css: ['wght.css', 'wght-italic.css'],
+        keep: [
+          'ibm-plex-sans-latin-wght-normal',
+          'ibm-plex-sans-latin-ext-wght-normal',
+          'ibm-plex-sans-latin-wght-italic',
+          'ibm-plex-sans-latin-ext-wght-italic',
+        ],
+      },
+    ],
+  },
+  {
     file: 'ibm-plex-serif.css',
     urlPrefix: './files/',
     summary:
-      'IBM Plex Serif 300, 400 and 400 italic, Latin and Latin Extended. The default display serif.',
+      'IBM Plex Serif 300, 400 and 400 italic, Latin and Latin Extended.',
     sources: [
       {
         pkg: '@fontsource/ibm-plex-serif',
@@ -110,6 +130,7 @@ const OUTPUTS = [
 ];
 
 const LICENSES = [
+  ['@fontsource-variable/jost', 'jost'],
   ['@fontsource-variable/ibm-plex-sans', 'ibm-plex-sans'],
   ['@fontsource/ibm-plex-mono', 'ibm-plex-mono'],
   ['@fontsource/ibm-plex-serif', 'ibm-plex-serif'],

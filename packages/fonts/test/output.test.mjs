@@ -9,6 +9,7 @@ const dist = new URL('../dist/', import.meta.url);
 const read = name => readFile(new URL(name, dist), 'utf8');
 const SHEETS = [
   'fonts.css',
+  'ibm-plex-sans.css',
   'ibm-plex-serif.css',
   'newsreader.css',
   'newsreader-italic.css',
@@ -47,8 +48,13 @@ test('Newsreader is Latin only, and its italic loads on its own', async () => {
 });
 
 test('family names match the font tokens', async () => {
-  assert.match(await read('fonts.css'), /font-family: 'IBM Plex Sans';/);
+  assert.match(await read('fonts.css'), /font-family: 'Jost';/);
   assert.match(await read('fonts.css'), /font-family: 'IBM Plex Mono';/);
+  assert.doesNotMatch(await read('fonts.css'), /IBM Plex Sans/);
+  assert.match(
+    await read('ibm-plex-sans.css'),
+    /font-family: 'IBM Plex Sans';/
+  );
   assert.match(await read('newsreader.css'), /font-family: 'Newsreader';/);
 });
 
@@ -58,6 +64,7 @@ test('each family ships its licence', async () => {
     'ibm-plex-mono.txt',
     'ibm-plex-sans.txt',
     'ibm-plex-serif.txt',
+    'jost.txt',
     'newsreader.txt',
   ]);
 });

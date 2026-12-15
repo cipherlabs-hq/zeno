@@ -48,7 +48,7 @@ test('the app register is dense: 28px controls, 24px compact', () => {
   assert.doesNotMatch(css, /--zeno-size-control-/);
 });
 
-test("the app register reads at Linear's density in IBM Plex Sans", () => {
+test("the app register reads at Linear's density in the sans", () => {
   const app = block(css, APP);
   // The element styles live in the base layer (variables stay unlayered).
   const appElement = block(
@@ -72,7 +72,7 @@ test("the app register reads at Linear's density in IBM Plex Sans", () => {
   assert.equal(value(app, '--zeno-font-size-detail'), '0.75rem');
   assert.equal(value(app, '--zeno-font-line-height-detail'), '1rem');
   assert.match(tokens, /--zeno-font-size-detail: 0\.75rem;/);
-  // Weights on Plex's variable axis.
+  // Weights on the sans's variable axis (Jost's by default).
   assert.equal(value(app, '--zeno-font-weight-regular'), '400');
   assert.equal(value(app, '--zeno-font-weight-medium'), '510');
   assert.equal(value(app, '--zeno-font-weight-semibold'), '590');
@@ -145,7 +145,7 @@ test('the app register is flat: hairlines, no surface shadow', () => {
   assert.equal(value(tokens, '--zeno-shadow-surface'), 'var(--zeno-shadow-xs)');
   assert.match(
     tokens,
-    /--zeno-color-border-hairline: rgba\(16, 18, 21, 0\.08\);/
+    /--zeno-color-border-hairline: rgba\(18, 19, 20, 0\.08\);/
   );
 });
 

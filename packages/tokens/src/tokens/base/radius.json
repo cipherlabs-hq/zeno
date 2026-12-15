@@ -11,7 +11,8 @@
       "$value": "4px"
     },
     "md": {
-      "$value": "6px"
+      "$value": "6px",
+      "$description": "6px. The corner of every control."
     },
     "lg": {
       "$value": "8px"
@@ -27,6 +28,7 @@
     },
     "full": {
       "$value": "9999px"
-    }
+    },
+    "$description": "Corner radii. Controls (buttons, fields, tags, tabs, menu options, disclosure triggers) use md, a 6px soft rectangle; cards use lg and dialogs xl. A theme can retune any step."
   }
 }

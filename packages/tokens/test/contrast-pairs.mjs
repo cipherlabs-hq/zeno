@@ -170,7 +170,7 @@ export const RETIRED = ['berry', 'coral', 'airmailRed'];
 export const POP = [...SERIES, ...HELD];
 
 /** @type {Record<string, typeof pairs>} */
-export const brandPairs = { addressed: [] };
+export const brandPairs = { addressed: [], cipherlabs: [] };
 
 function addPop(group, label) {
   const token = name => `${group}.${name}`;
@@ -271,3 +271,17 @@ for (const area of AREAS) {
   brand(TEXT, `${area}: text on its tile`, 'color.text.primary', [fill]);
   brand(TEXT, `${area}: grey text on its tile`, 'color.text.secondary', [fill]);
 }
+
+// The Cipher Labs scheme: purple for actions (covered by Zeno's own pairs),
+// gold ink for numbers, and a gold line for diagrams. The plain old gold
+// (color.support.gold.rule) is decoration and promises nothing.
+const cipherlabs = (min, why, fg, backgrounds) => {
+  for (const bg of backgrounds) {
+    brandPairs.cipherlabs.push({ fg, bg, min, why });
+  }
+};
+cipherlabs(TEXT, 'gold numbers at any size', 'color.figure.text', GROUNDS);
+cipherlabs(UI, 'gold line art', 'color.support.gold.line', [
+  'color.background.page',
+  'color.background.paper',
+]);

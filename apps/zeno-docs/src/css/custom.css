@@ -93,7 +93,7 @@ html:root {
   --site-code-keyword: var(--zeno-palette-violet-700);
   --site-code-string: var(--zeno-palette-green-700);
   --site-code-number: var(--zeno-palette-amber-700);
-  --site-code-tag: var(--zeno-palette-blue-700);
+  --site-code-tag: var(--zeno-palette-tan-700);
   --site-code-attribute: var(--zeno-palette-cyan-700);
 }
 
@@ -102,7 +102,7 @@ html[data-theme='dark']:root {
   --site-code-keyword: var(--zeno-palette-violet-300);
   --site-code-string: var(--zeno-palette-green-300);
   --site-code-number: var(--zeno-palette-amber-300);
-  --site-code-tag: var(--zeno-palette-blue-300);
+  --site-code-tag: var(--zeno-palette-tan-200);
   --site-code-attribute: var(--zeno-palette-cyan-300);
 }
 

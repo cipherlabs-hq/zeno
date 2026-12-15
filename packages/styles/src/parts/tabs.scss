@@ -48,7 +48,7 @@
     margin: 0;
     padding: 0 var(--zeno-spacing-3);
     border: 0;
-    border-radius: var(--zeno-radius-sm) var(--zeno-radius-sm) 0 0;
+    border-radius: var(--zeno-radius-md) var(--zeno-radius-md) 0 0;
     background: transparent;
     // The mark under the selected tab.
     box-shadow: inset 0 calc(var(--zeno-border-width-medium) * -1) 0
@@ -66,7 +66,7 @@
 
     :where([data-orientation='vertical'], [aria-orientation='vertical']) > & {
       justify-content: flex-start;
-      border-radius: var(--zeno-radius-sm) 0 0 var(--zeno-radius-sm);
+      border-radius: var(--zeno-radius-md) 0 0 var(--zeno-radius-md);
       box-shadow: inset calc(var(--zeno-border-width-medium) * -1) 0 0
         var(--_mark);
     }

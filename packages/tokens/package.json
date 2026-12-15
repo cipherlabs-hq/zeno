@@ -47,6 +47,11 @@
       "default": "./dist/themes/addressed.css"
     },
     "./themes/addressed.json": "./dist/themes/addressed.json",
+    "./themes/cipherlabs.css": {
+      "types": "./dist/themes/cipherlabs.css.d.ts",
+      "default": "./dist/themes/cipherlabs.css"
+    },
+    "./themes/cipherlabs.json": "./dist/themes/cipherlabs.json",
     "./native": {
       "types": "./native/index.d.mts",
       "default": "./native/index.mjs"

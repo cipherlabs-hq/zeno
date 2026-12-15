@@ -54,6 +54,7 @@ const config: Config = {
           // data-brand="addressed", which the pop colours page uses for its
           // samples.
           customCss: [
+            require.resolve('@usezeno/fonts/css'),
             require.resolve('@usezeno/tokens/css'),
             require.resolve('@usezeno/tokens/themes/addressed.css'),
             require.resolve('@usezeno/styles/css'),
