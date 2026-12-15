@@ -841,17 +841,6 @@ html[data-theme='dark'] .site-lockup--dark {
   width: 100%;
 }
 
-/* The light portrait is on white. Multiplying it into the page colour drops
-   the white box and keeps the soft shadow under his paws; the mask fades the
-   edges of the photo's grey floor so it has no hard line. */
-[data-theme='light'] .home__mascot {
-  mask-composite: intersect;
-  mask-image:
-    linear-gradient(to bottom, #000 94%, transparent),
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mix-blend-mode: multiply;
-}
-
 .home__install {
   max-width: 34rem;
 }
