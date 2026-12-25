@@ -10,6 +10,11 @@ has no components and no behaviour code. The README has the status and the packa
 It is built for React applications, with [React Aria](https://react-aria.adobe.com/) for behaviour.
 The stylesheet is plain CSS and works on any HTML.
 
+**Our own applications come first.** Zeno is open to everyone, but when an application Cipher Labs builds
+and an outside user need different things, the application wins.
+
+**Not for production until 1.0.** The README's warning stays until then.
+
 ## Principles
 
 1. **The look, not the behaviour.** Focus handling, keyboard support and announcements belong to
