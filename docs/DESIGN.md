@@ -1,0 +1,35 @@
+# Design principles
+
+The short version. The tokens and the pages listed below are the detail, and win if this disagrees.
+
+1. **Quiet by default.** Charcoal and silver neutrals, one deep tan accent, one typeface (Jost; IBM
+   Plex Mono for code), 6 px controls. A brand theme changes token values, never the names.
+2. **Roles, not colours.** Use the token for the job (`color.accent.solid`, `color.text.secondary`),
+   not a palette step and not a literal. A test fails on a colour literal.
+3. **Few borders.** Separate things with space, a soft fill or type. Keep a line for a control's edge,
+   focus, selection or a table row.
+4. **Labels stay on one line.** Buttons, chips, tabs and navigation never wrap. Shorten the label or
+   change the layout.
+5. **Light and dark are equal.** Look at both. A brand theme with no `dark.json` is light only, on
+   purpose.
+6. **Readable by everyone.** 4.5:1 for text, 3:1 for control edges and focus rings, 44 px targets on a
+   touch screen, a visible keyboard focus, reduced motion respected.
+7. **Real photos of people.** Never AI-made people, on the site or in an example. (The portrait of
+   Zeno, a dog, is generated, and [its credits](../apps/zeno-docs/static/img/CREDITS.md) say so. Any
+   other generated picture needs the same line.)
+8. **Plain words.** Say what a part does and what it does not do. Example data is made up.
+
+## The footer
+
+The site's footer says "Built with [omega] by Cipher Labs", with "Cipher Labs" linking to
+<https://thecipherlabs.com>. The omega is at text height, purple (`#632f84`) on a light background and
+white on a dark one. No other mark goes there.
+
+## Where the detail is
+
+| For                                                          | Read                                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| Token names, roles, registers and brand themes               | [`tokens.mdx`](../apps/zeno-docs/docs/tokens.mdx)       |
+| Each part: the HTML, the options, what the class does not do | [`docs/styles/`](../apps/zeno-docs/docs/styles)         |
+| The class contract and why                                   | [`zeno-0.3-plan.md`](./zeno-0.3-plan.md)                |
+| The mark and the portrait                                    | [`CREDITS.md`](../apps/zeno-docs/static/img/CREDITS.md) |
