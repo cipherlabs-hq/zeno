@@ -68,7 +68,23 @@ test('the lucide map points only at real icons, and every icon but the new ones 
   const { LUCIDE_TO_ZENO } = await import('../dist/lucide-map.js');
   const targets = new Set(Object.values(LUCIDE_TO_ZENO).map(v => v.icon));
   for (const t of targets) assert.ok(names.includes(t), t);
-  const NEW = new Set(['address-label', 'file', 'file-text', 'video', 'music']);
+  const NEW = new Set([
+    'address-label',
+    'file',
+    'file-text',
+    'video',
+    'music',
+    // Dental
+    'aligner',
+    'aligner-case',
+    'dental-scan',
+    'smile',
+    'teeth-crowded',
+    'teeth-spaced',
+    'tooth',
+    'tooth-check',
+    'toothbrush',
+  ]);
   for (const name of names)
     if (!NEW.has(name))
       assert.ok(targets.has(name), `${name} has no lucide entry`);

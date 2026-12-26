@@ -42,6 +42,12 @@ An icon inside a button or a link is decoration: the button's text or
 `aria-label` names it. Give an icon a `label` only when it stands alone and
 means something.
 
+## Dental icons
+
+`tooth`, `tooth-check`, `smile`, `aligner`, `aligner-case`, `toothbrush`,
+`dental-scan`, `teeth-crowded` and `teeth-spaced` are for dental and orthodontic
+sites. An app that doesn't import them doesn't load them.
+
 ## Coming from 0.2
 
 The `<zeno-icon>` custom element, `<zeno-postal-icon>` and their React
