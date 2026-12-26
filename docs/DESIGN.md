@@ -7,7 +7,8 @@ The short version. The tokens and the pages listed below are the detail, and win
 2. **Roles, not colours.** Use the token for the job (`color.accent.solid`, `color.text.secondary`),
    not a palette step and not a literal. A test fails on a colour literal.
 3. **Few borders.** Separate things with space, a soft fill or type. Keep a line for a control's edge,
-   focus, selection or a table row.
+   focus, selection or a table row. This holds for the site and the examples now. The stylesheet's cards
+   and outlines keep their lines until the next theme change.
 4. **Labels stay on one line.** Buttons, chips, tabs and navigation never wrap. Shorten the label or
    change the layout.
 5. **Light and dark are equal.** Look at both. A brand theme with no `dark.json` is light only, on
