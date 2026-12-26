@@ -16,6 +16,24 @@ issue first so the change can be agreed before you write it.
 You need Node.js 22.12 or newer and pnpm 10. [Building](./building.md) has the
 commands for building and testing.
 
+## When an app needs something
+
+Zeno grows from the applications built on it. Before an app draws a control
+of its own, go down this list and stop at the first line that fits:
+
+1. **Zeno has the part.** Use its class. A page that styles its own
+   `<select>` or button is a bug in that app.
+2. **Only the look differs.** Colours, radii, type and shadows belong in a
+   [brand theme](./tokens.mdx#brand-themes). Set the size of one control with
+   the part's custom properties, such as `--zeno-input-height`.
+3. **The part is wrong, or lacks a state or a variant.** Change it here, so
+   that every app gets the fix. The app may carry a small override until the
+   release, with a comment that names the version that removes it.
+4. **It is a new part or icon.** Add it here when it is general: a second
+   app could use it as it is, without knowing what the first app is about.
+5. **It belongs to one product.** Keep it in that app, built from Zeno's
+   tokens. When a second app needs it, move it here.
+
 ## Make a change
 
 1. A part of the stylesheet is one file, `packages/styles/src/parts/<part>.scss`,
