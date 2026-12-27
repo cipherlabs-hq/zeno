@@ -26,7 +26,7 @@ export const brand = {
 } as const;
 
 export const links = {
-  site: 'https://zeno.thecipherlabs.com',
+  site: 'https://usezeno.dev',
   repository: 'https://github.com/cipherlabs-hq/zeno',
   issues: 'https://github.com/cipherlabs-hq/zeno/issues',
   security: 'https://github.com/cipherlabs-hq/zeno/security/advisories/new',
