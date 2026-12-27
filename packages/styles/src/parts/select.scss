@@ -10,19 +10,25 @@
 //   data-size     sm, md (default), lg
 @use '../helpers' as *;
 
-// A chevron drawn with two gradients, so that it takes the text colour in
-// every theme. A background image in a data: URL could not.
+// The line chevron of @usezeno/icons, drawn with two gradients so that it takes
+// the text colour in every theme. A background image in a data: URL could not.
+// Each half is a 1.5px stroke across a 6px square.
+$stroke:
+  transparent calc(50% - 1.25px),
+  currentColor calc(50% - 0.75px),
+  currentColor calc(50% + 0.75px),
+  transparent calc(50% + 1.25px);
+
 @mixin chevron {
   background-image:
-    linear-gradient(45deg, transparent 50%, currentColor 50%),
-    linear-gradient(135deg, currentColor 50%, transparent 50%);
+    linear-gradient(45deg, $stroke), linear-gradient(135deg, $stroke);
   background-repeat: no-repeat;
   background-position:
     right calc(var(--zeno-spacing-3) + 5px) center,
     right var(--zeno-spacing-3) center;
   background-size:
-    5px 5px,
-    5px 5px;
+    6px 6px,
+    6px 6px;
 
   &:dir(rtl) {
     background-position:
@@ -56,7 +62,7 @@
     @include chevron;
 
     padding-block: 0;
-    padding-inline: var(--zeno-spacing-3) calc(var(--zeno-spacing-3) * 2 + 10px);
+    padding-inline: var(--zeno-spacing-3) calc(var(--zeno-spacing-3) * 2 + 11px);
     cursor: pointer;
 
     // A list box (multiple, or size above 1) has no chevron and no height.
@@ -77,7 +83,7 @@
     display: flex;
     align-items: center;
     padding-block: 0;
-    padding-inline: var(--zeno-spacing-3) calc(var(--zeno-spacing-3) * 2 + 10px);
+    padding-inline: var(--zeno-spacing-3) calc(var(--zeno-spacing-3) * 2 + 11px);
     text-align: start;
     cursor: pointer;
 

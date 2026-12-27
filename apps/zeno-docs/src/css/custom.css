@@ -194,12 +194,22 @@ html[data-theme='dark'] .site-mark--dark {
   margin-top: var(--zeno-spacing-6);
 }
 
-/* "Built with [omega] by Cipher Labs": the purple omega, in its own colour, at text height. */
+/* "Built with [omega] by Cipher Labs": the omega at text height, purple
+   on the light footer and white on the dark one. */
 .footer__omega {
   display: inline-block;
   height: 1rem;
   vertical-align: -0.2em;
   width: 1rem;
+}
+
+.footer__omega--dark,
+html[data-theme='dark'] .footer__omega--light {
+  display: none;
+}
+
+html[data-theme='dark'] .footer__omega--dark {
+  display: inline-block;
 }
 
 /* ---------------------------------------------------------------------------
