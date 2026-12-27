@@ -30,7 +30,7 @@ const css = `/**
  * --zeno-font-family-display on the element itself, so it follows the
  * register (sans in data-register="app", the serif in "editorial").
  *
- * https://zeno.thecipherlabs.com/tailwind has the table.
+ * https://usezeno.dev/tailwind has the table.
  */
 
 @theme {

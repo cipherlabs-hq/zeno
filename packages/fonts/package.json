@@ -3,7 +3,7 @@
   "version": "0.7.0",
   "description": "Self-hosted Jost, IBM Plex and Newsreader for Zeno: @font-face stylesheets and the woff2 files they name, from Fontsource",
   "license": "(MIT AND OFL-1.1)",
-  "homepage": "https://zeno.thecipherlabs.com",
+  "homepage": "https://usezeno.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/cipherlabs-hq/zeno.git",

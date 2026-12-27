@@ -28,7 +28,7 @@ import '@usezeno/styles/css';
 ```
 
 The documentation is at
-[zeno.thecipherlabs.com](https://zeno.thecipherlabs.com): every part of the
+[usezeno.dev](https://usezeno.dev): every part of the
 stylesheet with the HTML to write and a React Aria recipe, the tokens, the
 icons and theming. Its source is in `apps/zeno-docs`, and `pnpm docs:dev`
 serves it on your machine.
@@ -37,7 +37,7 @@ serves it on your machine.
 
 **Pre-release.** Zeno is at 0.x: until 1.0, a minor release can change class
 names, attributes and token names. Do not depend on Zeno in production yet.
-[Releases](https://zeno.thecipherlabs.com/releases) lists every version and
+[Releases](https://usezeno.dev/releases) lists every version and
 what changed.
 
 **0.3 changed what Zeno is.** Versions 0.1 and 0.2 shipped custom elements
@@ -51,7 +51,7 @@ axe-core in the light and dark themes and screenshot comparisons, in
 Chromium, Firefox and WebKit, and contrast checks on the token colours.
 Nothing has been tested with a screen reader, and Zeno makes no claim of
 conformance to WCAG or any other standard.
-[The accessibility page](https://zeno.thecipherlabs.com/accessibility) has
+[The accessibility page](https://usezeno.dev/accessibility) has
 the detail.
 
 ## Packages
