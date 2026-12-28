@@ -1,0 +1,48 @@
+{
+  "name": "zeno",
+  "url": "https://usezeno.dev/mcp",
+  "clients": [
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "how": "Run this in your project.",
+      "language": "bash",
+      "code": "claude mcp add --transport http zeno https://usezeno.dev/mcp"
+    },
+    {
+      "id": "codex",
+      "label": "Codex",
+      "how": "Run this in a terminal.",
+      "language": "bash",
+      "code": "codex mcp add zeno --url https://usezeno.dev/mcp"
+    },
+    {
+      "id": "vs-code",
+      "label": "VS Code",
+      "how": "Run this in a macOS or Linux terminal.",
+      "language": "bash",
+      "code": "code --add-mcp '{\"name\":\"zeno\",\"type\":\"http\",\"url\":\"https://usezeno.dev/mcp\"}'"
+    },
+    {
+      "id": "cursor",
+      "label": "Cursor",
+      "how": "Add this to .cursor/mcp.json in your project.",
+      "language": "json",
+      "code": "{\n  \"mcpServers\": {\n    \"zeno\": { \"url\": \"https://usezeno.dev/mcp\" }\n  }\n}"
+    },
+    {
+      "id": "claude",
+      "label": "Claude app",
+      "how": "Open Customize, then Connectors, choose Add custom connector, and paste this address.",
+      "language": "text",
+      "code": "https://usezeno.dev/mcp"
+    },
+    {
+      "id": "other",
+      "label": "Another tool",
+      "how": "Add a remote MCP server that uses HTTP, with this address. It needs no key.",
+      "language": "text",
+      "code": "https://usezeno.dev/mcp"
+    }
+  ]
+}

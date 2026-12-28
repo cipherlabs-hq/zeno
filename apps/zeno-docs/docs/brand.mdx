@@ -1,0 +1,26 @@
+---
+title: Try your brand colour
+description: Pick a brand colour, see Zeno in it, and find out where it is too hard to read.
+slug: /brand
+toc_max_heading_level: 2
+---
+
+import { BrandTool } from '@site/src/components/BrandTool';
+
+# Try your brand colour
+
+Pick a colour and Zeno's parts take it on, in the light and the dark theme.
+Each place the colour is used is measured against WCAG 2.2 AA, and you are
+told when text gets too hard to read. Nothing leaves this page.
+
+<BrandTool />
+
+## What this measures
+
+- Colour contrast, and nothing else: 4.5:1 for text and 3:1 for outlines,
+  the focus ring and filled shapes. Good contrast does not make a page
+  accessible on its own. See [Accessibility](/accessibility).
+- The lowest contrast of each place, over every background Zeno's own theme
+  gives it. If you change the backgrounds too, measure again.
+- The dark theme always gets a lighter shade that passes, because a colour
+  chosen for a white page is rarely light enough on a dark one.

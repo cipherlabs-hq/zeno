@@ -1,8 +1,5 @@
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./apps/zeno-docs/static/img/zeno-mark-on-dark.svg">
-    <img src="./apps/zeno-docs/static/img/zeno-mark.svg" alt="" height="64">
-  </picture>
+  <img src="./apps/zeno-docs/static/img/zeno-logo.svg" alt="" height="64">
 </p>
 
 # Zeno
@@ -32,6 +29,17 @@ The documentation is at
 stylesheet with the HTML to write and a React Aria recipe, the tokens, the
 icons and theming. Its source is in `apps/zeno-docs`, and `pnpm docs:dev`
 serves it on your machine.
+
+## Connect an AI tool
+
+The site has an MCP server that looks up Zeno's parts and tokens, and checks
+markup. In Claude Code:
+
+```bash
+claude mcp add --transport http zeno https://usezeno.dev/mcp
+```
+
+For other tools, see [Connect your AI tool](https://usezeno.dev/connect).
 
 ## Status
 
