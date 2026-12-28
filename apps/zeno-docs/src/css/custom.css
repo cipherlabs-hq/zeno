@@ -928,7 +928,7 @@ html[data-theme='dark'] .footer__omega--dark {
 }
 
 .home__title {
-  font-size: var(--zeno-font-size-5xl);
+  font-size: var(--zeno-font-size-6xl);
   letter-spacing: var(--zeno-font-letter-spacing-tight);
   line-height: var(--zeno-font-line-height-tight);
   margin: 0 0 var(--zeno-spacing-5);
@@ -949,26 +949,24 @@ html[data-theme='dark'] .footer__omega--dark {
   margin: var(--zeno-spacing-8) 0 0;
 }
 
-.home__code .theme-code-block:last-child {
-  margin-bottom: 0;
-}
-
-.home__name {
-  align-items: center;
+/* Zeno on royal gold: the site's own accent, not a token of the packages. */
+.home__portrait {
+  align-items: flex-end;
+  background: #cfa63d;
+  border-radius: 12rem 12rem var(--zeno-radius-xl) var(--zeno-radius-xl);
   display: flex;
-  gap: var(--zeno-spacing-6);
+  justify-content: center;
+  justify-self: end;
+  max-width: 24rem;
+  padding: var(--zeno-spacing-12) var(--zeno-spacing-8) var(--zeno-spacing-6);
+  width: 100%;
 }
 
-.home__name p {
-  color: var(--zeno-color-text-secondary);
-  margin: 0;
-}
-
-.home__mascot {
+.home__portrait img {
   display: block;
-  flex: none;
   height: auto;
-  width: 7rem;
+  max-width: 17rem;
+  width: 100%;
 }
 
 .home__actions {
@@ -1077,6 +1075,19 @@ html[data-theme='dark'] .footer__omega--dark {
 
   .home__title {
     font-size: var(--zeno-font-size-4xl);
+  }
+
+  /* On a phone Zeno comes first, small enough to leave the words in view. */
+  .home__portrait {
+    border-radius: var(--zeno-radius-xl);
+    grid-row: 1;
+    justify-self: stretch;
+    max-width: none;
+    padding: var(--zeno-spacing-4) var(--zeno-spacing-4) 0;
+  }
+
+  .home__portrait img {
+    max-width: 9rem;
   }
 
   .home__statement {

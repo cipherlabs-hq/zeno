@@ -1,7 +1,6 @@
 <!doctype html>
 <!--
-  The site-wide link-preview card, static/img/zeno-link-preview.png (1200 x 630). The form is drawn
-  with the Zeno stylesheet itself. Docusaurus names the picture in themeConfig.image. Chat apps
+  The site-wide link-preview card, static/img/zeno-link-preview.png (1200 x 630). Docusaurus names the picture in themeConfig.image. Chat apps
   remember a picture by its address, so give the file a new name when the picture changes.
 
   To redraw it: run `pnpm install && pnpm build`, open this file in Chromium at a 1200 x 630 viewport, and
@@ -16,7 +15,6 @@
       rel="stylesheet"
       href="../../../packages/tokens/dist/css/tokens.css"
     />
-    <link rel="stylesheet" href="../../../packages/styles/dist/css/zeno.css" />
     <style>
       @font-face {
         font-family: 'Jost';
@@ -68,7 +66,7 @@
 
       h1 {
         margin: 0;
-        font-size: 76px;
+        font-size: 92px;
         font-weight: 500;
         line-height: 1.06;
         letter-spacing: -0.02em;
@@ -90,17 +88,20 @@
         color: var(--zeno-color-text-secondary);
       }
 
-      /* The form at 1.5 times its size on a page, so it reads in a chat. */
-      .form {
-        box-sizing: border-box;
-        display: grid;
-        gap: 20px;
-        width: 267px;
-        padding: 24px;
-        zoom: 1.5;
-        background: var(--zeno-color-background-surface);
-        border-radius: var(--zeno-radius-xl);
-        box-shadow: var(--zeno-shadow-md);
+      .portrait {
+        align-self: end;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        height: 566px;
+        background: #cfa63d;
+        border-radius: 200px 200px 0 0;
+      }
+
+      .portrait img {
+        display: block;
+        width: 310px;
+        margin-bottom: 24px;
       }
     </style>
   </head>
@@ -110,25 +111,13 @@
         <img src="../static/img/zeno-mark.svg" alt="" />Zeno
       </div>
       <div>
-        <h1>A design system for native HTML</h1>
-        <p class="line">Design tokens, fonts, icons and one stylesheet.</p>
+        <h1>Loyal by design</h1>
+        <p class="line">
+          An open-source design system that stays true to native HTML.
+        </p>
       </div>
-      <div class="form">
-        <div class="zeno-field">
-          <label class="zeno-label" for="email">Email</label>
-          <input class="zeno-input" id="email" value="ada@example.com" />
-        </div>
-        <div class="zeno-field">
-          <label class="zeno-label" for="plan">Plan</label>
-          <select class="zeno-select" id="plan">
-            <option>Team</option>
-          </select>
-        </div>
-        <label class="zeno-choice">
-          <input class="zeno-checkbox" type="checkbox" checked />
-          Send me product updates
-        </label>
-        <button class="zeno-button">Create account</button>
+      <div class="portrait">
+        <img src="../static/img/zeno-portrait.webp" alt="" />
       </div>
       <div class="foot">usezeno.dev</div>
     </div>

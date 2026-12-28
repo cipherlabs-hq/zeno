@@ -4,7 +4,7 @@ import { brand, links } from './src/brand';
 import { codeTheme } from './src/prism-theme';
 
 const CARD_ALT =
-  'Zeno. A design system for native HTML: design tokens, fonts, icons and one stylesheet. Beside it, a sign-up form drawn with Zeno.';
+  'Zeno, a small black dog with a tan face, on royal gold. Loyal by design: an open-source design system that stays true to native HTML.';
 
 const config: Config = {
   title: brand.name,
@@ -124,7 +124,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Cipher Labs. Released under the MIT License.<br />Built with <img class="footer__omega footer__omega--light" src="/img/omega-purple.svg" alt="Cipher Labs logo" width="16" height="16" /><img class="footer__omega footer__omega--dark" src="/img/omega-white.svg" alt="Cipher Labs logo" width="16" height="16" /> by <a href="https://thecipherlabs.com">Cipher Labs</a>`,
+      copyright: `${brand.footLine}<br />Copyright © ${new Date().getFullYear()} Cipher Labs. Released under the MIT License.<br />Built with <img class="footer__omega footer__omega--light" src="/img/omega-purple.svg" alt="Cipher Labs logo" width="16" height="16" /><img class="footer__omega footer__omega--dark" src="/img/omega-white.svg" alt="Cipher Labs logo" width="16" height="16" /> by <a href="https://thecipherlabs.com">Cipher Labs</a>`,
     },
     prism: {
       theme: codeTheme,
