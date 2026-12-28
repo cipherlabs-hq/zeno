@@ -949,6 +949,15 @@ html[data-theme='dark'] .footer__omega--dark {
   width: 1rem;
 }
 
+/* Two columns on a phone. Rows that wrap by the width of their text would move
+   the page when the font arrives. */
+@media (max-width: 40rem) {
+  .connect__tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .connect__panel p {
   margin: 0 0 var(--zeno-spacing-3);
 }
