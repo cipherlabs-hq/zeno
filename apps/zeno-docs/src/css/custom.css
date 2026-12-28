@@ -248,18 +248,15 @@ kbd {
   line-height: 1;
 }
 
-.site-mark--dark,
-html[data-theme='dark'] .site-mark--light {
-  display: none;
-}
-
-html[data-theme='dark'] .site-mark--dark {
-  display: block;
-}
-
 .footer__copyright {
   font-size: var(--zeno-font-size-sm);
   margin-top: var(--zeno-spacing-6);
+}
+
+/* A link inside a sentence needs more than its colour to be seen. */
+.footer__copyright a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* "Built with [omega] by Cipher Labs": the omega at text height, purple
@@ -414,7 +411,8 @@ html[data-theme='dark'] .footer__omega--dark {
  * Inside a preview and the home page's form, parts styled by a zeno-* class go back to what the
  * stylesheet says, as they would on a page without these rules.
  */
-:is(.example__preview, .home__demo) :is([class*='zeno-'], [class*='zeno-'] *) {
+:is(.example__preview, .home__demo, .brand-tool)
+  :is([class*='zeno-'], [class*='zeno-'] *) {
   all: revert-layer;
 }
 
@@ -905,107 +903,316 @@ html[data-theme='dark'] .footer__omega--dark {
 }
 
 /* ---------------------------------------------------------------------------
+ * The home page's first screen: the word "Loyal" and Zeno, on royal gold by
+ * day and gold on near-black by night. The golds are the site's own, not
+ * tokens of the packages.
+ * ------------------------------------------------------------------------ */
+
+.royal {
+  --royal-ground: #d9ae3f;
+  --royal-ink: #1c1405;
+  --royal-on-ink: #fff;
+
+  background: var(--royal-ground);
+  color: var(--royal-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(calc(100svh - var(--ifm-navbar-height)), 60rem);
+  overflow: hidden;
+  position: relative;
+}
+
+html[data-theme='dark'] .royal {
+  --royal-ground: radial-gradient(
+      50% 75% at 76% 60%,
+      #5b4210 0,
+      #231a08 45%,
+      transparent 78%
+    )
+    #0f0d0a;
+  --royal-ink: #e9c257;
+  --royal-on-ink: #1a1405;
+}
+
+.royal__title {
+  color: var(--royal-ink);
+  font-size: min(33vw, 68svh);
+  inset: 0 auto auto 2vw;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin: 0;
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* The letters go from thin to heavy. They grow into that once, one after the
+   other, and change weight under the pointer. Each has the width it ends
+   with, so that no letter moves its neighbour. */
+.royal__word > span {
+  animation: royal-wave 0.9s ease-out backwards;
+  animation-delay: calc(var(--place) * 0.14s);
+  display: inline-block;
+  font-variation-settings: 'wght' var(--weight);
+  transition: font-variation-settings 0.5s ease-out;
+  width: var(--width);
+}
+
+.royal__word > :nth-child(1) {
+  --place: 0;
+  --weight: 200;
+  --weight-hover: 550;
+  --width: 0.391em;
+}
+
+.royal__word > :nth-child(2) {
+  --place: 1;
+  --weight: 300;
+  --weight-hover: 650;
+  --width: 0.505em;
+}
+
+.royal__word > :nth-child(3) {
+  --place: 2;
+  --weight: 550;
+  --weight-hover: 900;
+  --width: 0.439em;
+}
+
+.royal__word > :nth-child(4) {
+  --place: 3;
+  --weight: 780;
+  --weight-hover: 300;
+  --width: 0.508em;
+}
+
+.royal__word > :nth-child(5) {
+  --place: 4;
+  --weight: 900;
+  --weight-hover: 200;
+  --width: 0.25em;
+}
+
+.royal__word > :hover {
+  font-variation-settings: 'wght' var(--weight-hover);
+  transition-duration: 0.15s;
+}
+
+/* Forced colours paint a box behind each letter, which cuts its neighbour. */
+@media (forced-colors: active) {
+  .royal__word {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@keyframes royal-wave {
+  from {
+    font-variation-settings: 'wght' 200;
+  }
+}
+
+.royal__zeno {
+  bottom: 0;
+  height: min(66svh, 50vw, 42rem);
+  pointer-events: none;
+  position: absolute;
+  right: 3vw;
+  transform: translateY(3%);
+  width: auto;
+}
+
+html[data-theme='dark'] .royal__zeno {
+  filter: drop-shadow(0 0 2px #e9c257)
+    drop-shadow(0 0 34px rgb(233 194 87 / 0.35));
+}
+
+.royal__foot {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zeno-spacing-5) var(--zeno-spacing-8);
+  max-width: 62%;
+  padding: 0 2vw var(--zeno-spacing-8);
+  position: relative;
+}
+
+.royal__foot p {
+  font-size: var(--zeno-font-size-xl);
+  line-height: var(--zeno-font-line-height-snug);
+  margin: 0;
+  max-width: 24rem;
+  text-wrap: pretty;
+}
+
+.royal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zeno-spacing-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.royal__action {
+  align-items: center;
+  background: var(--royal-ink);
+  border: 2px solid var(--royal-ink);
+  border-radius: var(--zeno-radius-md);
+  color: var(--royal-on-ink);
+  display: inline-flex;
+  font-weight: var(--zeno-font-weight-medium);
+  min-height: var(--zeno-size-control-lg);
+  padding: 0 var(--zeno-spacing-5);
+  text-decoration: none;
+}
+
+.royal__action:hover {
+  color: var(--royal-on-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.royal__action--quiet,
+.royal__action--quiet:hover {
+  background: none;
+  color: var(--royal-ink);
+}
+
+.royal__action:focus-visible {
+  outline-color: var(--royal-ink);
+}
+
+/* On a phone the word, Zeno and the text stack. */
+@media (max-width: 860px) {
+  .royal__title {
+    font-size: 41vw;
+    inset: 0 auto auto 3vw;
+  }
+
+  .royal__zeno {
+    align-self: flex-end;
+    height: min(46svh, 104vw);
+    margin: 34vw 4vw 0 0;
+    position: static;
+    transform: none;
+  }
+
+  .royal__foot {
+    background: var(--zeno-color-background-page);
+    color: var(--zeno-color-text-primary);
+    max-width: none;
+    padding: var(--zeno-spacing-6) var(--zeno-spacing-4) 0;
+  }
+
+  html[data-theme='light'] .royal__action--quiet {
+    color: var(--zeno-color-text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal__word > span {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Connect your AI tool. The chosen tool's panel shows; a browser without
+ * :has() shows them all.
+ * ------------------------------------------------------------------------ */
+
+.connect {
+  margin-bottom: var(--ifm-leading);
+}
+
+.connect__tools {
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zeno-spacing-2);
+  margin: 0 0 var(--zeno-spacing-4);
+  padding: 0;
+}
+
+.connect__tools legend {
+  font-weight: var(--zeno-font-weight-medium);
+  margin-bottom: var(--zeno-spacing-2);
+  padding: 0;
+}
+
+.connect__tool {
+  align-items: center;
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-control);
+  border-radius: var(--zeno-radius-full);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--zeno-font-size-sm);
+  gap: var(--zeno-spacing-2);
+  min-height: var(--zeno-size-control-md);
+  padding: 0 var(--zeno-spacing-4) 0 var(--zeno-spacing-3);
+}
+
+.connect__tool:hover {
+  background: var(--zeno-color-background-hover);
+}
+
+.connect__tool input {
+  accent-color: var(--zeno-color-accent-solid);
+  height: 1rem;
+  margin: 0;
+  width: 1rem;
+}
+
+.connect__panel p {
+  margin: 0 0 var(--zeno-spacing-3);
+}
+
+.connect__panel .theme-code-block {
+  margin: 0;
+}
+
+/* The command wraps, and its copy button always shows: a phone has no
+   pointer to bring the button out. */
+.connect__panel pre code {
+  overflow-wrap: anywhere;
+  padding-right: 4rem;
+  white-space: pre-wrap;
+}
+
+.connect__panel .theme-code-block button {
+  opacity: 1;
+}
+
+@supports selector(:has(a)) {
+  .connect__panel {
+    display: none;
+  }
+
+  .connect:has([value='claude-code']:checked) [data-tool='claude-code'],
+  .connect:has([value='codex']:checked) [data-tool='codex'],
+  .connect:has([value='vs-code']:checked) [data-tool='vs-code'],
+  .connect:has([value='cursor']:checked) [data-tool='cursor'],
+  .connect:has([value='claude']:checked) [data-tool='claude'],
+  .connect:has([value='other']:checked) [data-tool='other'] {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------------------
  * Home
  * ------------------------------------------------------------------------ */
 
 .home {
   margin: 0 auto;
   max-width: 68rem;
-  padding: var(--zeno-spacing-12) var(--zeno-spacing-4) var(--zeno-spacing-16);
+  padding: 0 var(--zeno-spacing-4) var(--zeno-spacing-16);
   width: 100%;
 }
 
-.home a:not(.home__action) {
+.home a {
   text-decoration: underline;
   text-underline-offset: 0.15em;
-}
-
-.home__hero {
-  align-items: center;
-  display: grid;
-  gap: var(--zeno-spacing-10) var(--zeno-spacing-16);
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-}
-
-.home__title {
-  font-size: var(--zeno-font-size-6xl);
-  letter-spacing: var(--zeno-font-letter-spacing-tight);
-  line-height: var(--zeno-font-line-height-tight);
-  margin: 0 0 var(--zeno-spacing-5);
-  max-width: 12em;
-  text-wrap: balance;
-}
-
-.home__statement {
-  color: var(--zeno-color-text-secondary);
-  font-size: var(--zeno-font-size-xl);
-  line-height: var(--zeno-font-line-height-snug);
-  margin: 0;
-  max-width: 32rem;
-  text-wrap: pretty;
-}
-
-.home__hero .status-note {
-  margin: var(--zeno-spacing-8) 0 0;
-}
-
-/* Zeno on royal gold: the site's own accent, not a token of the packages. */
-.home__portrait {
-  align-items: flex-end;
-  background: #cfa63d;
-  border-radius: 12rem 12rem var(--zeno-radius-xl) var(--zeno-radius-xl);
-  display: flex;
-  justify-content: center;
-  justify-self: end;
-  max-width: 24rem;
-  padding: var(--zeno-spacing-12) var(--zeno-spacing-8) var(--zeno-spacing-6);
-  width: 100%;
-}
-
-.home__portrait img {
-  display: block;
-  height: auto;
-  max-width: 17rem;
-  width: 100%;
-}
-
-.home__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--zeno-spacing-3);
-  list-style: none;
-  margin: var(--zeno-spacing-8) 0 0;
-  padding: 0;
-}
-
-.home__action {
-  align-items: center;
-  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-control);
-  border-radius: var(--zeno-radius-md);
-  color: var(--zeno-color-text-primary);
-  display: inline-flex;
-  font-weight: var(--zeno-font-weight-medium);
-  min-height: var(--zeno-size-control-lg);
-  padding: 0 var(--zeno-spacing-4);
-  text-decoration: none;
-}
-
-.home__action:hover {
-  background: var(--zeno-color-background-hover);
-  color: var(--zeno-color-text-primary);
-  text-decoration: none;
-}
-
-.home__action--primary {
-  background: var(--zeno-color-accent-solid);
-  border-color: var(--zeno-color-accent-solid);
-  color: var(--zeno-color-accent-on-solid);
-}
-
-.home__action--primary:hover {
-  background: var(--zeno-color-accent-solid-hover);
-  border-color: var(--zeno-color-accent-solid-hover);
-  color: var(--zeno-color-accent-on-solid);
 }
 
 .home__section {
@@ -1059,11 +1266,6 @@ html[data-theme='dark'] .footer__omega--dark {
 }
 
 @media (max-width: 860px) {
-  .home {
-    padding-top: var(--zeno-spacing-8);
-  }
-
-  .home__hero,
   .home__split,
   .home__facts {
     grid-template-columns: minmax(0, 1fr);
@@ -1076,21 +1278,70 @@ html[data-theme='dark'] .footer__omega--dark {
   .home__title {
     font-size: var(--zeno-font-size-4xl);
   }
+}
 
-  /* On a phone Zeno comes first, small enough to leave the words in view. */
-  .home__portrait {
-    border-radius: var(--zeno-radius-xl);
-    grid-row: 1;
-    justify-self: stretch;
-    max-width: none;
-    padding: var(--zeno-spacing-4) var(--zeno-spacing-4) 0;
-  }
+/* ---------------------------------------------------------------------------
+ * Try your brand colour
+ * ------------------------------------------------------------------------ */
 
-  .home__portrait img {
-    max-width: 9rem;
-  }
+.brand-tool__controls {
+  align-items: center;
+  display: flex;
+  gap: var(--zeno-spacing-3);
+  margin-bottom: var(--zeno-spacing-4);
+}
 
-  .home__statement {
-    font-size: var(--zeno-font-size-lg);
-  }
+.brand-tool__picker {
+  background: none;
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-control);
+  border-radius: var(--zeno-radius-md);
+  cursor: pointer;
+  height: var(--zeno-control-height-md);
+  padding: var(--zeno-spacing-1);
+  width: 4rem;
+}
+
+.brand-tool__verdict {
+  margin: var(--zeno-spacing-4) 0 var(--zeno-spacing-6);
+}
+
+.brand-tool__verdict p {
+  margin: 0;
+}
+
+.brand-tool__samples,
+.brand-tool__checks {
+  display: grid;
+  gap: var(--zeno-spacing-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  margin-bottom: var(--zeno-spacing-6);
+}
+
+.brand-sample {
+  color: var(--zeno-color-text-primary);
+  border-radius: var(--zeno-radius-xl);
+  box-shadow: var(--zeno-shadow-md);
+  padding: var(--zeno-spacing-6);
+}
+
+.brand-tool__checks table {
+  display: table;
+  font-size: var(--zeno-font-size-sm);
+  margin: 0;
+  width: 100%;
+}
+
+.brand-tool__checks caption {
+  font-weight: var(--zeno-font-weight-medium);
+  text-align: left;
+}
+
+.brand-tool__checks :is(th, td) {
+  border-width: 0 0 var(--zeno-border-width-thin);
+  padding-left: 0;
+  text-align: left;
+}
+
+.brand-tool__checks tr {
+  border: 0;
 }

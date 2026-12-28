@@ -15,19 +15,16 @@ site. It is not a photograph.
 
 It replaced the cartoon mascot on the home page in December 2026.
 
-## The mark
+## The logo
 
-`zeno-mark.svg`, `zeno-mark-on-dark.svg` and `zeno-favicon.svg` (with
-`favicon-32.png` and `apple-touch-icon.png` rendered from it) are Zeno's head
-in two tones: a charcoal coat and a light face. The shape was drafted with
-Gemini from the portrait and real photos of Zeno, then traced to vector
-paths with potrace; the owner chose it on 2026-12-15. The dark-theme file has
-a lighter coat (#5a554e) so it stands off the page. The favicon puts the head
-on a tan tile (#8a5a1c). They replaced the cartoon avatar, lockups and
-sticker (`zeno-avatar.svg`, `zeno-lockup.svg`, `zeno-lockup-on-dark.svg`,
-`zeno-mascot-sticker.svg`), which are deleted.
+`zeno-logo.svg` (with `favicon-32.png` and `apple-touch-icon.png` rendered
+from it) is Zeno's head in two tones, a charcoal coat and a light face, on a
+royal gold tile (#d9ae3f). The shape was drafted with Gemini from the portrait
+and real photos of Zeno, then traced to vector paths with potrace. The owner
+chose the drawing on 2026-12-15 and the gold tile on 2026-12-28, in place of a
+tan tile and separate marks for light and dark pages.
 
 `zeno-link-preview.png` (1200 × 630) is the site's link-preview card, drawn
-from `scripts/social-card.html` with `zeno-mark.svg`, the portrait
+from `scripts/social-card.html` with `zeno-logo.svg`, the portrait
 and Jost. Chat apps remember a preview picture by its
 address, so give the file a new name when the picture changes.

@@ -11,7 +11,7 @@ const config: Config = {
   tagline: 'Design tokens, fonts, icons and a stylesheet for native HTML',
   url: links.site,
   baseUrl: '/',
-  favicon: brand.favicon,
+  favicon: brand.logo,
   // A PNG for browsers that skip SVG favicons, and the home-screen icon.
   headTags: [
     {
@@ -87,6 +87,7 @@ const config: Config = {
       title: brand.name,
       items: [
         { to: '/get-started', label: 'Get started', position: 'left' },
+        { to: '/connect', label: 'Connect AI', position: 'left' },
         { to: '/styles', label: 'Styles', position: 'left' },
         { to: '/tokens', label: 'Tokens', position: 'left' },
         { to: '/icons', label: 'Icons', position: 'left' },
@@ -101,6 +102,7 @@ const config: Config = {
           title: 'Docs',
           items: [
             { label: 'Get started', to: '/get-started' },
+            { label: 'Connect your AI tool', to: '/connect' },
             { label: 'Styles', to: '/styles' },
             { label: 'Tokens', to: '/tokens' },
             { label: 'Icons', to: '/icons' },
@@ -129,7 +131,7 @@ const config: Config = {
     prism: {
       theme: codeTheme,
       darkTheme: codeTheme,
-      additionalLanguages: ['bash', 'diff', 'json'],
+      additionalLanguages: ['bash', 'diff', 'json', 'go'],
     },
     colorMode: { respectPrefersColorScheme: true },
     docs: { sidebar: { hideable: false } },

@@ -23,6 +23,7 @@ export default tseslint.config(
       '**/.nx/**',
       // Written by apps/zeno-docs/scripts/generate.mjs
       'apps/zeno-docs/src/generated/**',
+      'apps/zeno-docs/static/ai/**',
     ],
   },
 

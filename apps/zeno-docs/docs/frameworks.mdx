@@ -1,0 +1,78 @@
+---
+title: Vue, React and Go
+description: One sign-up form with Zeno in plain HTML, Vue, React and Go templates. The classes are the same in each.
+slug: /frameworks
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Live } from '@site/src/components/element';
+import examples from '@site/src/generated/examples.json';
+
+# Vue, React and Go
+
+Zeno is classes on native HTML, so it goes wherever HTML is written. This is
+one sign-up form in plain HTML. The classes never change, there is no wrapper to
+install, and Zeno adds no JavaScript.
+
+<Live html={examples['index.html']} />
+
+## The same form in Vue, React and Go
+
+<Tabs>
+  <TabItem value="vue" label="Vue">
+    <CodeBlock language="html" title="SignUp.vue">
+      {examples['SignUp.vue']}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="react" label="React">
+    <CodeBlock language="tsx" title="SignUp.tsx">
+      {examples['SignUp.tsx']}
+    </CodeBlock>
+  </TabItem>
+  <TabItem value="go" label="Go">
+    <CodeBlock language="html" title="sign_up.gohtml">
+      {examples['sign_up.gohtml']}
+    </CodeBlock>
+    <CodeBlock language="go" title="sign_up.go">
+      {examples['sign_up.go']}
+    </CodeBlock>
+  </TabItem>
+</Tabs>
+
+The Vue, React and Go versions also show the error the server sends back,
+with the links a screen reader needs (`aria-invalid` and
+`aria-describedby`). We rendered all of them on 27 December 2026, with and
+without an error, and compared the HTML: it is the same.
+
+## Load the stylesheet
+
+With a bundler, in Vue or React, once where the app starts:
+
+```js
+import '@usezeno/tokens/css';
+import '@usezeno/styles/css';
+```
+
+Without one, as in the Go example, copy the two files next to your other
+static files and link them:
+
+```bash
+cp node_modules/@usezeno/tokens/dist/css/tokens.css static/
+cp node_modules/@usezeno/styles/dist/css/zeno.css static/
+```
+
+```html
+<link rel="stylesheet" href="/static/tokens.css" />
+<link rel="stylesheet" href="/static/zeno.css" />
+```
+
+## Parts that need script
+
+A dialog, a menu or tabs need behaviour as well as looks. Zeno's own
+applications use React Aria, which is for React. In Vue or with Go
+templates, use a library that sets ARIA attributes and lets you name the
+class. Zeno reads the attributes, so it styles that markup too, but its tests
+only run React Aria. A native `<dialog>` and `<details>` need no library: see
+[Dialog and sheet](/styles/dialog) and [Disclosure](/styles/disclosure).
