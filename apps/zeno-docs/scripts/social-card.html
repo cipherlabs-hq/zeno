@@ -1,17 +1,22 @@
 <!doctype html>
 <!--
-  The site-wide link-preview card, static/img/zeno-social-card.png (1200 x 630), set in the new
-  direction ("A, Editorial": charcoal #1c1d1f on #f6f6f4, tan #7b5230, Jost) ahead of the site
-  rebuild. Docusaurus names it in themeConfig.image.
+  The site-wide link-preview card, static/img/zeno-link-preview.png (1200 x 630). The form is drawn
+  with the Zeno stylesheet itself. Docusaurus names the picture in themeConfig.image. Chat apps
+  remember a picture by its address, so give the file a new name when the picture changes.
 
-  To redraw it: run `pnpm install`, open this file in Chromium at a 1200 x 630 viewport, and
-  screenshot #card to static/img/zeno-social-card.png. For example, from the repo root:
-    node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('file://'+process.cwd()+'/apps/zeno-docs/scripts/social-card.html');await p.evaluate(()=>document.fonts.ready);await p.locator('#card').screenshot({path:'apps/zeno-docs/static/img/zeno-social-card.png'});await b.close()})()"
+  To redraw it: run `pnpm install && pnpm build`, open this file in Chromium at a 1200 x 630 viewport, and
+  screenshot #card to static/img/zeno-link-preview.png. For example, from the repo root:
+    node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('file://'+process.cwd()+'/apps/zeno-docs/scripts/social-card.html');await p.evaluate(()=>document.fonts.ready);await p.locator('#card').screenshot({path:'apps/zeno-docs/static/img/zeno-link-preview.png'});await b.close()})()"
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Zeno link card</title>
+    <link
+      rel="stylesheet"
+      href="../../../packages/tokens/dist/css/tokens.css"
+    />
+    <link rel="stylesheet" href="../../../packages/styles/dist/css/zeno.css" />
     <style>
       @font-face {
         font-family: 'Jost';
@@ -21,48 +26,37 @@
           format('woff2');
       }
 
-      :root {
-        --page: #f6f6f4;
-        --ink: #1c1d1f;
-        --ink-2: #55575c;
-        --tan: #7b5230;
-        --rule: #dcdbd6;
-      }
-
       html,
       body {
         margin: 0;
-        background: var(--page);
+        background: var(--zeno-color-background-page);
       }
 
       #card {
         position: relative;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        align-items: center;
+        gap: 72px;
         width: 1200px;
         height: 630px;
+        padding: 0 80px;
         overflow: hidden;
-        background: var(--page);
-        color: var(--ink);
+        background: var(--zeno-color-background-page);
+        color: var(--zeno-color-text-primary);
         font-family: 'Jost', sans-serif;
         -webkit-font-smoothing: antialiased;
       }
 
-      .head {
+      .lockup {
         position: absolute;
         top: 56px;
         left: 80px;
-        right: 80px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .lockup {
         display: flex;
         align-items: center;
         gap: 14px;
-        font-size: 34px;
+        font-size: 36px;
         font-weight: 500;
         letter-spacing: -0.01em;
       }
@@ -72,73 +66,71 @@
         height: 52px;
       }
 
-      .kind {
-        font-size: 17px;
-        font-weight: 500;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--tan);
-      }
-
-      .body {
-        position: absolute;
-        left: 80px;
-        right: 80px;
-        top: 176px;
-        bottom: 112px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
       h1 {
         margin: 0;
-        max-width: 980px;
-        font-size: 84px;
-        font-weight: 400;
-        line-height: 1.04;
-        letter-spacing: -0.025em;
-      }
-
-      h1 code {
-        font-family: inherit;
+        font-size: 76px;
         font-weight: 500;
-        color: var(--tan);
+        line-height: 1.06;
+        letter-spacing: -0.02em;
       }
 
       .line {
-        margin: 28px 0 0;
-        font-size: 27px;
+        margin: 24px 0 0;
+        font-size: 30px;
         line-height: 1.35;
-        color: var(--ink-2);
+        text-wrap: balance;
+        color: var(--zeno-color-text-secondary);
       }
 
       .foot {
         position: absolute;
         left: 80px;
-        bottom: 52px;
-        font-size: 19px;
-        font-weight: 500;
-        letter-spacing: 0.02em;
-        color: var(--ink-2);
+        bottom: 56px;
+        font-size: 24px;
+        color: var(--zeno-color-text-secondary);
+      }
+
+      /* The form at 1.5 times its size on a page, so it reads in a chat. */
+      .form {
+        box-sizing: border-box;
+        display: grid;
+        gap: 20px;
+        width: 267px;
+        padding: 24px;
+        zoom: 1.5;
+        background: var(--zeno-color-background-surface);
+        border-radius: var(--zeno-radius-xl);
+        box-shadow: var(--zeno-shadow-md);
       }
     </style>
   </head>
   <body>
     <div id="card">
-      <header class="head">
-        <div class="lockup">
-          <img src="../static/img/zeno-mark.svg" alt="" />Zeno
+      <div class="lockup">
+        <img src="../static/img/zeno-mark.svg" alt="" />Zeno
+      </div>
+      <div>
+        <h1>A design system for native HTML</h1>
+        <p class="line">Design tokens, fonts, icons and one stylesheet.</p>
+      </div>
+      <div class="form">
+        <div class="zeno-field">
+          <label class="zeno-label" for="email">Email</label>
+          <input class="zeno-input" id="email" value="ada@example.com" />
         </div>
-        <div class="kind">Design system</div>
-      </header>
-      <main class="body">
-        <h1>A button is a <code>&lt;button&gt;</code> with a class.</h1>
-        <p class="line">
-          Design tokens, fonts, icons and a stylesheet for native HTML.
-        </p>
-      </main>
-      <footer class="foot">usezeno.dev</footer>
+        <div class="zeno-field">
+          <label class="zeno-label" for="plan">Plan</label>
+          <select class="zeno-select" id="plan">
+            <option>Team</option>
+          </select>
+        </div>
+        <label class="zeno-choice">
+          <input class="zeno-checkbox" type="checkbox" checked />
+          Send me product updates
+        </label>
+        <button class="zeno-button">Create account</button>
+      </div>
+      <div class="foot">usezeno.dev</div>
     </div>
   </body>
 </html>

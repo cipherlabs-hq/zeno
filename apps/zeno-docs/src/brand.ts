@@ -16,11 +16,11 @@ export const brand = {
   /** The head with a lighter coat, so it stands off a dark background. */
   markOnDark: 'img/zeno-mark-on-dark.svg',
   /**
-   * A photograph-like portrait of Zeno on the light theme's page colour
-   * (#f9fafd), its edges already faded into it. See static/img/CREDITS.md.
+   * A photograph-like portrait of Zeno for a light page. The background is
+   * transparent, so it sits on any page colour. See static/img/CREDITS.md.
    */
   mascot: 'img/zeno-mascot.webp',
-  /** The same pose on the dark theme's page colour (#101215), lit for it. */
+  /** The same pose, lit for a dark page. Also transparent. */
   mascotOnDark: 'img/zeno-mascot-dark.webp',
   footLine: 'Zeno is named after a dog, a small black Yorkie poodle mix.',
 } as const;

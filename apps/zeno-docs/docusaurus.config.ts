@@ -3,6 +3,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 import { brand, links } from './src/brand';
 import { codeTheme } from './src/prism-theme';
 
+const CARD_ALT =
+  'Zeno. A design system for native HTML: design tokens, fonts, icons and one stylesheet. Beside it, a sign-up form drawn with Zeno.';
+
 const config: Config = {
   title: brand.name,
   tagline: 'Design tokens, fonts, icons and a stylesheet for native HTML',
@@ -67,22 +70,17 @@ const config: Config = {
 
   themeConfig: {
     // The link-preview card (og:image and twitter:image on every page), drawn
-    // from scripts/social-card.html in the new direction ahead of the rebuild.
-    image: 'img/zeno-social-card.png',
+    // from scripts/social-card.html. Chat apps remember the picture by its
+    // address: give the file a new name when the picture changes.
+    image: 'img/zeno-link-preview.png',
     metadata: [
+      { property: 'og:site_name', content: brand.name },
+      { property: 'og:type', content: 'website' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       { property: 'og:image:type', content: 'image/png' },
-      {
-        property: 'og:image:alt',
-        content:
-          'Zeno link card reading “A button is a <button> with a class.”, with the line “Design tokens, fonts, icons and a stylesheet for native HTML.” beneath it.',
-      },
-      {
-        name: 'twitter:image:alt',
-        content:
-          'Zeno link card reading “A button is a <button> with a class.”, with the line “Design tokens, fonts, icons and a stylesheet for native HTML.” beneath it.',
-      },
+      { property: 'og:image:alt', content: CARD_ALT },
+      { name: 'twitter:image:alt', content: CARD_ALT },
     ],
     navbar: {
       // The brand link is drawn by src/theme/Logo: the mark and the word.
@@ -126,7 +124,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `${brand.footLine}<br />Copyright © ${new Date().getFullYear()} Cipher Labs. Released under the MIT License.<br />Built with <img class="footer__omega footer__omega--light" src="/img/omega-purple.svg" alt="Cipher Labs logo" width="16" height="16" /><img class="footer__omega footer__omega--dark" src="/img/omega-white.svg" alt="Cipher Labs logo" width="16" height="16" /> by <a href="https://thecipherlabs.com">Cipher Labs</a>`,
+      copyright: `Copyright © ${new Date().getFullYear()} Cipher Labs. Released under the MIT License.<br />Built with <img class="footer__omega footer__omega--light" src="/img/omega-purple.svg" alt="Cipher Labs logo" width="16" height="16" /><img class="footer__omega footer__omega--dark" src="/img/omega-white.svg" alt="Cipher Labs logo" width="16" height="16" /> by <a href="https://thecipherlabs.com">Cipher Labs</a>`,
     },
     prism: {
       theme: codeTheme,

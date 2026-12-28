@@ -4,7 +4,7 @@ import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
 import ThemedImage from '@theme/ThemedImage';
 import { type FormEvent, type ReactNode, useState } from 'react';
-import { brand, links } from '../brand';
+import { brand } from '../brand';
 import { ReleaseStatus } from '../components/ReleaseStatus';
 import tokens from '../generated/tokens.json';
 
@@ -14,8 +14,18 @@ const PLANS = [
   { value: 'company', label: 'Company' },
 ];
 
+const HEADLINE = 'A design system for native HTML';
+
 const STATEMENT =
-  'Zeno is an open-source design system: design tokens, fonts, icons and a stylesheet that gives native HTML the Zeno look.';
+  'Open-source design tokens, fonts, icons and one stylesheet that give native HTML a clear, consistent look.';
+
+const FORM_CODE = `<div class="zeno-field">
+  <label class="zeno-label" for="email">Email</label>
+  <input class="zeno-input" id="email" name="email"
+         type="email" autocomplete="email" required>
+</div>
+
+<button class="zeno-button">Create account</button>`;
 
 /**
  * A sign-up form made of native controls with Zeno classes. The browser does
@@ -77,18 +87,12 @@ export default function Home(): ReactNode {
   const tokenCount = tokens.base.length + tokens.theme.length;
 
   return (
-    <Layout description={STATEMENT}>
+    <Layout title={HEADLINE} description={STATEMENT}>
       <main className="home">
         <div className="home__hero">
           <div>
-            <h1 className="home__title">{brand.name}</h1>
+            <h1 className="home__title">{HEADLINE}</h1>
             <p className="home__statement">{STATEMENT}</p>
-            <ReleaseStatus />
-            <div className="home__install">
-              <CodeBlock language="bash">
-                npm install @usezeno/tokens @usezeno/styles
-              </CodeBlock>
-            </div>
             <ul className="home__actions">
               <li>
                 <Link
@@ -100,54 +104,14 @@ export default function Home(): ReactNode {
               </li>
               <li>
                 <Link className="home__action" to="/styles">
-                  The stylesheet
-                </Link>
-              </li>
-              <li>
-                <Link className="home__action" href={links.repository}>
-                  GitHub
-                </Link>
-              </li>
-              <li>
-                <Link className="home__action" href={links.npm}>
-                  npm
+                  See the stylesheet
                 </Link>
               </li>
             </ul>
+            <ReleaseStatus />
           </div>
-          <ThemedImage
-            className="home__mascot"
-            alt="Zeno, the small black dog the project is named after"
-            width={320}
-            height={480}
-            sources={{
-              light: useBaseUrl(brand.mascot),
-              dark: useBaseUrl(brand.mascotOnDark),
-            }}
-          />
+          <Demo />
         </div>
-
-        <section className="home__section" aria-labelledby="one-form">
-          <div className="home__split">
-            <div>
-              <h2 id="one-form">Native controls, by class</h2>
-              <p>
-                This form is a plain <code>&lt;form&gt;</code> of native
-                controls. Each has one Zeno class, such as{' '}
-                <code>zeno-input</code> or <code>zeno-button</code>, and nothing
-                else: no components and no script. The browser does the
-                validation, the autofill and the submitting. Leave the email
-                empty and press the button to see it.
-              </p>
-              <p>
-                For what needs script, such as a dialog or a menu, the
-                documentation shows each part with React Aria, styled by the
-                same classes. See <Link to="/styles">The stylesheet</Link>.
-              </p>
-            </div>
-            <Demo />
-          </div>
-        </section>
 
         <section className="home__section" aria-labelledby="what-is-here">
           <h2 id="what-is-here">What is here</h2>
@@ -183,6 +147,51 @@ export default function Home(): ReactNode {
               </p>
             </li>
           </ul>
+        </section>
+        <section className="home__section" aria-labelledby="one-form">
+          <div className="home__split">
+            <div>
+              <h2 id="one-form">Native controls, by class</h2>
+              <p>
+                The form above is made of native controls. Each has one Zeno
+                class and nothing else: no components and no script. The browser
+                does the validation, the autofill and the submitting. Leave the
+                email empty and press the button to see it.
+              </p>
+              <p>
+                For what needs script, such as a dialog or a menu, the
+                documentation shows each part with React Aria, styled by the
+                same classes. See <Link to="/styles">The stylesheet</Link>.
+              </p>
+            </div>
+            <div className="home__code">
+              <CodeBlock language="bash">
+                npm install @usezeno/tokens @usezeno/styles
+              </CodeBlock>
+              <CodeBlock language="html">{FORM_CODE}</CodeBlock>
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="home__section home__name"
+          aria-labelledby="the-name"
+        >
+          <ThemedImage
+            className="home__mascot"
+            alt="Zeno, the small black dog the project is named after"
+            width={160}
+            height={240}
+            loading="lazy"
+            sources={{
+              light: useBaseUrl(brand.mascot),
+              dark: useBaseUrl(brand.mascotOnDark),
+            }}
+          />
+          <div>
+            <h2 id="the-name">The name</h2>
+            <p>{brand.footLine}</p>
+          </div>
         </section>
       </main>
     </Layout>

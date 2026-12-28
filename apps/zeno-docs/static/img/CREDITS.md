@@ -7,10 +7,11 @@ silver-tipped charcoal coat and tan feet. They were made with Google's Gemini
 image model from real photos of Zeno, and the owner approved them for this
 site. They are not photographs.
 
-- `zeno-mascot.webp` (688 × 1032) is the portrait on the light theme's page
-  colour, #f9fafd, with its edges faded into it.
-- `zeno-mascot-dark.webp` (688 × 1032) is the same pose on the dark theme's
-  page colour, #101215, lit for a dark background, with its edges faded into it.
+- `zeno-mascot.webp` (480 × 720) is the portrait for the light theme, on a
+  transparent background.
+- `zeno-mascot-dark.webp` (480 × 720) is the same pose lit for a dark
+  background, also transparent. Until December 2026 both had the page colour
+  painted in, which showed as a box when the page colour changed.
 - The full-resolution PNGs and the real photos are kept outside the
   repository.
 
@@ -30,5 +31,7 @@ on a tan tile (#8a5a1c). They replaced the cartoon avatar, lockups and
 sticker (`zeno-avatar.svg`, `zeno-lockup.svg`, `zeno-lockup-on-dark.svg`,
 `zeno-mascot-sticker.svg`), which are deleted.
 
-`zeno-social-card.png` (1200 × 630) is the site's link-preview card, drawn
-from `scripts/social-card.html` with `zeno-mark.svg` and Jost. No photograph.
+`zeno-link-preview.png` (1200 × 630) is the site's link-preview card, drawn
+from `scripts/social-card.html` with `zeno-mark.svg`, Jost and the Zeno
+stylesheet. No photograph. Chat apps remember a preview picture by its
+address, so give the file a new name when the picture changes.

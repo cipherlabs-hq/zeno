@@ -6,7 +6,22 @@
  * block maps the Docusaurus (Infima) variables onto tokens. `html:root` is
  * used so the mapping also wins over Infima's own dark theme rules.
  */
+/* Arial drawn at Jost's width and line box, for the moment before Jost
+   arrives. Text then keeps its line breaks when the font changes. */
+@font-face {
+  ascent-override: 112.7%;
+  descent-override: 39.5%;
+  font-family: 'Jost fallback';
+  line-gap-override: 0%;
+  size-adjust: 95%;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+}
+
 html:root {
+  --zeno-font-family-sans:
+    Jost, 'Jost fallback', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
   --ifm-color-primary: var(--zeno-color-link-default);
   --ifm-color-primary-dark: var(--zeno-color-link-hover);
   --ifm-color-primary-darker: var(--zeno-color-link-hover);
@@ -37,7 +52,7 @@ html:root {
   --ifm-color-emphasis-900: var(--zeno-color-text-primary);
   --ifm-color-emphasis-1000: var(--zeno-color-text-primary);
 
-  --ifm-navbar-background-color: var(--zeno-color-background-surface);
+  --ifm-navbar-background-color: var(--zeno-color-background-page);
   --ifm-navbar-link-color: var(--zeno-color-text-primary);
   --ifm-navbar-link-hover-color: var(--zeno-color-link-default);
   --ifm-navbar-shadow: 0 1px 0 0 var(--zeno-color-border-subtle);
@@ -48,15 +63,13 @@ html:root {
   --ifm-footer-link-hover-color: var(--zeno-color-link-default);
 
   --ifm-menu-color: var(--zeno-color-text-secondary);
-  --ifm-menu-color-active: var(--zeno-color-accent-text);
+  --ifm-menu-color-active: var(--zeno-color-text-primary);
   --ifm-menu-color-background-active: var(--zeno-color-background-selected);
   --ifm-menu-color-background-hover: var(--zeno-color-background-hover);
   --ifm-toc-border-color: var(--zeno-color-border-subtle);
   --ifm-toc-link-color: var(--zeno-color-text-secondary);
-  --ifm-breadcrumb-color-active: var(--zeno-color-accent-text);
-  --ifm-breadcrumb-item-background-active: var(
-    --zeno-color-background-selected
-  );
+  --ifm-breadcrumb-color-active: var(--zeno-color-text-primary);
+  --ifm-breadcrumb-item-background-active: transparent;
   --ifm-hr-background-color: var(--zeno-color-border-subtle);
   --ifm-pagination-nav-border-color: var(--zeno-color-border-default);
   --ifm-card-background-color: var(--zeno-color-background-surface);
@@ -67,7 +80,10 @@ html:root {
   --ifm-table-stripe-background: transparent;
   --ifm-table-cell-padding: var(--zeno-spacing-2) var(--zeno-spacing-3);
 
-  --ifm-code-background: var(--zeno-color-background-muted);
+  --ifm-code-background: transparent;
+  --ifm-code-font-size: 0.875em;
+  --ifm-code-padding-horizontal: 0;
+  --ifm-code-padding-vertical: 0;
   --ifm-code-border-radius: var(--zeno-radius-sm);
   --ifm-pre-background: var(--site-code-background);
   --ifm-global-radius: var(--zeno-radius-lg);
@@ -77,7 +93,9 @@ html:root {
 
   --ifm-font-family-base: var(--zeno-font-family-sans);
   --ifm-font-family-monospace: var(--zeno-font-family-mono);
-  --ifm-heading-font-weight: var(--zeno-font-weight-semibold);
+  --ifm-heading-font-weight: var(--zeno-font-weight-medium);
+  --ifm-font-weight-bold: var(--zeno-font-weight-semibold);
+  --ifm-font-weight-semibold: var(--zeno-font-weight-medium);
   --ifm-line-height-base: var(--zeno-font-line-height-relaxed);
   --ifm-h1-font-size: var(--zeno-font-size-4xl);
   --ifm-h2-font-size: var(--zeno-font-size-2xl);
@@ -132,6 +150,8 @@ body {
   visibility: hidden;
 }
 
+/* Code in a sentence is set apart by its face alone. A box behind every name
+   made a paragraph read as two typefaces competing. */
 code {
   border: 0;
   overflow-wrap: anywhere;
@@ -148,13 +168,61 @@ kbd {
   white-space: nowrap;
 }
 
-.markdown h2 {
-  margin-top: var(--zeno-spacing-12);
+/* One quiet scale: Infima sets its own sizes on these selectors. */
+.markdown h1:first-child {
+  --ifm-h1-font-size: var(--zeno-font-size-4xl);
+
+  letter-spacing: var(--zeno-font-letter-spacing-tight);
+}
+
+.markdown > h2 {
+  --ifm-h2-font-size: var(--zeno-font-size-2xl);
+  --ifm-h2-vertical-rhythm-top: 3;
+}
+
+.markdown > h3 {
+  --ifm-h3-font-size: var(--zeno-font-size-xl);
+}
+
+.markdown :is(h4, h5, h6) {
+  font-size: var(--zeno-font-size-md);
 }
 
 /* ---------------------------------------------------------------------------
  * Navigation bar and footer
  * ------------------------------------------------------------------------ */
+
+.navbar__link,
+.menu__link {
+  font-weight: var(--zeno-font-weight-regular);
+}
+
+.navbar__link--active,
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: var(--zeno-font-weight-medium);
+}
+
+.breadcrumbs__link {
+  background: none;
+  font-size: var(--zeno-font-size-sm);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.table-of-contents {
+  --ifm-toc-padding-vertical: var(--zeno-spacing-2);
+
+  font-size: var(--zeno-font-size-sm);
+}
+
+.footer > .container {
+  max-width: 68rem;
+  padding: 0 var(--zeno-spacing-4);
+}
+
+.footer__title {
+  font-weight: var(--zeno-font-weight-medium);
+}
 
 .navbar__brand {
   margin-right: var(--zeno-spacing-6);
@@ -175,7 +243,7 @@ kbd {
 .site-wordmark {
   color: var(--zeno-color-text-primary);
   font-size: var(--zeno-font-size-xl);
-  font-weight: 600;
+  font-weight: var(--zeno-font-weight-medium);
   letter-spacing: -0.01em;
   line-height: 1;
 }
@@ -217,8 +285,6 @@ html[data-theme='dark'] .footer__omega--dark {
  * ------------------------------------------------------------------------ */
 
 .scroll-table {
-  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-subtle);
-  border-radius: var(--zeno-radius-lg);
   margin-bottom: var(--ifm-leading);
   max-width: 100%;
   overflow-x: auto;
@@ -242,10 +308,26 @@ html[data-theme='dark'] .footer__omega--dark {
   min-width: 48rem;
 }
 
-.scroll-table th {
-  background: var(--zeno-color-background-subtle);
+/* A table written in Markdown, outside the scrolling box and the examples. */
+.markdown > table {
+  font-size: var(--zeno-font-size-sm);
+}
+
+.markdown > table :is(th, td) {
+  border-width: 0 0 var(--zeno-border-width-thin);
+}
+
+.markdown > table tr {
+  border: 0;
+}
+
+:is(.scroll-table, .markdown > table) :is(th, td):first-child {
+  padding-left: 0;
+}
+
+:is(.scroll-table, .markdown > table) th {
   color: var(--zeno-color-text-secondary);
-  font-weight: var(--zeno-font-weight-semibold);
+  font-weight: var(--zeno-font-weight-medium);
   text-align: left;
   white-space: nowrap;
 }
@@ -318,7 +400,7 @@ html[data-theme='dark'] .footer__omega--dark {
 
 .example__preview {
   background: var(--zeno-color-background-page);
-  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-default);
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-subtle);
   border-bottom: 0;
   border-radius: var(--zeno-radius-lg) var(--zeno-radius-lg) 0 0;
   color: var(--zeno-color-text-primary);
@@ -346,8 +428,12 @@ html[data-theme='dark'] .footer__omega--dark {
   margin-bottom: 0;
 }
 
+.theme-code-block {
+  box-shadow: none;
+}
+
 .example__preview + .theme-code-block {
-  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-default);
+  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-subtle);
   border-radius: 0 0 var(--zeno-radius-lg) var(--zeno-radius-lg);
   box-shadow: none;
 }
@@ -799,15 +885,13 @@ html[data-theme='dark'] .footer__omega--dark {
 
 .status-note {
   align-items: flex-start;
-  background: var(--zeno-color-warning-subtle);
-  border: var(--zeno-border-width-thin) solid var(--zeno-color-warning-border);
-  border-radius: var(--zeno-radius-lg);
-  color: var(--zeno-color-text-primary);
+  color: var(--zeno-color-text-secondary);
   display: flex;
   flex-wrap: wrap;
+  font-size: var(--zeno-font-size-sm);
   gap: var(--zeno-spacing-2) var(--zeno-spacing-3);
   margin-bottom: var(--ifm-leading);
-  padding: var(--zeno-spacing-3) var(--zeno-spacing-4);
+  max-width: 36rem;
 }
 
 .status-note p {
@@ -839,39 +923,52 @@ html[data-theme='dark'] .footer__omega--dark {
 .home__hero {
   align-items: center;
   display: grid;
-  gap: var(--zeno-spacing-8) var(--zeno-spacing-12);
+  gap: var(--zeno-spacing-10) var(--zeno-spacing-16);
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 }
 
 .home__title {
-  font-size: var(--zeno-font-size-6xl);
+  font-size: var(--zeno-font-size-5xl);
   letter-spacing: var(--zeno-font-letter-spacing-tight);
   line-height: var(--zeno-font-line-height-tight);
-  margin: 0 0 var(--zeno-spacing-4);
+  margin: 0 0 var(--zeno-spacing-5);
+  max-width: 12em;
+  text-wrap: balance;
 }
 
 .home__statement {
   color: var(--zeno-color-text-secondary);
   font-size: var(--zeno-font-size-xl);
   line-height: var(--zeno-font-line-height-snug);
-  margin: 0 0 var(--zeno-spacing-6);
-  max-width: 34rem;
+  margin: 0;
+  max-width: 32rem;
+  text-wrap: pretty;
+}
+
+.home__hero .status-note {
+  margin: var(--zeno-spacing-8) 0 0;
+}
+
+.home__code .theme-code-block:last-child {
+  margin-bottom: 0;
+}
+
+.home__name {
+  align-items: center;
+  display: flex;
+  gap: var(--zeno-spacing-6);
+}
+
+.home__name p {
+  color: var(--zeno-color-text-secondary);
+  margin: 0;
 }
 
 .home__mascot {
   display: block;
+  flex: none;
   height: auto;
-  justify-self: center;
-  max-width: min(100%, 17rem);
-  width: 100%;
-}
-
-.home__install {
-  max-width: 34rem;
-}
-
-.home__install .theme-code-block {
-  margin-bottom: var(--zeno-spacing-4);
+  width: 7rem;
 }
 
 .home__actions {
@@ -879,7 +976,7 @@ html[data-theme='dark'] .footer__omega--dark {
   flex-wrap: wrap;
   gap: var(--zeno-spacing-3);
   list-style: none;
-  margin: var(--zeno-spacing-6) 0 0;
+  margin: var(--zeno-spacing-8) 0 0;
   padding: 0;
 }
 
@@ -914,10 +1011,7 @@ html[data-theme='dark'] .footer__omega--dark {
 }
 
 .home__section {
-  border-top: var(--zeno-border-width-thin) solid
-    var(--zeno-color-border-subtle);
-  margin-top: var(--zeno-spacing-16);
-  padding-top: var(--zeno-spacing-10);
+  margin-top: var(--zeno-spacing-20);
 }
 
 .home__section h2 {
@@ -933,17 +1027,15 @@ html[data-theme='dark'] .footer__omega--dark {
 
 .home__demo {
   background: var(--zeno-color-background-surface);
-  border: var(--zeno-border-width-thin) solid var(--zeno-color-border-default);
   border-radius: var(--zeno-radius-xl);
+  box-shadow: var(--zeno-shadow-md);
   display: grid;
-  gap: var(--zeno-spacing-4);
-  min-height: 16rem;
+  gap: var(--zeno-spacing-5);
   padding: var(--zeno-spacing-6);
 }
 
 .home__demo output {
   color: var(--zeno-color-text-secondary);
-  font-family: var(--zeno-font-family-mono);
   font-size: var(--zeno-font-size-sm);
   min-height: 1.5em;
   overflow-wrap: anywhere;
@@ -979,14 +1071,12 @@ html[data-theme='dark'] .footer__omega--dark {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home__mascot {
-    grid-row: 1;
-    justify-self: start;
-    max-width: 8rem;
+  .home__section {
+    margin-top: var(--zeno-spacing-16);
   }
 
   .home__title {
-    font-size: var(--zeno-font-size-5xl);
+    font-size: var(--zeno-font-size-4xl);
   }
 
   .home__statement {
