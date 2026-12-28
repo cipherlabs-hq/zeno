@@ -67,6 +67,8 @@ const sidebars: SidebarsConfig = {
         'releases',
         'versioning',
         'accessibility',
+        'accessibility-results',
+        'screen-readers',
         'contributing',
         'building',
       ],

@@ -81,8 +81,8 @@ export const toasts = new ToastQueue();
 toasts.add({ title: 'Invitation sent', tone: 'success' }, { timeout: 5000 });
 ```
 
-Zeno's tests draw the toast classes on static markup. They do not run React
-Aria's toast components.
+Zeno's tests show a toast in React Aria's region, check it with axe-core and
+dismiss it with the keyboard.
 
 ## Without a library
 
