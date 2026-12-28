@@ -40,7 +40,8 @@ deprecated. [deprecations-0.3.md](./deprecations-0.3.md) has the notes.
    versions that are not on npm. The workflow then:
    - `pack`: installs, builds, runs `typecheck`, `test` and `release:check`,
      and packs the tarballs
-   - `publish`: publishes those tarballs to npm, pushes one tag per package
+   - `publish`: waits for the maintainer to approve it, then publishes those
+     tarballs to npm, pushes one tag per package
      (`@usezeno/styles@0.3.0`) and creates the GitHub Releases
 5. The site's Releases page is built from the root `CHANGELOG.md`, so the same
    merge updates it when Cloudflare Pages rebuilds the site.
@@ -50,7 +51,16 @@ and it never runs a build. There is no npm token in the repository: npm
 accepts the publish because each package's trusted publisher is this
 repository and this workflow file (npmjs.com, the package, Settings, Trusted
 publishing: organisation `cipherlabs-hq`, repository `zeno`, workflow
-`release.yml`, no environment, "Allow npm publish" ticked).
+`release.yml`, environment `npm`, "Allow npm publish" ticked).
+
+The `npm` environment is a GitHub setting (Settings, Environments, `npm`):
+
+- Deployment branches: `main` only.
+- Required reviewers: the maintainer. "Prevent self-review" is off, because
+  the maintainer also merges.
+
+So the `publish` job waits, and nothing reaches npm, until the maintainer
+opens the run (Actions, Release) and approves it.
 
 ## Before merging "Version packages"
 
