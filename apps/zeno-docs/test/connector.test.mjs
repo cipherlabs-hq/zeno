@@ -111,6 +111,30 @@ test('refuses what it cannot answer', async () => {
   assert.equal(browser.headers.get('Location'), 'https://usezeno.dev/connect');
 });
 
+test('stops early when it is sent too much', async () => {
+  let sent = 0;
+  const endless = new ReadableStream({
+    pull(controller) {
+      sent += 65_536;
+      controller.enqueue(new Uint8Array(65_536).fill(97));
+    },
+  });
+  assert.equal(
+    (await send(endless, { body: endless, duplex: 'half' })).status,
+    413
+  );
+  assert.ok(sent < 1_000_000, `read ${sent} bytes`);
+
+  const names = Array.from({ length: 9000 }, (_, i) => `zeno-button-${i}`);
+  const { text } = await use('check_markup', { markup: names.join(' ') });
+  assert.equal(text.split('\n').length, 51);
+  assert.match(text, /It stopped at 50/);
+
+  const long = 'x '.repeat(5000);
+  assert.equal((await use('find_tokens', { query: long })).isError, true);
+  assert.ok((await use('get_part', { name: long })).text.length < 100);
+});
+
 test('every connect command names this server', async () => {
   const { name, url, clients } = JSON.parse(
     await readFile(new URL('../src/connect.json', import.meta.url))

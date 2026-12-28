@@ -7,7 +7,9 @@
 // Each request stands alone: there are no sessions and no streams.
 
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26'];
-const MAX_BODY = 200_000;
+const MAX_BODY = 200_000; // bytes
+const MAX_NAME = 200; // characters in a page name or a token search
+const MAX_FOUND = 50; // problems check_markup lists before it stops
 
 const HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -71,14 +73,17 @@ function checkMarkup(data, markup) {
     data.pages.flatMap(page => page.markdown.match(/--zeno-[a-z0-9-]+/g) ?? [])
   );
   for (const name of classes) {
+    if (found.length >= MAX_FOUND) break;
     if (known.has(name) || variables.has(`--${name}`)) continue;
     found.push(`${name} is not a Zeno class.${suggest(name, data.classes)}`);
   }
   for (const name of variables) {
+    if (found.length >= MAX_FOUND) break;
     if (tokens.includes(name) || documented.has(name)) continue;
     found.push(`${name} is not a Zeno token.${suggest(name, tokens)}`);
   }
   for (const { 0: tag, index } of markup.matchAll(/<[a-zA-Z][^<>]{0,2000}>/g)) {
+    if (found.length >= MAX_FOUND) break;
     if (!/\bdata-icon-only\b/.test(tag)) continue;
     const rest = markup.slice(index, index + 4000);
     const inside = rest.slice(
@@ -117,7 +122,13 @@ const TOOLS = [
       'Returns one page in full: the HTML to write, its classes and attributes, and what the class does not do. Takes a name from list_parts, such as "button" or "styles/field".',
     inputSchema: {
       type: 'object',
-      properties: { name: { type: 'string', description: 'The page name.' } },
+      properties: {
+        name: {
+          type: 'string',
+          description: 'The page name.',
+          maxLength: MAX_NAME,
+        },
+      },
       required: ['name'],
       additionalProperties: false,
     },
@@ -136,7 +147,11 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Words in the token name.' },
+        query: {
+          type: 'string',
+          description: 'Words in the token name.',
+          maxLength: MAX_NAME,
+        },
       },
       required: ['query'],
       additionalProperties: false,
@@ -174,6 +189,9 @@ const TOOLS = [
     },
     run(data, { markup }) {
       const found = checkMarkup(data, markup);
+      if (found.length >= MAX_FOUND) {
+        found.push(`It stopped at ${MAX_FOUND}. Fix these and check again.`);
+      }
       return text(
         found.length > 0
           ? found.map(line => `- ${line}`).join('\n')
@@ -192,9 +210,23 @@ const json = (body, status = 200) =>
 const failure = (id, code, message, status = 200) =>
   json({ jsonrpc: '2.0', id: id ?? null, error: { code, message } }, status);
 
+/** The body as text, or null as soon as it passes the limit. */
+async function readBody(request) {
+  if (Number(request.headers.get('Content-Length')) > MAX_BODY) return null;
+  const decoder = new TextDecoder();
+  let size = 0;
+  let body = '';
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength;
+    if (size > MAX_BODY) return null;
+    body += decoder.decode(chunk, { stream: true });
+  }
+  return body + decoder.decode();
+}
+
 async function answer(request, env) {
-  const body = await request.text();
-  if (body.length > MAX_BODY) {
+  const body = await readBody(request);
+  if (body === null) {
     return failure(null, -32600, 'The request is too large.', 413);
   }
   let message;
@@ -245,6 +277,12 @@ async function answer(request, env) {
   for (const name of tool.inputSchema.required ?? []) {
     if (typeof input[name] !== 'string') {
       return reply(text(`${name} is missing. It is text.`, true));
+    }
+    const { maxLength = Infinity } = tool.inputSchema.properties[name];
+    if (input[name].length > maxLength) {
+      return reply(
+        text(`${name} is too long. Send ${maxLength} characters at most.`, true)
+      );
     }
   }
   return reply(tool.run(data, input));
