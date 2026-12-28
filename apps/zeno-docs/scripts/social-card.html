@@ -27,99 +27,80 @@
       html,
       body {
         margin: 0;
-        background: var(--zeno-color-background-page);
+        background: #fff;
       }
 
       #card {
         position: relative;
         box-sizing: border-box;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 400px;
-        align-items: center;
-        gap: 72px;
         width: 1200px;
         height: 630px;
-        padding: 0 80px;
         overflow: hidden;
-        background: var(--zeno-color-background-page);
-        color: var(--zeno-color-text-primary);
+        background: #fff;
+        color: #111;
         font-family: 'Jost', sans-serif;
         -webkit-font-smoothing: antialiased;
       }
 
+      .face {
+        position: absolute;
+        inset: 0 0 0 560px;
+        display: block;
+        width: 640px;
+        height: 630px;
+        object-fit: cover;
+        object-position: 52% 50%;
+      }
+
       .lockup {
         position: absolute;
-        top: 56px;
-        left: 80px;
+        top: 48px;
+        left: 48px;
         display: flex;
         align-items: center;
         gap: 14px;
-        font-size: 36px;
+        font-size: 32px;
         font-weight: 500;
-        letter-spacing: -0.01em;
       }
 
       .lockup img {
-        width: 52px;
-        height: 52px;
+        width: 44px;
+        height: 44px;
       }
 
       h1 {
-        margin: 0;
-        font-size: 92px;
-        font-weight: 500;
-        line-height: 1.06;
-        letter-spacing: -0.02em;
-      }
-
-      .line {
-        margin: 24px 0 0;
-        font-size: 30px;
-        line-height: 1.35;
-        text-wrap: balance;
-        color: var(--zeno-color-text-secondary);
-      }
-
-      .foot {
         position: absolute;
-        left: 80px;
-        bottom: 56px;
-        font-size: 24px;
-        color: var(--zeno-color-text-secondary);
+        top: 150px;
+        left: 41px;
+        margin: 0;
+        font-size: 136px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.045em;
       }
 
-      .portrait {
-        align-self: end;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        height: 566px;
-        background: #d9ae3f;
-        border-radius: 200px 200px 0 0;
-      }
-
-      .portrait img {
-        display: block;
-        width: 310px;
-        margin-bottom: 24px;
+      p {
+        position: absolute;
+        bottom: 42px;
+        left: 48px;
+        width: 440px;
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.3;
+        text-wrap: balance;
       }
     </style>
   </head>
   <body>
     <div id="card">
+      <img class="face" src="../static/img/zeno-face-light.webp" alt="" />
       <div class="lockup">
         <img src="../static/img/zeno-logo.svg" alt="" />Zeno
       </div>
-      <div>
-        <h1>Loyal by design</h1>
-        <p class="line">
-          An open-source design system that stays true to native HTML.
-        </p>
-      </div>
-      <div class="portrait">
-        <img src="../static/img/zeno-portrait.webp" alt="" />
-      </div>
-      <div class="foot">usezeno.dev</div>
+      <h1>Loyal to<br />HTML.</h1>
+      <p>
+        An open-source design system for the elements your browser already has.
+      </p>
     </div>
   </body>
 </html>

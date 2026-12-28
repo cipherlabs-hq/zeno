@@ -4,7 +4,7 @@ import { brand, links } from './src/brand';
 import { codeTheme } from './src/prism-theme';
 
 const CARD_ALT =
-  'Zeno, a small black dog with a tan face, on royal gold. Loyal by design: an open-source design system that stays true to native HTML.';
+  'Zeno, a small dark dog, looking at you in black and white. Loyal to HTML: an open-source design system for the elements your browser already has.';
 
 const config: Config = {
   title: brand.name,

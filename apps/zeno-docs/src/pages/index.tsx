@@ -1,199 +1,170 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { brand } from '../brand';
-import { Connect } from '../components/Connect';
 import { ReleaseStatus } from '../components/ReleaseStatus';
+import connect from '../connect.json';
 import tokens from '../generated/tokens.json';
 
-const PLANS = [
-  { value: 'free', label: 'Free' },
-  { value: 'team', label: 'Team' },
-  { value: 'company', label: 'Company' },
-];
-
-const HEADLINE = 'Loyal by design';
-
 const STATEMENT =
-  'The open-source design system that stays by your side. Tokens, fonts, icons and one stylesheet for native HTML.';
+  'Zeno is a design system for the elements your browser already has. Tokens, fonts, icons and one stylesheet. No components to install.';
 
 /**
- * A sign-up form made of native controls with Zeno classes. The browser does
- * the validation and the submitting.
+ * The form on the page, part by part. The page shows each part's HTML and
+ * draws the form from the same text, so the two cannot differ.
  */
-function Demo(): ReactNode {
+const PARTS = [
+  {
+    id: 'name',
+    html: `<label class="zeno-label" for="name">Name</label>
+<input class="zeno-input" id="name"
+       name="name" autocomplete="name" required>`,
+  },
+  {
+    id: 'visit',
+    html: `<label class="zeno-label" for="visit">Visit</label>
+<select class="zeno-select" id="visit" name="visit">
+  <option>First visit</option>
+  <option>Follow-up</option>
+</select>`,
+  },
+  {
+    id: 'remind',
+    html: `<label class="zeno-choice">
+  <input class="zeno-switch" type="checkbox"
+         role="switch" name="remind" checked>
+  Remind me the day before
+</label>`,
+  },
+  {
+    id: 'book',
+    html: `<button class="zeno-button">Book the visit</button>`,
+  },
+];
+
+/** The HTML beside the form it makes. CSS marks the lines of the part in use. */
+function WriteAndGet(): ReactNode {
   const [sent, setSent] = useState('');
 
   const submit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    setSent(
-      [...data].map(([name, value]) => `${name}=${String(value)}`).join('&')
-    );
+    const data = new URLSearchParams();
+    for (const [name, value] of new FormData(event.currentTarget)) {
+      data.append(name, String(value));
+    }
+    setSent(`The form would send ${data.toString()}`);
   };
 
   return (
-    <form className="home__demo" onSubmit={submit}>
-      <div className="zeno-field">
-        <label className="zeno-label" htmlFor="home-email" data-required>
-          Email
-        </label>
-        <input
-          className="zeno-input"
-          id="home-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-        />
-      </div>
-      <div className="zeno-field">
-        <label className="zeno-label" htmlFor="home-plan">
-          Plan
-        </label>
-        <select className="zeno-select" id="home-plan" name="plan">
-          {PLANS.map(plan => (
-            <option key={plan.value} value={plan.value}>
-              {plan.label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <label className="zeno-choice">
-        <input className="zeno-checkbox" type="checkbox" name="updates" />
-        Send me product updates
-      </label>
-      <div>
-        <button className="zeno-button">Create account</button>
-      </div>
-      <output aria-live="polite">
-        {sent ? `The form would send: ${sent}` : 'Nothing is sent anywhere.'}
-      </output>
-    </form>
+    <section className="home__row home__make" aria-labelledby="you-write">
+      <h2 id="you-write">
+        You write this.
+        <br />
+        Your visitors get that.
+      </h2>
+      {/* A keyboard can scroll the code when it is wider than the screen. */}
+      <pre className="home__code" tabIndex={0} aria-label="The form's HTML">
+        {PARTS.map(({ id, html }) => (
+          <code key={id} data-part={id}>
+            {html}
+          </code>
+        ))}
+      </pre>
+      <form className="home__form" onSubmit={submit}>
+        {PARTS.map(({ id, html }) => (
+          <div
+            key={id}
+            data-part={id}
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        ))}
+        <output aria-live="polite">
+          {sent || 'A demonstration. Nothing is sent.'}
+        </output>
+      </form>
+    </section>
   );
 }
 
 export default function Home(): ReactNode {
+  const [{ label, code }] = connect.clients;
   const tokenCount = tokens.base.length + tokens.theme.length;
+  const light = useBaseUrl(brand.faceLight);
+  const dark = useBaseUrl(brand.faceDark);
 
   return (
     <Layout
-      title="Loyal by design, a design system for native HTML"
+      title="Loyal to HTML, a design system for native elements"
       description={STATEMENT}
     >
-      <main>
-        <div className="royal">
-          <h1 className="royal__title">
-            <span className="zeno-visually-hidden">{HEADLINE}</span>
-            {/* The word as a picture made of type. CSS moves the weights. */}
-            <span className="royal__word" aria-hidden="true">
-              {[...'Loyal'].map((letter, index) => (
-                <span key={index}>{letter}</span>
-              ))}
-            </span>
-          </h1>
-          <img
-            className="royal__zeno"
-            src={useBaseUrl(brand.portrait)}
-            alt="Zeno, a small black dog with a tan face, sitting and looking at you"
-            width={545}
-            height={854}
-            fetchPriority="high"
-          />
-          <div className="royal__foot">
-            <p>{STATEMENT}</p>
-            <ul className="royal__actions">
-              <li>
-                <Link className="royal__action" to="/get-started">
-                  Get started
-                </Link>
-              </li>
-              <li>
-                <a
-                  className="royal__action royal__action--quiet"
-                  href="#connect"
-                >
-                  Connect your AI tool
-                </a>
-              </li>
-            </ul>
+      <main className="home">
+        <h1>Loyal to HTML.</h1>
+        <div className="home__row home__open">
+          {/* One is shown, by theme. A lazy picture that is not shown is not
+              fetched. */}
+          <div className="home__zeno">
+            {[light, dark].map(src => (
+              <img
+                key={src}
+                src={src}
+                alt="Zeno, a small dark Yorkie mix with a pale beard, his head tilted, looking at you"
+                width={1360}
+                height={1039}
+                loading="lazy"
+                fetchPriority="high"
+              />
+            ))}
+          </div>
+          <div className="home__intro">
+            <div>
+              <p>{STATEMENT}</p>
+              <p>
+                <Link to="/get-started">Get started</Link>
+              </p>
+            </div>
+            <div className="home__connect">
+              <h2>Teach it to your AI tool</h2>
+              <CodeBlock language="text">{code}</CodeBlock>
+              <p>
+                That is for {label}.{' '}
+                <Link to="/connect">Other tools, and what it does</Link>
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="home">
-          <section className="home__section" aria-labelledby="connect">
-            <div className="home__split">
-              <div>
-                <h2 id="connect">Teach your AI tool Zeno</h2>
-                <p>
-                  One command, and the tool that writes your code looks up
-                  Zeno&rsquo;s real classes and checks its own markup. There is
-                  no account and no key.
-                </p>
-                <p>
-                  <Link to="/connect">What the connector can do</Link>
-                </p>
-              </div>
-              <Connect />
-            </div>
-          </section>
+        <WriteAndGet />
 
-          <section className="home__section" aria-labelledby="what-is-here">
-            <h2 id="what-is-here">What loyalty looks like</h2>
-            <ul className="home__facts">
-              <li>
-                <h3>It follows your lead</h3>
-                <p>
-                  Buttons, form controls, cards, tables, menus and dialogs, by
-                  class, in about 9 kB. They sit in one cascade layer, so your
-                  own rules always win. <Link to="/styles">See the parts</Link>.
-                </p>
-              </li>
-              <li>
-                <h3>It stays consistent</h3>
-                <p>
-                  {tokenCount} tokens for colour, type, spacing and motion keep
-                  every page alike, in a light and a dark theme.{' '}
-                  <Link to="/tokens">See the tokens</Link>.
-                </p>
-              </li>
-              <li>
-                <h3>It is honest with you</h3>
-                <p>
-                  Every part of the stylesheet is checked with axe-core in the
-                  light and the dark theme, in three browsers. No screen reader
-                  testing has been done, and no conformance to any standard is
-                  claimed.{' '}
-                  <Link to="/accessibility">
-                    Read the accessibility statement
-                  </Link>
-                  .
-                </p>
-              </li>
-            </ul>
-          </section>
-          <section className="home__section" aria-labelledby="one-form">
-            <div className="home__split">
-              <div>
-                <h2 id="one-form">Native controls, by class</h2>
-                <p>
-                  This form is made of native controls. Each has one Zeno class
-                  and nothing else: no components and no script. The browser
-                  does the validation, the autofill and the submitting. Leave
-                  the email empty and press the button to see it.
-                </p>
-                <p>
-                  For what needs script, such as a dialog or a menu, the
-                  documentation shows each part with React Aria, styled by the
-                  same classes. See <Link to="/styles">The stylesheet</Link>.
-                </p>
-              </div>
-              <Demo />
-            </div>
-          </section>
-          <ReleaseStatus />
-        </div>
+        <section className="home__row home__facts" aria-labelledby="count-on">
+          <h2 id="count-on">What you can count on.</h2>
+          <div>
+            <h3>Your rules win</h3>
+            <p>
+              Buttons, form controls, cards, tables, menus and dialogs, by
+              class, in about 9 kB. They sit in one cascade layer, under your
+              own CSS. <Link to="/styles">See the parts</Link>
+            </p>
+          </div>
+          <div>
+            <h3>Every page stays alike</h3>
+            <p>
+              {tokenCount} tokens for colour, type, spacing and motion, in a
+              light and a dark theme. <Link to="/tokens">See the tokens</Link>
+            </p>
+          </div>
+          <div>
+            <h3>You hear what was not tested</h3>
+            <p>
+              axe-core checks every part in both themes, in three browsers. No
+              screen reader testing has been done, and no conformance to any
+              standard is claimed.{' '}
+              <Link to="/accessibility">Read the statement</Link>
+            </p>
+          </div>
+        </section>
+        <ReleaseStatus />
       </main>
     </Layout>
   );

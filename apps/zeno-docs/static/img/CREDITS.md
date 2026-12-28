@@ -1,19 +1,18 @@
 # Zeno
 
-`zeno-portrait.webp` is an AI-generated portrait of
-Zeno, the owner's late dog and the project's namesake: a small black
-Yorkie-poodle mix, mostly Yorkie, with drop ears under long silky hair, a
-silver-tipped charcoal coat and tan feet. It was made with Google's Gemini
-image model from real photos of Zeno, and the owner approved it for this
-site. It is not a photograph.
+`zeno-face-light.webp` and `zeno-face-dark.webp` (1360 × 1039) are a close,
+black and white crop of an AI-generated portrait of Zeno, the owner's late dog
+and the project's namesake: a small black Yorkie-poodle mix, mostly Yorkie,
+with drop ears under long silky hair, a silver-tipped charcoal coat and tan
+feet. The portrait was made with Google's Gemini image model from real photos
+of Zeno, and the owner approved it for this site. It is not a photograph.
 
-- `zeno-portrait.webp` (545 × 854) is cut out on a transparent background, so it
-  sits on any colour. Until December 2026 there were two, with the light and
-  the dark page colour painted in.
-- The full-resolution PNGs and the real photos are kept outside the
-  repository.
+- Zeno is set on light studio paper in one and on near-black in the other, the
+  page colour of the home page's dark theme.
+- The full portrait, the full-resolution PNGs and the real photos are kept
+  outside the repository.
 
-It replaced the cartoon mascot on the home page in December 2026.
+They replaced the cartoon mascot on the home page in December 2026.
 
 ## The logo
 
@@ -25,6 +24,6 @@ chose the drawing on 2026-12-15 and the gold tile on 2026-12-28, in place of a
 tan tile and separate marks for light and dark pages.
 
 `zeno-link-preview.png` (1200 × 630) is the site's link-preview card, drawn
-from `scripts/social-card.html` with `zeno-logo.svg`, the portrait
+from `scripts/social-card.html` with `zeno-logo.svg`, `zeno-face-light.webp`
 and Jost. Chat apps remember a preview picture by its
 address, so give the file a new name when the picture changes.

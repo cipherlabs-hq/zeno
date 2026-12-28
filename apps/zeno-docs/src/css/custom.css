@@ -411,7 +411,7 @@ html[data-theme='dark'] .footer__omega--dark {
  * Inside a preview and the home page's form, parts styled by a zeno-* class go back to what the
  * stylesheet says, as they would on a page without these rules.
  */
-:is(.example__preview, .home__demo, .brand-tool)
+:is(.example__preview, .home__form, .brand-tool)
   :is([class*='zeno-'], [class*='zeno-'] *) {
   all: revert-layer;
 }
@@ -903,221 +903,6 @@ html[data-theme='dark'] .footer__omega--dark {
 }
 
 /* ---------------------------------------------------------------------------
- * The home page's first screen: the word "Loyal" and Zeno, on royal gold by
- * day and gold on near-black by night. The golds are the site's own, not
- * tokens of the packages.
- * ------------------------------------------------------------------------ */
-
-.royal {
-  --royal-ground: #d9ae3f;
-  --royal-ink: #1c1405;
-  --royal-on-ink: #fff;
-
-  background: var(--royal-ground);
-  color: var(--royal-ink);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: min(calc(100svh - var(--ifm-navbar-height)), 60rem);
-  overflow: hidden;
-  position: relative;
-}
-
-html[data-theme='dark'] .royal {
-  --royal-ground: radial-gradient(
-      50% 75% at 76% 60%,
-      #5b4210 0,
-      #231a08 45%,
-      transparent 78%
-    )
-    #0f0d0a;
-  --royal-ink: #e9c257;
-  --royal-on-ink: #1a1405;
-}
-
-.royal__title {
-  color: var(--royal-ink);
-  font-size: min(33vw, 68svh);
-  inset: 0 auto auto 2vw;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  margin: 0;
-  position: absolute;
-  white-space: nowrap;
-}
-
-/* The letters go from thin to heavy. They grow into that once, one after the
-   other, and change weight under the pointer. Each has the width it ends
-   with, so that no letter moves its neighbour. */
-.royal__word > span {
-  animation: royal-wave 0.9s ease-out backwards;
-  animation-delay: calc(var(--place) * 0.14s);
-  display: inline-block;
-  font-variation-settings: 'wght' var(--weight);
-  transition: font-variation-settings 0.5s ease-out;
-  width: var(--width);
-}
-
-.royal__word > :nth-child(1) {
-  --place: 0;
-  --weight: 200;
-  --weight-hover: 550;
-  --width: 0.391em;
-}
-
-.royal__word > :nth-child(2) {
-  --place: 1;
-  --weight: 300;
-  --weight-hover: 650;
-  --width: 0.505em;
-}
-
-.royal__word > :nth-child(3) {
-  --place: 2;
-  --weight: 550;
-  --weight-hover: 900;
-  --width: 0.439em;
-}
-
-.royal__word > :nth-child(4) {
-  --place: 3;
-  --weight: 780;
-  --weight-hover: 300;
-  --width: 0.508em;
-}
-
-.royal__word > :nth-child(5) {
-  --place: 4;
-  --weight: 900;
-  --weight-hover: 200;
-  --width: 0.25em;
-}
-
-.royal__word > :hover {
-  font-variation-settings: 'wght' var(--weight-hover);
-  transition-duration: 0.15s;
-}
-
-/* Forced colours paint a box behind each letter, which cuts its neighbour. */
-@media (forced-colors: active) {
-  .royal__word {
-    color: CanvasText;
-    forced-color-adjust: none;
-  }
-}
-
-@keyframes royal-wave {
-  from {
-    font-variation-settings: 'wght' 200;
-  }
-}
-
-.royal__zeno {
-  bottom: 0;
-  height: min(66svh, 50vw, 42rem);
-  pointer-events: none;
-  position: absolute;
-  right: 3vw;
-  transform: translateY(3%);
-  width: auto;
-}
-
-html[data-theme='dark'] .royal__zeno {
-  filter: drop-shadow(0 0 2px #e9c257)
-    drop-shadow(0 0 34px rgb(233 194 87 / 0.35));
-}
-
-.royal__foot {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--zeno-spacing-5) var(--zeno-spacing-8);
-  max-width: 62%;
-  padding: 0 2vw var(--zeno-spacing-8);
-  position: relative;
-}
-
-.royal__foot p {
-  font-size: var(--zeno-font-size-xl);
-  line-height: var(--zeno-font-line-height-snug);
-  margin: 0;
-  max-width: 24rem;
-  text-wrap: pretty;
-}
-
-.royal__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--zeno-spacing-3);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.royal__action {
-  align-items: center;
-  background: var(--royal-ink);
-  border: 2px solid var(--royal-ink);
-  border-radius: var(--zeno-radius-md);
-  color: var(--royal-on-ink);
-  display: inline-flex;
-  font-weight: var(--zeno-font-weight-medium);
-  min-height: var(--zeno-size-control-lg);
-  padding: 0 var(--zeno-spacing-5);
-  text-decoration: none;
-}
-
-.royal__action:hover {
-  color: var(--royal-on-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.royal__action--quiet,
-.royal__action--quiet:hover {
-  background: none;
-  color: var(--royal-ink);
-}
-
-.royal__action:focus-visible {
-  outline-color: var(--royal-ink);
-}
-
-/* On a phone the word, Zeno and the text stack. */
-@media (max-width: 860px) {
-  .royal__title {
-    font-size: 41vw;
-    inset: 0 auto auto 3vw;
-  }
-
-  .royal__zeno {
-    align-self: flex-end;
-    height: min(46svh, 104vw);
-    margin: 34vw 4vw 0 0;
-    position: static;
-    transform: none;
-  }
-
-  .royal__foot {
-    background: var(--zeno-color-background-page);
-    color: var(--zeno-color-text-primary);
-    max-width: none;
-    padding: var(--zeno-spacing-6) var(--zeno-spacing-4) 0;
-  }
-
-  html[data-theme='light'] .royal__action--quiet {
-    color: var(--zeno-color-text-primary);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .royal__word > span {
-    animation: none;
-    transition: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
  * Connect your AI tool. The chosen tool's panel shows; a browser without
  * :has() shows them all.
  * ------------------------------------------------------------------------ */
@@ -1200,83 +985,271 @@ html[data-theme='dark'] .royal__zeno {
 }
 
 /* ---------------------------------------------------------------------------
- * Home
+ * Home: twelve columns, one typeface, black and white. Gold is on the logo and
+ * on one switch. It is the site's own colour, not a token of the packages.
  * ------------------------------------------------------------------------ */
 
+html:has(.home) {
+  --home-margin: 2.5rem;
+  --ifm-navbar-padding-horizontal: var(--home-margin);
+  --ifm-navbar-shadow: none;
+  --zeno-color-accent-on-solid: #fff;
+  --zeno-color-accent-solid: #111;
+  --zeno-color-accent-solid-active: #444;
+  --zeno-color-accent-solid-hover: #333;
+  --zeno-color-background-page: #fff;
+  --zeno-color-focus-ring: #111;
+  --zeno-color-link-default: #111;
+  --zeno-color-link-hover: #555;
+  --zeno-color-text-primary: #111;
+}
+
+html:has(.home)[data-theme='dark'] {
+  --zeno-color-accent-on-solid: #111;
+  --zeno-color-accent-solid: #efeeea;
+  --zeno-color-accent-solid-active: #c9c7c1;
+  --zeno-color-accent-solid-hover: #fff;
+  --zeno-color-background-page: #0b0b0b;
+  --zeno-color-focus-ring: #efeeea;
+  --zeno-color-link-default: #efeeea;
+  --zeno-color-link-hover: #b9b7b0;
+  --zeno-color-text-primary: #efeeea;
+}
+
 .home {
+  font-size: var(--zeno-font-size-lg);
+  line-height: 1.45;
   margin: 0 auto;
-  max-width: 68rem;
-  padding: 0 var(--zeno-spacing-4) var(--zeno-spacing-16);
+  max-width: 100rem;
+  padding: 0 var(--home-margin) var(--zeno-spacing-16);
   width: 100%;
+}
+
+.home h1 {
+  font-size: min(10.3vw, 10.5rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  margin: var(--zeno-spacing-10) 0 var(--zeno-spacing-8) -0.06em;
+}
+
+.home h2,
+.home h3 {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+.home p {
+  margin: 0;
+  text-wrap: pretty;
 }
 
 .home a {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-.home__section {
+html:has(.home) .footer > .container {
+  max-width: 100rem;
+  padding: 0 var(--home-margin);
+}
+
+.home__row {
+  column-gap: var(--zeno-spacing-6);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.home__row + .home__row {
+  border-top: 2px solid var(--zeno-color-text-primary);
   margin-top: var(--zeno-spacing-20);
+  padding-top: var(--zeno-spacing-3);
 }
 
-.home__section h2 {
-  font-size: var(--zeno-font-size-2xl);
+.home__zeno {
+  aspect-ratio: 3 / 2;
+  grid-column: span 8;
 }
 
-.home__split {
-  align-items: start;
-  display: grid;
+.home__zeno img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  width: 100%;
+}
+
+html:not([data-theme='dark']) .home__zeno img:last-child,
+html[data-theme='dark'] .home__zeno img:first-child {
+  display: none;
+}
+
+.home__intro {
+  display: flex;
+  flex-direction: column;
   gap: var(--zeno-spacing-8);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: span 4;
+  justify-content: space-between;
 }
 
-.home__demo {
-  background: var(--zeno-color-background-surface);
-  border-radius: var(--zeno-radius-xl);
-  box-shadow: var(--zeno-shadow-md);
-  display: grid;
-  gap: var(--zeno-spacing-5);
-  padding: var(--zeno-spacing-6);
+.home__intro p + p {
+  margin-top: 1em;
 }
 
-.home__demo output {
+.home__connect > p {
   color: var(--zeno-color-text-secondary);
-  font-size: var(--zeno-font-size-sm);
-  min-height: 1.5em;
-  overflow-wrap: anywhere;
+  font-size: var(--zeno-font-size-md);
 }
 
-.home__facts {
+.home__connect .theme-code-block {
+  --ifm-pre-padding: 0px;
+
+  background: none;
+  box-shadow: none;
+  margin: var(--zeno-spacing-2) 0 var(--zeno-spacing-3);
+}
+
+.home__connect .theme-code-block pre {
+  background: none !important;
+}
+
+.home__connect pre code {
+  overflow-wrap: anywhere;
+  padding-right: 3rem;
+  white-space: pre-wrap;
+}
+
+.home__connect .theme-code-block button {
+  opacity: 1;
+}
+
+/* The HTML, and the form it makes. Point at a part of the form, or move to it
+   with the keyboard, and its lines stay dark while the others step back. */
+.home__make > h2 {
+  grid-column: span 3;
+}
+
+.home__code {
+  background: none;
+  color: var(--zeno-color-text-primary);
   display: grid;
-  gap: var(--zeno-spacing-6);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  list-style: none;
+  font-size: 0.875rem;
+  gap: 1.65em;
+  grid-column: span 5;
+  line-height: 1.65;
   margin: 0;
+  overflow-x: auto;
   padding: 0;
 }
 
-.home__facts h3 {
-  font-size: var(--zeno-font-size-lg);
-  margin-bottom: var(--zeno-spacing-2);
+.home__code code {
+  background: none;
+  border: 0;
+  font-size: inherit;
+  padding: 0;
+  transition: color 0.2s;
+  white-space: pre;
+}
+
+.home__make:has([data-part='name']:is(:hover, :focus-within))
+  code:not([data-part='name']),
+.home__make:has([data-part='visit']:is(:hover, :focus-within))
+  code:not([data-part='visit']),
+.home__make:has([data-part='remind']:is(:hover, :focus-within))
+  code:not([data-part='remind']),
+.home__make:has([data-part='book']:is(:hover, :focus-within))
+  code:not([data-part='book']) {
+  color: var(--zeno-color-text-tertiary);
+}
+
+.home__form {
+  align-content: start;
+  display: grid;
+  gap: var(--zeno-spacing-5);
+  grid-column: span 4;
+}
+
+.home__form [data-part]:has(> .zeno-label) {
+  display: grid;
+  gap: var(--zeno-spacing-1-5);
+}
+
+/* A black knob, so that the switch does not lean on gold to be seen. */
+.home__form .zeno-switch {
+  --zeno-color-accent-on-solid: #111;
+  --zeno-color-accent-solid: #d9ae3f;
+  --zeno-color-accent-solid-hover: #e3bd57;
+}
+
+.home__form output {
+  color: var(--zeno-color-text-secondary);
+  font-size: var(--zeno-font-size-md);
+  min-height: 3em;
+  overflow-wrap: anywhere;
+}
+
+.home__facts > * {
+  grid-column: span 3;
 }
 
 .home__facts p {
   color: var(--zeno-color-text-secondary);
-  margin: 0;
 }
 
-@media (max-width: 860px) {
-  .home__split,
-  .home__facts {
-    grid-template-columns: minmax(0, 1fr);
+.home .status-note {
+  margin: var(--zeno-spacing-20) 0 0;
+}
+
+@media (max-width: 996px) {
+  html:has(.home) {
+    --home-margin: 1.25rem;
   }
 
-  .home__section {
+  .home h1 {
+    font-size: 19.5vw;
+    margin: var(--zeno-spacing-8) 0 var(--zeno-spacing-6) -0.05em;
+  }
+
+  .home__zeno,
+  .home__intro,
+  .home__make > :is(h2, pre, form),
+  .home__facts > * {
+    grid-column: 1 / -1;
+  }
+
+  .home__zeno {
+    aspect-ratio: 1;
+  }
+
+  .home__row {
+    row-gap: var(--zeno-spacing-6);
+  }
+
+  /* The form first: what you get is easier to read than what you write. */
+  .home__code {
+    order: 1;
+  }
+
+  .home__row + .home__row,
+  .home .status-note {
     margin-top: var(--zeno-spacing-16);
   }
+}
 
-  .home__title {
-    font-size: var(--zeno-font-size-4xl);
+@media (min-width: 600px) and (max-width: 996px) {
+  .home h1 {
+    font-size: 11vw;
+  }
+
+  .home__zeno {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__code code {
+    transition: none;
   }
 }
 

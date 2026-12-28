@@ -10,10 +10,11 @@ export const brand = {
   name: 'Zeno',
   logo: 'img/zeno-logo.svg',
   /**
-   * A photograph-like portrait of Zeno, cut out so that it sits on any
-   * colour. See static/img/CREDITS.md.
+   * A close black and white portrait of Zeno, on light and on dark studio
+   * paper. See static/img/CREDITS.md.
    */
-  portrait: 'img/zeno-portrait.webp',
+  faceLight: 'img/zeno-face-light.webp',
+  faceDark: 'img/zeno-face-dark.webp',
   footLine: 'Zeno is named after a dog, a small black Yorkie poodle mix.',
 } as const;
 
