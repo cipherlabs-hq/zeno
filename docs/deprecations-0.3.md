@@ -9,15 +9,15 @@ The notes are run by hand, by someone signed in to npm as an owner of the
 runs them.
 
 ```bash
-npm deprecate "@usezeno/core@*" "Zeno 0.3 has no components. The custom elements end at 0.2.0. Use @usezeno/styles on native HTML: https://zeno.thecipherlabs.com/styles"
+npm deprecate "@usezeno/core@*" "Zeno 0.3 has no components. The custom elements end at 0.2.0. Use @usezeno/styles on native HTML: https://usezeno.dev/styles"
 
-npm deprecate "@usezeno/react@*" "Zeno 0.3 has no components. These wrappers end at 0.2.0. Use @usezeno/styles with react-aria-components: https://zeno.thecipherlabs.com/styles"
+npm deprecate "@usezeno/react@*" "Zeno 0.3 has no components. These wrappers end at 0.2.0. Use @usezeno/styles with react-aria-components: https://usezeno.dev/styles"
 
-npm deprecate "@usezeno/vue@*" "Zeno 0.3 has no components. This package ends at 0.2.0. @usezeno/tokens and @usezeno/styles are plain CSS and work in Vue: https://zeno.thecipherlabs.com/styles"
+npm deprecate "@usezeno/vue@*" "Zeno 0.3 has no components. This package ends at 0.2.0. @usezeno/tokens and @usezeno/styles are plain CSS and work in Vue: https://usezeno.dev/styles"
 
-npm deprecate "@usezeno/svelte@*" "Zeno 0.3 has no components. This package ends at 0.2.0. @usezeno/tokens and @usezeno/styles are plain CSS and work in Svelte: https://zeno.thecipherlabs.com/styles"
+npm deprecate "@usezeno/svelte@*" "Zeno 0.3 has no components. This package ends at 0.2.0. @usezeno/tokens and @usezeno/styles are plain CSS and work in Svelte: https://usezeno.dev/styles"
 
-npm deprecate "@usezeno/composables@*" "This package ends at 0.2.0 with the Vue components it served. See https://zeno.thecipherlabs.com/get-started#coming-from-02"
+npm deprecate "@usezeno/composables@*" "This package ends at 0.2.0 with the Vue components it served. See https://usezeno.dev/get-started#coming-from-02"
 ```
 
 `@*` marks every published version of the package, including 0.2.0, so the

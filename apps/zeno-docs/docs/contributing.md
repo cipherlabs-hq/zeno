@@ -11,6 +11,10 @@ Zeno is developed in one repository,
 reports and pull requests are welcome. For anything larger than a fix, open an
 issue first so the change can be agreed before you write it.
 
+New here? Start with an issue labelled
+[good first issue](https://github.com/cipherlabs-hq/zeno/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22).
+Each one names the files to change and how to tell that it is done.
+
 ## Set up
 
 You need Node.js 22.12 or newer and pnpm 10. [Building](./building.md) has the

@@ -4,6 +4,7 @@ description: Install Zeno's tokens and stylesheet, write a first button and fiel
 slug: /get-started
 ---
 
+import { Connect } from '@site/src/components/Connect';
 import { Live } from '@site/src/components/element';
 import { ReleaseStatus } from '@site/src/components/ReleaseStatus';
 
@@ -60,6 +61,18 @@ A field is a label, an input and whatever helps to fill it in:
 These are the browser's own button and input, so forms, validation,
 autofill and the keyboard work as they always do. Each part has a page with
 its attributes and examples: start from [The stylesheet](/styles).
+
+The same form in [Vue, React and Go templates](/frameworks) uses the same
+classes.
+
+## Connect your AI tool
+
+If an AI tool writes your code, connect it first, so it looks Zeno's classes
+up instead of guessing:
+
+<Connect />
+
+[What the connector can do](/connect).
 
 ## Parts that need script
 

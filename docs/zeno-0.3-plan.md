@@ -169,7 +169,7 @@ Additions first, so that nothing breaks until the last step.
 
 ## What breaks for anyone on 0.2.0
 
-Under [the versioning policy](https://zeno.thecipherlabs.com/versioning) a
+Under [the versioning policy](https://usezeno.dev/versioning) a
 minor release before 1.0 can remove things, and this one removes a lot.
 
 - **Every `<zeno-*>` element is gone,** with its attributes, events, slots

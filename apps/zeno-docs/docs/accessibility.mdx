@@ -7,7 +7,8 @@ slug: /accessibility
 # Accessibility
 
 This page says what has been checked and what has not. Zeno makes no claim
-of conformance to WCAG, Section 508 or any other standard.
+of conformance to WCAG, Section 508 or any other standard. The
+[test results](/accessibility/results) have the detail, part by part.
 
 ## The stylesheet
 
@@ -29,24 +30,25 @@ Automated checks only, run with every change:
   says it (`:disabled`, `aria-disabled="true"`, React Aria's
   `data-disabled`, and so on), that the focus ring shows for the keyboard,
   and that a native form still submits on Enter.
+- **The keyboard, zoom, text spacing, target sizes, right-to-left pages and
+  forced colours**, on every part. See the
+  [test results](/accessibility/results).
 - **React Aria's components with Zeno's classes.** A button, toggle button,
   checkbox, radio group, switch, text field, select, menu, tabs,
-  disclosure, modal dialog, sheet and tooltip are rendered, used with the
+  disclosure, modal dialog, sheet, tooltip and toast are rendered, used with the
   keyboard where that applies, and checked with axe-core.
 
 ### What is not checked
 
 - Nothing has been tested with a screen reader: not VoiceOver, NVDA, JAWS
-  or TalkBack.
+  or TalkBack. There is a [test plan](/accessibility/screen-readers) for a
+  person to run.
 - There has been no manual audit, by Zeno or by anyone else.
 - An automated check finds only part of what can be wrong. axe-core passing
   does not mean a page is accessible.
-- Forced colours (Windows contrast themes), zoom to 400%, text spacing and
-  right-to-left pages have not been tested. The stylesheet has rules for
-  forced colours and right-to-left; they are untested.
+- Forced colours are emulated, not seen in a real Windows contrast theme.
 - The browsers are Playwright's builds of Chromium, Firefox and WebKit, not
   Chrome, Firefox and Safari as people install them, and not a phone.
-- React Aria's toast components are not run in the tests.
 
 ### What stays with you
 

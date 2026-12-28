@@ -96,7 +96,7 @@
 
     @media (forced-colors: active) {
       @include selected {
-        --_mark: Highlight;
+        @include forced-highlight;
       }
     }
   }

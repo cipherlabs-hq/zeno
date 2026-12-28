@@ -10,7 +10,7 @@ export function ReleaseStatus(): ReactNode {
   if (site.published) {
     return (
       <div className="status-note">
-        <span className="zeno-badge" data-tone="warning">
+        <span className="zeno-badge" data-tone="neutral">
           Pre-release
         </span>
         <p>

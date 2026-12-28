@@ -8,6 +8,7 @@
     "start": "node scripts/generate.mjs && docusaurus start",
     "build-docs": "node scripts/generate.mjs && docusaurus build && node scripts/check-headers.mjs",
     "typecheck": "node scripts/generate.mjs && tsc -p tsconfig.json --noEmit",
+    "test": "node scripts/generate.mjs && node --test 'test/*.test.mjs'",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear"
   },

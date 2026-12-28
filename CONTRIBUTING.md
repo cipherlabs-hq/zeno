@@ -3,9 +3,35 @@
 Bug reports and pull requests are welcome. For anything larger than a fix,
 open an issue first so the change can be agreed before you write it.
 
+## Your first change
+
+You do not need to know Zeno. Pick an issue labelled
+[good first issue](https://github.com/cipherlabs-hq/zeno/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)
+and say on it that you are taking it. Each one names the files to change and
+how to tell that it is done.
+
+These help without any code:
+
+- Try a part with a screen reader, voice control or a magnifier, and tell us
+  what happened. Nobody has tested Zeno with one yet.
+- Read a page of the documentation and say where you got lost.
+
+```bash
+git clone https://github.com/<you>/zeno.git   # your fork
+cd zeno
+pnpm install && pnpm build
+pnpm docs:dev                                 # http://localhost:3000
+```
+
+Open the pull request early, as a draft, if you want a second opinion. The
+checks on a first pull request may wait for a maintainer to start them. A
+maintainer reads every change and merges it. Zeno is kept by a small company,
+so an answer can take some days.
+
+## The short version
+
 The full guide is the Contributing page of the site. Its source is
 [`apps/zeno-docs/docs/contributing.md`](./apps/zeno-docs/docs/contributing.md).
-The short version:
 
 1. You need Node.js 22.12 or newer and pnpm 10.
 

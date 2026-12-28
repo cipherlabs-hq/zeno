@@ -1,5 +1,11 @@
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
+import type { BrowserCommand } from 'vitest/node';
+
+/** Turns Windows-style forced colours on or off for the page. */
+const forcedColors: BrowserCommand<[on: boolean]> = async ({ page }, on) => {
+  await page.emulateMedia({ forcedColors: on ? 'active' : 'none' });
+};
 
 // Two projects. `unit` reads the compiled CSS in Node. `browser` draws the
 // stylesheet on native HTML, and on React Aria's components, in headless
@@ -32,6 +38,7 @@ export default defineConfig({
             ],
             viewport: { width: 1280, height: 800 },
             screenshotFailures: false,
+            commands: { forcedColors },
             expect: {
               toMatchScreenshot: {
                 comparatorName: 'pixelmatch',

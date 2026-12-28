@@ -1,0 +1,58 @@
+---
+title: Connect your AI tool
+description: One command that connects Claude, Codex, VS Code or Cursor to Zeno, so it writes real classes instead of guessing.
+slug: /connect
+---
+
+import { Connect } from '@site/src/components/Connect';
+
+# Connect your AI tool
+
+An AI tool that has not seen Zeno makes class names up. Connect it, and it
+looks the real ones up and checks what it wrote. There is no account and no
+key.
+
+<Connect />
+
+In Claude Code, add `--scope user` to have Zeno in every project instead of
+this one. The connector is an [MCP](https://modelcontextprotocol.io/) server
+that speaks streamable HTTP.
+
+## Try it
+
+Ask for something, and name Zeno:
+
+> Build a booking form with Zeno. Check the markup when you are done.
+
+## What it can do
+
+- `list_parts` lists the parts, the guides and the rules for writing Zeno
+  markup.
+- `get_part` returns one page: the HTML, the attributes, and what the class
+  does not do.
+- `find_tokens` finds design tokens by name, with their light and dark values.
+- `check_markup` finds Zeno classes and tokens that do not exist, and icon
+  buttons that no one named.
+
+The tools only read. `check_markup` sends the code you check to this site,
+which reads it to answer and does not store it.
+
+## Without a connector
+
+Two plain text files, written from this documentation with every release of
+the site:
+
+- [llms.txt](https://usezeno.dev/llms.txt): the rules, and a list of pages.
+- [llms-full.txt](https://usezeno.dev/llms-full.txt): the text of every page.
+
+To have a tool follow the rules in one project, add a line to the file it
+reads, such as `AGENTS.md` or `CLAUDE.md`:
+
+```md
+This project uses Zeno. Read https://usezeno.dev/llms.txt before writing HTML or CSS.
+```
+
+## What it does not do
+
+Neither one makes a page accessible, and `check_markup` is not an
+accessibility test. Read what the tool wrote, and test the page.

@@ -2,6 +2,8 @@ import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 const sidebars: SidebarsConfig = {
   mainSidebar: [
     'get-started',
+    'connect',
+    'frameworks',
     {
       type: 'category',
       label: 'Styles',
@@ -55,6 +57,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
     'tokens',
+    'brand',
     'addressed',
     'pop-colours',
     'tailwind',
@@ -67,6 +70,8 @@ const sidebars: SidebarsConfig = {
         'releases',
         'versioning',
         'accessibility',
+        'accessibility-results',
+        'screen-readers',
         'contributing',
         'building',
       ],

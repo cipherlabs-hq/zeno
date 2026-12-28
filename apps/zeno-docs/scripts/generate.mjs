@@ -5,12 +5,15 @@
 //   src/generated/tokens.json  the token tables
 //   src/generated/addressed.json  the Addressed theme's pop colours
 //   src/generated/site.json    the version, and whether it is published
+//   src/generated/examples.json  the files in examples/sign-up
+//   static/ai/zeno.json        every page, class and token, for the connector
+//   static/llms.txt, static/llms-full.txt  the same for AI coding tools
 //
 // It reads the token build, CHANGELOG.md and .changeset/. All of its output
 // is ignored by git.
 
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const app = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -288,6 +291,149 @@ async function releasesPage(version) {
 }
 
 // ---------------------------------------------------------------------------
+// Examples, and the documentation as plain Markdown for AI coding tools
+// ---------------------------------------------------------------------------
+
+const SITE = 'https://usezeno.dev';
+
+/** The commands of src/connect.json, as the Connect component shows them. */
+async function readConnect() {
+  const { clients } = await readJson(join(app, 'src/connect.json'));
+  return clients
+    .map(
+      ({ label, how, language, code }) =>
+        `**${label}.** ${how}\n\n\`\`\`${language}\n${code}\n\`\`\``
+    )
+    .join('\n\n');
+}
+
+async function readExamples() {
+  const dir = join(app, 'examples/sign-up');
+  const examples = {};
+  for (const file of (await readdir(dir)).sort()) {
+    examples[file] = (await readFile(join(dir, file), 'utf8')).trim();
+  }
+  return examples;
+}
+
+/** Reads one `key: value` line of front matter, with or without quotes. */
+const frontMatter = (head, key) =>
+  new RegExp(`^${key}: (.*)$`, 'm')
+    .exec(head)?.[1]
+    .replace(/^'(.*)'$/, '$1')
+    .replaceAll("''", "'");
+
+/** A page of the site as Markdown: live examples become code blocks. */
+function toMarkdown(body, examples, connect) {
+  // Code blocks can hold imports and tags of their own, so set them aside.
+  const blocks = [];
+  const hold = block => `\uE000${blocks.push(block) - 1}\uE000`;
+  const fence = (language, code) =>
+    hold(`\`\`\`${language}\n${code.trim()}\n\`\`\``);
+  return body
+    .replace(/^```[\s\S]*?^```$/gm, hold)
+    .replace(/<Live\b[\s\S]*?html=\{`([\s\S]*?)`\}[\s\S]*?\/>/g, (_, html) =>
+      fence('html', html)
+    )
+    .replace(/<Live html=\{examples\['([^']+)'\]\} \/>/g, (_, file) =>
+      fence('html', examples[file])
+    )
+    .replace(
+      /<CodeBlock language="(\w+)"[^>]*>\s*\{examples\['([^']+)'\]\}\s*<\/CodeBlock>/g,
+      (_, language, file) => `**${file}**\n\n${fence(language, examples[file])}`
+    )
+    .replace(/^<Connect \/>$/gm, () => hold(connect))
+    .replace(/^import .*$/gm, '')
+    .replace(/^export const [\s\S]*?^};$/gm, '')
+    .replace(/^\s*<\/?[A-Z][^>]*>\s*$/gm, '')
+    .replace(/\]\((?:\.\.?\/)*([\w/-]+)\.mdx?(#[\w-]+)?\)/g, `](${SITE}/$1$2)`)
+    .replace(/\]\(\//g, `](${SITE}/`)
+    .replace(/\uE000(\d+)\uE000/g, (_, index) => blocks[Number(index)])
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// Pages about the project, not about using it.
+const NOT_FOR_TOOLS = ['releases.md', 'building.md', 'contributing.md'];
+
+async function readPages(examples, connect) {
+  const docs = join(app, 'docs');
+  const pages = [];
+  for (const file of (await readdir(docs, { recursive: true })).sort()) {
+    if (!/\.mdx?$/.test(file) || NOT_FOR_TOOLS.includes(basename(file))) {
+      continue;
+    }
+    const text = await readFile(join(docs, file), 'utf8');
+    const [, head, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text) ?? [];
+    const slug = head && frontMatter(head, 'slug');
+    const title = head && frontMatter(head, 'title');
+    const description = head && frontMatter(head, 'description');
+    if (!slug || !title || !description) {
+      problems.push(
+        `${relative(app, join(docs, file))}: no title, description or slug`
+      );
+      continue;
+    }
+    pages.push({
+      slug: slug.slice(1),
+      title,
+      description,
+      url: `${SITE}${slug}`,
+      markdown: toMarkdown(body, examples, connect),
+    });
+  }
+  return pages;
+}
+
+/** Every class the stylesheet has, so that a made-up one can be caught. */
+async function readClasses() {
+  const css = await readFile(
+    join(root, 'packages/styles/dist/css/zeno.css'),
+    'utf8'
+  );
+  return [
+    ...new Set([...css.matchAll(/\.(zeno-[a-z-]+)/g)].map(match => match[1])),
+  ].sort();
+}
+
+const RULES = `- Write native HTML and add one Zeno class to each part. There are no components to import.
+- Choose the look with data attributes, such as data-variant="outline". Never invent a class or an attribute: use the ones on the part's page.
+- States come from the element: disabled, checked, aria-invalid, aria-pressed, aria-busy. There is no class for a state.
+- Give every control a label, every icon-only button an aria-label, and link a hint or an error with aria-describedby.
+- Use the --zeno-* tokens for your own CSS, by role (--zeno-color-text-secondary), never a hex colour.
+- For a dialog, menu, tabs or a custom select, use React Aria with the Zeno classes. Do not write the behaviour by hand.
+- Load @usezeno/tokens/css, then @usezeno/styles/css.`;
+
+function llmsPages(pages, version) {
+  const intro = `# Zeno
+
+> An open-source design system: design tokens, fonts, icons and one stylesheet for native HTML. Version ${version}, before 1.0, so a minor release can change names.
+
+## Rules
+
+${RULES}
+`;
+  const list = pages
+    .map(page => `- [${page.title}](${page.url}): ${page.description}`)
+    .join('\n');
+  return {
+    short: `${intro}
+## Pages
+
+${list}
+
+## Optional
+
+- [Everything in one file](${SITE}/llms-full.txt): the text of every page above.
+- [The connector](${SITE}/connect): an MCP server at ${SITE}/mcp that looks parts up and checks markup.
+`,
+    full: `${intro}\n${pages
+      .map(page => `<!-- ${page.url} -->\n\n${page.markdown}`)
+      .join('\n\n')}\n`,
+  };
+}
+
+// ---------------------------------------------------------------------------
 
 async function main() {
   const tokens = await readTokens();
@@ -298,6 +444,10 @@ async function main() {
   const version = (await readJson(join(root, 'packages/styles/package.json')))
     .version;
   const releases = await releasesPage(version);
+  const examples = await readExamples();
+  const pages = await readPages(examples, await readConnect());
+  const classes = await readClasses();
+  const llms = llmsPages(pages, version);
 
   if (problems.length > 0) {
     for (const problem of problems) console.error(`  - ${problem}`);
@@ -322,6 +472,24 @@ async function main() {
     repository: REPO,
   });
   await write(join(app, 'docs/releases.md'), releases.page);
+  await write(join(dataDir, 'examples.json'), examples);
+
+  const aiDir = join(app, 'static/ai');
+  await mkdir(aiDir, { recursive: true });
+  await write(
+    join(aiDir, 'zeno.json'),
+    JSON.stringify({
+      version,
+      rules: RULES,
+      pages,
+      classes,
+      tokens: [...tokens.base, ...tokens.theme].map(
+        ({ variable, value, dark }) => ({ variable, value, dark })
+      ),
+    })
+  );
+  await write(join(app, 'static/llms.txt'), llms.short);
+  await write(join(app, 'static/llms-full.txt'), llms.full);
 
   console.log(
     `Docs: ${tokens.base.length + tokens.theme.length} tokens, ` +

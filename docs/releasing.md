@@ -93,7 +93,7 @@ The site is the Docusaurus project in `apps/zeno-docs`. Cloudflare Pages
 builds and publishes it on every push to `main`: merging a pull request is a
 deploy of the site. The Pages project is
 called `usezeno`, so its own address is `usezeno.pages.dev`, and its custom
-domain is `zeno.thecipherlabs.com`. It is connected to the GitHub repository
+domain is `usezeno.dev`. It is connected to the GitHub repository
 with these settings, and it builds with them. A pull request gets a preview
 address from Pages.
 
@@ -122,7 +122,7 @@ no `SKIP_DEPENDENCY_INSTALL` are set.
 `apps/zeno-docs/static/_headers` is copied into the build and read by Pages.
 It sets a content security policy, the usual security headers, long caching
 for the hashed files in `/assets/`, and `noindex` on `*.pages.dev` addresses
-so that only `zeno.thecipherlabs.com` is indexed.
+so that only `usezeno.dev` is indexed.
 
 - The policy allows one inline script by its hash: the small script
   Docusaurus puts at the top of every page to set the theme before the page
@@ -142,13 +142,22 @@ so that only `zeno.thecipherlabs.com` is indexed.
   element page on `usezeno.pages.dev` loaded in Chromium with nothing in the
   console. Firefox and Safari have not been tried.
 - Cloudflare puts its own "content signals" text at the top of
-  `/robots.txt` on the custom domain. It is a setting of the
+  `/robots.txt` on `zeno.thecipherlabs.com`. It is a setting of the
   `thecipherlabs.com` zone, not a file in this repository.
 
 No `_redirects` file is used. Pages serves `/styles` from `styles.html` and
 Docusaurus writes `404.html`. The element pages of 0.2 (`/elements/...`,
 `/frameworks`, `/using-the-elements`) were removed with the elements and now
 answer 404.
+
+### The old address
+
+The site was at `zeno.thecipherlabs.com` until December 2026. Packages up to
+0.7.0 name that address as their home page on npm, so it has to keep
+working. It stays a custom domain of the Pages project, and a redirect rule in
+the `thecipherlabs.com` zone sends each path to the same path on
+`usezeno.dev`. The rule is a Cloudflare setting, not a file in this
+repository: `_redirects` cannot match on a host name.
 
 ## If a release goes wrong
 

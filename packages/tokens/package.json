@@ -3,7 +3,7 @@
   "version": "0.7.0",
   "description": "Zeno design tokens: CSS custom properties, a JS/TS export, and Swift and Kotlin files, built with Style Dictionary",
   "license": "MIT",
-  "homepage": "https://zeno.thecipherlabs.com",
+  "homepage": "https://usezeno.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/cipherlabs-hq/zeno.git",
