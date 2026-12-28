@@ -1,6 +1,6 @@
 # @usezeno/icons
 
-The postal icon set for Zeno: 77 line icons drawn by hand on a 24px grid, with a
+The postal icon set for Zeno: 86 line icons drawn by hand on a 24px grid, with a
 1.5px stroke and round caps and joins. They are made for 16–24px, where tables,
 buttons and navigation use them.
 
@@ -62,6 +62,13 @@ choose the colour.
 
 To add an icon, draw `svg/<name>.svg`, run `pnpm --filter @usezeno/icons generate`,
 and add its lucide counterpart to `src/lucide-map.ts` if it has one.
+
+## Dental
+
+Nine icons for dental and orthodontic sites, in the same line as the rest: `tooth`,
+`tooth-check`, `smile`, `aligner`, `aligner-case`, `toothbrush`, `dental-scan`,
+`teeth-crowded` and `teeth-spaced`. Bite problems such as a crossbite can't be drawn
+truthfully at 16px; use an illustration for those.
 
 ## Sparkles
 

@@ -9,6 +9,11 @@ export const AddressLabelIcon = /*#__PURE__*/ createIcon(
   markup.addressLabel
 );
 export const AlertIcon = /*#__PURE__*/ createIcon('alert', markup.alert);
+export const AlignerCaseIcon = /*#__PURE__*/ createIcon(
+  'aligner-case',
+  markup.alignerCase
+);
+export const AlignerIcon = /*#__PURE__*/ createIcon('aligner', markup.aligner);
 export const ArchiveIcon = /*#__PURE__*/ createIcon('archive', markup.archive);
 export const ArrowLeftIcon = /*#__PURE__*/ createIcon(
   'arrow-left',
@@ -60,6 +65,10 @@ export const ChevronUpIcon = /*#__PURE__*/ createIcon(
 export const ClockIcon = /*#__PURE__*/ createIcon('clock', markup.clock);
 export const CloseIcon = /*#__PURE__*/ createIcon('close', markup.close);
 export const CopyIcon = /*#__PURE__*/ createIcon('copy', markup.copy);
+export const DentalScanIcon = /*#__PURE__*/ createIcon(
+  'dental-scan',
+  markup.dentalScan
+);
 export const DownloadIcon = /*#__PURE__*/ createIcon(
   'download',
   markup.download
@@ -142,14 +151,32 @@ export const SmartphoneIcon = /*#__PURE__*/ createIcon(
   'smartphone',
   markup.smartphone
 );
+export const SmileIcon = /*#__PURE__*/ createIcon('smile', markup.smile);
 export const SpinnerIcon = /*#__PURE__*/ createIcon('spinner', markup.spinner);
 export const SunIcon = /*#__PURE__*/ createIcon('sun', markup.sun);
+export const TeethCrowdedIcon = /*#__PURE__*/ createIcon(
+  'teeth-crowded',
+  markup.teethCrowded
+);
+export const TeethSpacedIcon = /*#__PURE__*/ createIcon(
+  'teeth-spaced',
+  markup.teethSpaced
+);
 export const TextLinesIcon = /*#__PURE__*/ createIcon(
   'text-lines',
   markup.textLines
 );
 export const TextIcon = /*#__PURE__*/ createIcon('text', markup.text);
 export const ToastIcon = /*#__PURE__*/ createIcon('toast', markup.toast);
+export const ToothCheckIcon = /*#__PURE__*/ createIcon(
+  'tooth-check',
+  markup.toothCheck
+);
+export const ToothIcon = /*#__PURE__*/ createIcon('tooth', markup.tooth);
+export const ToothbrushIcon = /*#__PURE__*/ createIcon(
+  'toothbrush',
+  markup.toothbrush
+);
 export const TrashIcon = /*#__PURE__*/ createIcon('trash', markup.trash);
 export const UndoIcon = /*#__PURE__*/ createIcon('undo', markup.undo);
 export const UploadIcon = /*#__PURE__*/ createIcon('upload', markup.upload);
