@@ -160,5 +160,6 @@ handling.
 
 Zeno's tests open React Aria's `Modal` and a sheet with these classes in
 Chromium, Firefox and WebKit, check where they sit, run axe-core on them
-and close them with Escape. Focus handling and screen-reader behaviour are
-React Aria's, and are not tested here.
+and close them with Escape. They also check that focus stays in the dialog
+and goes back to the button that opened it. Screen-reader behaviour is not
+tested.

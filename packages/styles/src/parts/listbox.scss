@@ -102,6 +102,16 @@
       font-family: inherit;
       font-size: var(--zeno-font-size-sm);
     }
+
+    @media (forced-colors: active) {
+      @include selected {
+        @include forced-highlight;
+
+        > :is(svg, kbd) {
+          color: inherit;
+        }
+      }
+    }
   }
 
   .zeno-list-section {

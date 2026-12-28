@@ -47,20 +47,31 @@ $press: scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
   @return max(#{$size}, var(--zeno-font-size-field-min));
 }
 
-// On a touch screen, presses are taken over at least 44px each way, centred
-// on the control, without changing the layout.
-@mixin touch-target {
-  @media (pointer: coarse) {
-    &::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
+// Presses are taken over at least 24px each way, and 44px on a touch screen,
+// centred on the control, without changing the layout.
+@mixin press-target {
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 24px);
+    height: max(100%, 24px);
+    transform: translate(-50%, -50%);
+
+    @media (pointer: coarse) {
       width: max(100%, var(--zeno-size-target-touch));
       height: max(100%, var(--zeno-size-target-touch));
-      transform: translate(-50%, -50%);
     }
   }
+}
+
+// Forced colours remove backgrounds and shadows, so a chosen item is filled
+// with the system's own highlight.
+@mixin forced-highlight {
+  forced-color-adjust: none;
+  background-color: Highlight;
+  color: HighlightText;
 }
 
 // Hidden from sight, still read by a screen reader.

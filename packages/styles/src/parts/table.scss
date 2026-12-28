@@ -93,6 +93,11 @@
 
     :where(tbody tr:is([aria-selected='true'], [data-selected])) {
       background-color: var(--zeno-color-background-selected);
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
     }
 
     // React Aria moves focus to rows, cells and sortable headers.

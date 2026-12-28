@@ -67,7 +67,7 @@ $choice-transition:
     line-height: var(--zeno-font-line-height-normal);
     cursor: pointer;
     user-select: none;
-    @include touch-target;
+    @include press-target;
 
     &[data-size='sm'] {
       font-size: var(--zeno-font-size-sm);

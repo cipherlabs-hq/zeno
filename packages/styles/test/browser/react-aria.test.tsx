@@ -33,6 +33,10 @@ import {
   ToggleButton,
   Tooltip,
   TooltipTrigger,
+  UNSTABLE_Toast as Toast,
+  UNSTABLE_ToastContent as ToastContent,
+  UNSTABLE_ToastQueue as ToastQueue,
+  UNSTABLE_ToastRegion as ToastRegion,
 } from 'react-aria-components';
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
@@ -360,6 +364,9 @@ describe('React Aria components with Zeno classes', () => {
     expect(px(active!, 'background-color')).not.toBe('rgba(0, 0, 0, 0)');
     await expectAccessible(menu);
     await userEvent.keyboard('{Escape}');
+    await expect
+      .poll(() => document.activeElement)
+      .toBe(main.querySelector('button'));
   });
 
   it('Modal and Dialog draw a centred box over a scrim', async () => {
@@ -410,8 +417,16 @@ describe('React Aria components with Zeno classes', () => {
     );
     expect(box.width).toBe(384);
     await expectAccessible(modal);
+    // Focus stays in the dialog, and goes back to what opened it.
+    for (let presses = 0; presses < 4; presses++) {
+      await userEvent.tab();
+      expect(modal.contains(document.activeElement)).toBe(true);
+    }
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => document.querySelector('.zeno-modal')).toBeNull();
+    await expect
+      .poll(() => document.activeElement)
+      .toBe(main.querySelector('button'));
   });
 
   it('a sheet slides in against the end edge, full height', async () => {
@@ -454,6 +469,48 @@ describe('React Aria components with Zeno classes', () => {
     await expectAccessible(sheet);
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => document.querySelector('.zeno-sheet')).toBeNull();
+  });
+
+  it('Toasts are a named region that the keyboard can dismiss from', async () => {
+    const toasts = new ToastQueue<string>();
+    const main = await render(
+      <>
+        <Button className="zeno-button">Send</Button>
+        <ToastRegion className="zeno-toast-region" queue={toasts}>
+          {({ toast }) => (
+            <Toast className="zeno-toast" data-tone="success" toast={toast}>
+              <ToastContent className="zeno-toast-content">
+                <Text className="zeno-toast-title" slot="title">
+                  {toast.content}
+                </Text>
+              </ToastContent>
+              <Button
+                className="zeno-button"
+                data-variant="ghost"
+                data-icon-only
+                data-size="sm"
+                aria-label="Dismiss"
+                slot="close"
+              >
+                ×
+              </Button>
+            </Toast>
+          )}
+        </ToastRegion>
+      </>
+    );
+    toasts.add('Invitation sent');
+    await expect
+      .poll(() => document.querySelector('.zeno-toast'))
+      .not.toBeNull();
+    const region = document.querySelector<HTMLElement>('.zeno-toast-region')!;
+    expect(region.getAttribute('role')).toBe('region');
+    expect(region.getAttribute('aria-label')).toBeTruthy();
+    await expectAccessible(region);
+    expect(main.querySelector('button')).not.toBeNull();
+    region.querySelector<HTMLElement>('button')!.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => document.querySelector('.zeno-toast')).toBeNull();
   });
 
   it('Tooltip appears for keyboard focus, set off from its trigger', async () => {
