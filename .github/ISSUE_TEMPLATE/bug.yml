@@ -1,0 +1,28 @@
+name: Something is wrong
+description: A part looks or works wrong, a token is off, or a page has a mistake.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This is public. For a security problem, use the private form instead. Leave out names, emails and anything from a private project.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: markup
+    attributes:
+      label: The smallest HTML that shows it
+      render: html
+  - type: input
+    id: version
+    attributes:
+      label: Zeno version
+      placeholder: '0.7.0'
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, system, and any assistive technology
+      placeholder: Firefox 159 on Windows 11, with NVDA

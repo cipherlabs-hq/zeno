@@ -1,0 +1,21 @@
+name: Suggest something
+description: A new part, icon or token, or a change to one.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you building, and what does Zeno lack for it?
+    validations:
+      required: true
+  - type: textarea
+    id: general
+    attributes:
+      label: Could a second, unrelated app use it unchanged?
+      description: Zeno takes what is general. What fits one product stays in that product.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to make this change myself

@@ -150,6 +150,6 @@ test('every connect command names this server', async () => {
 test('leaves no page component or import in the text', () => {
   for (const { slug, markdown } of data.pages) {
     const prose = markdown.replace(/^```[\s\S]*?^```$/gm, '');
-    assert.doesNotMatch(prose, /^import |^\s*<\/?[A-Z]/m, slug);
+    assert.doesNotMatch(prose, /^import |^export |^\s*<\/?[A-Z]/m, slug);
   }
 });

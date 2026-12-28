@@ -161,7 +161,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - run: pnpm install --frozen-lockfile
+      # No package's install script runs in the job that can publish.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
 
       # Trusted publishing needs npm 11.5.1 or later.
       - name: Check the npm version
