@@ -146,6 +146,9 @@ jobs:
   publish:
     needs: pack
     runs-on: ubuntu-latest
+    # Runs from `main` only, after a maintainer approves it. The rules are in
+    # the repository's settings, and npm accepts no other environment.
+    environment: npm
     permissions:
       contents: write # push the release tags and create the GitHub Releases
       id-token: write # npm trusted publishing and provenance
