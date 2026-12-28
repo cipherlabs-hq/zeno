@@ -344,6 +344,7 @@ function toMarkdown(body, examples, connect) {
     )
     .replace(/^<Connect \/>$/gm, () => hold(connect))
     .replace(/^import .*$/gm, '')
+    .replace(/^export const [\s\S]*?^};$/gm, '')
     .replace(/^\s*<\/?[A-Z][^>]*>\s*$/gm, '')
     .replace(/\]\((?:\.\.?\/)*([\w/-]+)\.mdx?(#[\w-]+)?\)/g, `](${SITE}/$1$2)`)
     .replace(/\]\(\//g, `](${SITE}/`)
