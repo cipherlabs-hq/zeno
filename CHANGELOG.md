@@ -4,6 +4,19 @@ Every `@usezeno/*` package is released together and shares one version number, s
 one entry per release. It is written by `pnpm release:version`. Do not edit it by hand: add a
 changeset instead (`pnpm changeset`).
 
+## 0.8.0 (2026-12-30)
+
+### New
+
+- Nine dental icons: tooth, tooth-check, smile, aligner, aligner-case, toothbrush, dental-scan, teeth-crowded and teeth-spaced. (`@usezeno/icons`)
+- `zeno-select` and `zeno-select-trigger` draw the thin line chevron of `@usezeno/icons` in place of the small filled triangle. The contributing guide says when something belongs in Zeno and when it stays in an app. (`@usezeno/styles`)
+
+### Fixes
+
+- Each package's README links to its page on https://usezeno.dev.
+- The documentation has its own address, https://usezeno.dev. Each package's home page link points there. The old address, zeno.thecipherlabs.com, redirects to it.
+- Windows contrast themes (forced colours): buttons keep an edge, and a pressed toggle button, a selected tab, menu item, option or table row is marked. A small checkbox, radio button or switch takes presses over at least 24 by 24 px. Nothing looks different outside a contrast theme. (`@usezeno/styles`)
+
 ## 0.7.0 (2026-12-15)
 
 ### New
