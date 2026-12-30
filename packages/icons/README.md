@@ -4,6 +4,8 @@ The postal icon set for Zeno: 86 line icons drawn by hand on a 24px grid, with a
 1.5px stroke and round caps and joins. They are made for 16–24px, where tables,
 buttons and navigation use them.
 
+Documentation, with every icon: [usezeno.dev/icons](https://usezeno.dev/icons)
+
 Postal details (an envelope flap, a stamp's perforated edge, a postmark ring with
 cancel lines, a wax seal) appear only where they make the meaning clearer.
 Utility glyphs like chevrons, close and check are plain, and drawn with the same
