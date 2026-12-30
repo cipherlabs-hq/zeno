@@ -1,5 +1,17 @@
 # @usezeno/styles
 
+## 0.8.0
+
+### Minor Changes
+
+- 70a5ff0: `zeno-select` and `zeno-select-trigger` draw the thin line chevron of `@usezeno/icons` in place of the small filled triangle. The contributing guide says when something belongs in Zeno and when it stays in an app.
+
+### Patch Changes
+
+- 0a45bd0: Windows contrast themes (forced colours): buttons keep an edge, and a pressed toggle button, a selected tab, menu item, option or table row is marked. A small checkbox, radio button or switch takes presses over at least 24 by 24 px. Nothing looks different outside a contrast theme.
+- 23da786: Each package's README links to its page on https://usezeno.dev.
+- 8b33c4f: The documentation has its own address, https://usezeno.dev. Each package's home page link points there. The old address, zeno.thecipherlabs.com, redirects to it.
+
 ## 0.7.0
 
 ### Minor Changes

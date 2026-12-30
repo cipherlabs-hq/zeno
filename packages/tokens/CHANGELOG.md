@@ -1,5 +1,12 @@
 # @usezeno/tokens
 
+## 0.8.0
+
+### Patch Changes
+
+- 23da786: Each package's README links to its page on https://usezeno.dev.
+- 8b33c4f: The documentation has its own address, https://usezeno.dev. Each package's home page link points there. The old address, zeno.thecipherlabs.com, redirects to it.
+
 ## 0.7.0
 
 ### Minor Changes
