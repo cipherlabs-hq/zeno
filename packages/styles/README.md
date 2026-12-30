@@ -5,6 +5,8 @@ menus and the rest, for native HTML. It is plain CSS that reads the
 `--zeno-*` custom properties from `@usezeno/tokens`, so it follows the theme,
 the register and any brand a page sets.
 
+Documentation: [usezeno.dev/styles](https://usezeno.dev/styles)
+
 There are no components here and no JavaScript. Behaviour is the browser's,
 or a library's: the documentation shows each part with
 [React Aria](https://react-aria.adobe.com/).

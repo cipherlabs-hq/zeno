@@ -5,6 +5,8 @@ only the woff2 files they use, taken from [Fontsource](https://fontsource.org).
 Your bundler (Vite, webpack, Parcel) copies the files into your own build, so
 the fonts are served from your app and never from a third-party CDN.
 
+Documentation: [usezeno.dev/get-started](https://usezeno.dev/get-started)
+
 `@usezeno/tokens` holds the font family tokens (`--zeno-font-family-sans`,
 `-mono`, `-serif`, `-display`). This package holds the files. Without it, the
 tokens fall back to system fonts.

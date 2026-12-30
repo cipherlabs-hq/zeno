@@ -4,6 +4,8 @@ The Zeno design tokens. The JSON files in `src/tokens` are the only source.
 `build.mjs` runs Style Dictionary over them, and the other `build-*.mjs`
 scripts write the rest of `dist` from its output.
 
+Documentation: [usezeno.dev/tokens](https://usezeno.dev/tokens)
+
 Pre-release: token names can change in any 0.x minor release.
 
 ## What it builds
