@@ -19,6 +19,21 @@
 //   zeno-tooltip        Tooltip
 @use '../helpers' as *;
 
+// How an overlay looks before it arrives and once it has left. These are
+// transitions, not keyframes: one that is closed while it is still opening
+// turns back from where it is, where keyframes would jump to the end first.
+@mixin away {
+  &:is([data-entering], [data-exiting]) {
+    @content;
+  }
+}
+
+@mixin risen {
+  opacity: 0;
+  transform: translateY(calc(var(--zeno-spacing-2) * var(--zeno-motion-travel)))
+    scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
+}
+
 @include layer {
   .zeno-overlay {
     position: fixed;
@@ -30,14 +45,16 @@
     padding: var(--zeno-spacing-4);
     background-color: var(--zeno-color-background-scrim);
 
-    @include entering {
-      animation: zeno-fade-in var(--zeno-motion-duration-lg)
-        var(--zeno-motion-easing-out);
+    transition: opacity var(--zeno-motion-duration-lg)
+      var(--zeno-motion-easing-out);
+
+    @include away {
+      opacity: 0;
     }
 
     @include exiting {
-      animation: zeno-fade-in var(--zeno-motion-duration-md)
-        var(--zeno-motion-easing-in) reverse;
+      transition-duration: var(--zeno-motion-duration-md);
+      transition-timing-function: var(--zeno-motion-easing-out);
     }
 
     // A sheet sits against an edge of the screen, not in the middle.
@@ -102,14 +119,18 @@
       border-radius: 0 0 var(--zeno-radius-xl) var(--zeno-radius-xl);
     }
 
-    @include entering {
-      animation: zeno-slide-in var(--zeno-motion-duration-lg)
-        var(--zeno-motion-easing-sheet);
+    transition:
+      opacity var(--zeno-motion-duration-lg) var(--zeno-motion-easing-sheet),
+      transform var(--zeno-motion-duration-lg) var(--zeno-motion-easing-sheet);
+
+    @include away {
+      opacity: calc(1 - var(--zeno-motion-travel));
+      transform: var(--_from);
     }
 
     @include exiting {
-      animation: zeno-slide-in var(--zeno-motion-duration-md)
-        var(--zeno-motion-easing-in) reverse;
+      transition-duration: var(--zeno-motion-duration-md);
+      transition-timing-function: var(--zeno-motion-easing-out);
     }
 
     @media (forced-colors: active) {
@@ -147,14 +168,19 @@
       max-height: none;
     }
 
-    @include entering {
-      animation: zeno-rise-in var(--zeno-motion-duration-lg)
+    transition:
+      opacity var(--zeno-motion-duration-lg)
+        var(--zeno-motion-easing-out-strong),
+      transform var(--zeno-motion-duration-lg)
         var(--zeno-motion-easing-out-strong);
+
+    @include away {
+      @include risen;
     }
 
     @include exiting {
-      animation: zeno-rise-in var(--zeno-motion-duration-md)
-        var(--zeno-motion-easing-in) reverse;
+      transition-duration: var(--zeno-motion-duration-md);
+      transition-timing-function: var(--zeno-motion-easing-out);
     }
 
     @media (forced-colors: active) {
@@ -162,7 +188,9 @@
     }
   }
 
-  // A native <dialog>: the browser centres it and draws the backdrop.
+  // A native <dialog>: the browser centres it and draws the backdrop. It
+  // arrives as Modal does, and closes at once: the browser takes it off the
+  // top layer, and out of its place, as it closes.
   dialog.zeno-modal {
     max-height: min(calc(100% - 2 * var(--zeno-spacing-4)), 44rem);
 
@@ -172,6 +200,19 @@
 
     &::backdrop {
       background-color: var(--zeno-color-background-scrim);
+      transition: opacity var(--zeno-motion-duration-lg)
+        var(--zeno-motion-easing-out);
+    }
+
+    // A browser without @starting-style shows it at once.
+    @starting-style {
+      &[open] {
+        @include risen;
+      }
+
+      &[open]::backdrop {
+        opacity: 0;
+      }
     }
   }
 
@@ -263,14 +304,20 @@
       --_from: translateX(calc(var(--_shift) * -1));
     }
 
-    @include entering {
-      animation: zeno-pop-in var(--zeno-motion-duration-sm)
-        var(--zeno-motion-easing-out);
+    transition:
+      opacity var(--zeno-motion-duration-sm)
+        var(--zeno-motion-easing-out-strong),
+      transform var(--zeno-motion-duration-sm)
+        var(--zeno-motion-easing-out-strong);
+
+    @include away {
+      opacity: 0;
+      transform: var(--_from, none);
     }
 
     @include exiting {
-      animation: zeno-pop-in var(--zeno-motion-duration-xs)
-        var(--zeno-motion-easing-in) reverse;
+      transition-duration: var(--zeno-motion-duration-xs);
+      transition-timing-function: var(--zeno-motion-easing-out);
     }
 
     // A dialog inside a popover has its own padding.
@@ -320,48 +367,24 @@
       margin-left: var(--zeno-spacing-1);
     }
 
-    @include entering {
-      animation: zeno-pop-in var(--zeno-motion-duration-xs)
-        var(--zeno-motion-easing-out);
+    transition:
+      opacity var(--zeno-motion-duration-sm)
+        var(--zeno-motion-easing-out-strong),
+      transform var(--zeno-motion-duration-sm)
+        var(--zeno-motion-easing-out-strong);
+
+    @include away {
+      opacity: 0;
+      transform: var(--_from, none);
     }
 
     @include exiting {
-      animation: zeno-pop-in var(--zeno-motion-duration-xs)
-        var(--zeno-motion-easing-in) reverse;
+      transition-duration: var(--zeno-motion-duration-xs);
+      transition-timing-function: var(--zeno-motion-easing-out);
     }
 
     @media (forced-colors: active) {
       border: 1px solid CanvasText;
-    }
-  }
-
-  @keyframes zeno-fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes zeno-rise-in {
-    from {
-      opacity: 0;
-      transform: translateY(
-          calc(var(--zeno-spacing-2) * var(--zeno-motion-travel))
-        )
-        scale(calc(1 - 0.02 * var(--zeno-motion-travel)));
-    }
-  }
-
-  @keyframes zeno-slide-in {
-    from {
-      opacity: calc(1 - var(--zeno-motion-travel));
-      transform: var(--_from);
-    }
-  }
-
-  @keyframes zeno-pop-in {
-    from {
-      opacity: 0;
-      transform: var(--_from, none);
     }
   }
 }

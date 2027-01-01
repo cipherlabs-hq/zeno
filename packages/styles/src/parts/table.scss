@@ -10,6 +10,11 @@
 // and the keyboard can reach it.
 @use '../helpers' as *;
 
+@mixin row-hover {
+  background-color: var(--zeno-color-background-hover);
+  transition-duration: var(--zeno-motion-duration-instant);
+}
+
 @include layer {
   .zeno-table-scroll {
     max-width: 100%;
@@ -85,10 +90,15 @@
       background-color: var(--zeno-color-background-subtle);
     }
 
-    &[data-hover] :where(tbody tr:hover),
+    // A touch screen leaves :hover on the row that was last tapped.
+    @media (hover: hover) {
+      &[data-hover] :where(tbody tr:hover) {
+        @include row-hover;
+      }
+    }
+
     :where(tbody tr[data-hovered]) {
-      background-color: var(--zeno-color-background-hover);
-      transition-duration: var(--zeno-motion-duration-instant);
+      @include row-hover;
     }
 
     :where(tbody tr:is([aria-selected='true'], [data-selected])) {

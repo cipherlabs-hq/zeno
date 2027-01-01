@@ -72,8 +72,10 @@
         cursor: pointer;
       }
 
-      &::-webkit-calendar-picker-indicator:hover {
-        opacity: 1;
+      @media (hover: hover) {
+        &::-webkit-calendar-picker-indicator:hover {
+          opacity: 1;
+        }
       }
     }
 

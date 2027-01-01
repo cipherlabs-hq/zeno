@@ -18,7 +18,24 @@ The short version. The tokens and the pages listed below are the detail, and win
 7. **Real photos of people.** Never AI-made people, on the site or in an example. (The portrait of
    Zeno, a dog, is generated, and [its credits](../apps/zeno-docs/static/img/CREDITS.md) say so. Any
    other generated picture needs the same line.)
-8. **Plain words.** Say what a part does and what it does not do. Example data is made up.
+8. **Motion explains.** See below. Most things do not need any.
+9. **Plain words.** Say what a part does and what it does not do. Example data is made up.
+
+## Motion
+
+- Ask first whether it should move at all. What people do all day (hover, arrow keys, typing) answers at
+  once. Motion is for showing what changed or where something came from.
+- It starts fast: `easing.out` or `easing.outStrong` for what arrives and what leaves, never a slow start.
+  It leaves faster than it arrived.
+- It comes from where it belongs: a popover from its button, a sheet from its edge, a toast from the edge
+  its stack is on.
+- What can be reversed halfway (an overlay, a switch) uses a transition, so that it turns back from where
+  it is. Keyframes are for what runs once or loops.
+- Only `transform` and `opacity` move. Multiply every distance by `motion.travel`, so that reduced motion
+  leaves a plain fade.
+- `:hover` counts only where the pointer can hover (the `hover` mixin does this). A touch screen leaves it
+  on after a tap.
+- On the site, no section fades in as you scroll, and no card lifts under the pointer.
 
 ## The footer
 

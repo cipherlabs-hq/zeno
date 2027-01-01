@@ -248,6 +248,31 @@ kbd {
   line-height: 1;
 }
 
+/* At least 24 by 24 px to press, without moving anything round them. */
+.navbar-sidebar__close,
+.breadcrumbs__link {
+  min-width: 1.5rem;
+}
+
+.hash-link {
+  padding-left: 0.625rem;
+}
+
+.navbar-sidebar__close {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 1.5rem;
+}
+
+.footer__link-item,
+.table-of-contents__link,
+.theme-edit-this-page,
+.footer__copyright a {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+
 .footer__copyright {
   font-size: var(--zeno-font-size-sm);
   margin-top: var(--zeno-spacing-6);

@@ -13,7 +13,7 @@ or a library's: the documentation shows each part with
 
 ```js
 import '@usezeno/tokens/css';
-import '@usezeno/styles/css'; // every part, about 9 kB after gzip
+import '@usezeno/styles/css'; // every part, about 10 kB after gzip
 ```
 
 ```html
