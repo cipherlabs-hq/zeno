@@ -44,8 +44,14 @@
     }
   }
 
+  // It arrives from the edge the stack is on.
   .zeno-toast {
     --_mark: transparent;
+    --_shift: calc(var(--zeno-spacing-2) * var(--zeno-motion-travel));
+
+    :where(.zeno-toast-region[data-placement~='top']) & {
+      --_shift: calc(var(--zeno-spacing-2) * -1 * var(--zeno-motion-travel));
+    }
 
     box-sizing: border-box;
     display: flex;
@@ -115,9 +121,7 @@
   @keyframes zeno-toast-in {
     from {
       opacity: 0;
-      transform: translateY(
-        calc(var(--zeno-spacing-2) * var(--zeno-motion-travel))
-      );
+      transform: translateY(var(--_shift));
     }
   }
 }

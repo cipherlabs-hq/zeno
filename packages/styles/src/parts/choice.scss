@@ -29,7 +29,12 @@
 }
 
 @mixin choice-hover {
-  &:where(:not(:disabled)):hover,
+  @media (hover: hover) {
+    &:where(:not(:disabled)):hover {
+      @content;
+    }
+  }
+
   :where([data-hovered]) > & {
     @content;
   }

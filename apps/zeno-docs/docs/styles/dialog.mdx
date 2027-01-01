@@ -137,7 +137,8 @@ Zeno's sheet is a surface. It does not drag, snap or dock beside the page.
 
 `class="zeno-modal"` also styles a `<dialog>` opened with `showModal()`,
 where the browser supplies the top layer, the backdrop and the focus
-handling.
+handling. It arrives the way `Modal` does, in a browser with
+`@starting-style`, and closes at once.
 
 ```html
 <dialog class="zeno-modal" aria-labelledby="confirm-title">
@@ -163,3 +164,6 @@ Chromium, Firefox and WebKit, check where they sit, run axe-core on them
 and close them with Escape. They also check that focus stays in the dialog
 and goes back to the button that opened it. Screen-reader behaviour is not
 tested.
+
+A dialog closed while it is still opening turns back from where it is. That
+is tested too, for `Modal` and for `Popover`.

@@ -10,9 +10,17 @@
 $_off: ":disabled, [aria-disabled='true'], [data-disabled]";
 
 // The pointer is over an enabled element. A React Aria component reports its
-// own hover (and never on touch), so :hover is not read on those.
+// own hover (and never on touch), so :hover is not read on those. A touch
+// screen leaves :hover on what was last tapped, so it is read only where the
+// main pointer can hover.
 @mixin hover {
-  &:is(:hover:where(:not([data-rac], #{$_off})), [data-hovered]) {
+  @media (hover: hover) {
+    &:is(:hover:where(:not([data-rac], #{$_off}))) {
+      @content;
+    }
+  }
+
+  &:is([data-hovered]) {
     @content;
   }
 }

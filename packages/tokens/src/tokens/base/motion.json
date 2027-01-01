@@ -9,15 +9,15 @@
       },
       "xs": {
         "$value": "100ms",
-        "$description": "Colour and background on hover, press, checkbox and switch thumb."
+        "$description": "Press; tooltip, popover, menu and select out."
       },
       "sm": {
         "$value": "160ms",
-        "$description": "Hover highlight out, button shadow, tooltip in, chip, tab indicator, popover out."
+        "$description": "Hover highlight out, button shadow, chip, tab indicator; tooltip, popover, menu and select in."
       },
       "md": {
         "$value": "240ms",
-        "$description": "Popover, menu and select in; inline expand; toast in; dialog out."
+        "$description": "Inline expand; toast in; dialog and sheet out."
       },
       "lg": {
         "$value": "320ms",
@@ -63,7 +63,7 @@
       },
       "in": {
         "$value": [0.55, 0.055, 0.675, 0.19],
-        "$description": "Exits that leave the screen: toast dismiss, sheet close."
+        "$description": "Starts slowly, so it feels late under a press or a close. Keep it for what moves out of view by itself."
       },
       "inOut": {
         "$value": [0.645, 0.045, 0.355, 1],

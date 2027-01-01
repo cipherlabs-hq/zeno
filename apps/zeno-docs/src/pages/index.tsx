@@ -143,7 +143,7 @@ export default function Home(): ReactNode {
             <h3>Your rules win</h3>
             <p>
               Buttons, form controls, cards, tables, menus and dialogs, by
-              class, in about 9 kB. They sit in one cascade layer, under your
+              class, in about 10 kB. They sit in one cascade layer, under your
               own CSS. <Link to="/styles">See the parts</Link>
             </p>
           </div>

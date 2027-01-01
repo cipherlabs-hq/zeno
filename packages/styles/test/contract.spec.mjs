@@ -49,6 +49,33 @@ const OVERRIDES = [
 const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 describe('@usezeno/styles/css', () => {
+  it('reads :hover only where the pointer can hover', () => {
+    // A touch screen leaves :hover on whatever was last tapped.
+    const blocks = [];
+    const ungated = [];
+    let prelude = '';
+    for (const character of withoutComments) {
+      if (character === '{') {
+        if (/:hover\b/.test(prelude) && !blocks.includes('(hover: hover)')) {
+          ungated.push(prelude.trim());
+        }
+        blocks.push(
+          prelude.includes('@media (hover: hover)') ? '(hover: hover)' : ''
+        );
+        prelude = '';
+      } else if (character === '}') {
+        blocks.pop();
+        prelude = '';
+      } else if (character === ';') {
+        prelude = '';
+      } else {
+        prelude += character;
+      }
+    }
+    expect(withoutComments).toContain(':hover');
+    expect(ungated).toEqual([]);
+  });
+
   it('puts every rule in the cascade layer `zeno`', () => {
     // Remove each `@layer zeno { ... }` block; nothing may be left over.
     let rest = '';
